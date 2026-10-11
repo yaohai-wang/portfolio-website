@@ -8,7 +8,7 @@
 - New production API: `kai-portfolio-api`; new preview API: `kai-portfolio-api-dev`.
 - The older Sites project and `kai-desk-chat` Worker are separate and must not be overwritten.
 - Custom domain: `youkai-ou.com`, purchase confirmed by the user on 2026-10-11. Canonical host: `https://youkai-ou.com`; `www` redirects to it.
-- This file describes prepared configuration; it is not proof of a successful deployment. Update the verification record after remote setup.
+- The configuration below is live; see the dated verification record for tested commits and behavior.
 
 ## Local development and publishing
 
@@ -89,7 +89,11 @@ Cloudflare's GitHub App authorization and domain ownership are confirmed. Pages 
 
 The apex certificate is active. A Cloudflare Single Redirect named `Portfolio canonical HTTPS address` redirects www (HTTP or HTTPS) and apex HTTP to `https://youkai-ou.com`, preserving the path and query string with HTTP 301. Both hostnames have Pages custom-domain records. Domain registration expires on 2027-10-11; keep ownership renewed.
 
-GitHub's manually dispatched validation passed for `6a4b1cc`; Cloudflare's dev build also succeeded. Pending: final release merge, native API build verification and end-to-end browser checks. No paid Workers plan is enabled.
+GitHub's manually dispatched validation passed for `6a4b1cc`; Cloudflare's dev build also succeeded. PR #1 was merged to main as `10546790fa4969949bd586e97c2efc431a3ceea9`. Its automatic production Pages deployment `aa0b0110-2dad-4d00-8d08-1c6fa9acb375` and API build `4b9c3d3a-eb3b-4b67-a866-297eb8ad532a` both succeeded. A dev push also automatically built preview Pages `b8533121-7b44-49c4-a65a-bf07bba7a7e6` and API build `5def921a-eeeb-467c-992c-4fbbeee47780`; it did not rebuild the production API.
+
+Browser checks: real AI replies on both preview and custom production domain; live weather and news; photo-album entry; scene-style switching; returning to the desk; desktop and 390×844 mobile layout. New-origin photo albums start empty because storage remains browser-local. Both public homepages match the original desk HTML; the original character homepage is retained at `/profile`.
+
+HTTPS returns 200. HTTP apex, HTTP www and HTTPS www return 301 to the canonical HTTPS host, preserving a tested `/profile?source=resume` path and query. Production CORS accepts the custom domain and rejects dev; preview accepts dev and rejects the production domain. Public `.env`, server-source paths and missing assets return 404. Original artwork and UI files were not modified; the running local development server independently refreshed `dist/data/desk-weather.json`, which was left uncommitted. No paid Workers plan is enabled.
 
 ## Official references
 

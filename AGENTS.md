@@ -1,6 +1,7 @@
 # Desk website — lasting design agreements
 
 - Deployment: the user selected a new private GitHub repository, `yaohai-wang/portfolio-website`, and the desk scene as the public homepage. Develop on `dev`; `main` is reserved for reviewed releases. Never force-push or overwrite the previous Sites deployment or `kai-desk-chat` Worker. Keep production and preview APIs separate. Domain purchase/payment is performed by the user; do not enable paid Cloudflare plans.
+- Live canonical URL: `https://youkai-ou.com`; preview: `https://dev.yaohai-portfolio.pages.dev`. Pages project `yaohai-portfolio` deploys main to production and dev to previews. Native Workers Builds deploy `kai-portfolio-api` from main and `kai-portfolio-api-dev` from dev. Other-branch Worker builds are disabled. Release through PR after preview checks, keeping the domain fixed. Cloudflare owns the deployment credential; never put it in GitHub or client files.
 - `dist/` remains editable source and must be tracked. `npm run build:pages` creates ignored `.cloudflare/site/`, with the desk at `/` and the original character homepage at `/profile`. Do not edit generated files to make lasting changes. The publishing build must not modify original assets.
 
 - The owner's English name is **Kai**.
