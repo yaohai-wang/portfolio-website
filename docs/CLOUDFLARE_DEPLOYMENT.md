@@ -4,10 +4,10 @@
 
 - Repository: `https://github.com/yaohai-wang/portfolio-website` (private).
 - Production branch: `main`. Development branch: `dev`.
-- Proposed Pages project: `yaohai-portfolio` (confirm actual availability in the dashboard).
+- Pages project: `yaohai-portfolio`.
 - New production API: `kai-portfolio-api`; new preview API: `kai-portfolio-api-dev`.
 - The older Sites project and `kai-desk-chat` Worker are separate and must not be overwritten.
-- Custom domain: not purchased or bound yet. Do not assume a searched domain is owned.
+- Custom domain: `youkai-ou.com`, purchase confirmed by the user on 2026-10-11. Canonical host: `https://youkai-ou.com`; `www` redirects to it.
 - This file describes prepared configuration; it is not proof of a successful deployment. Update the verification record after remote setup.
 
 ## Local development and publishing
@@ -81,7 +81,11 @@ Add the actual apex to the production Worker's `ALLOWED_ORIGINS` and deploy thro
 
 ## Verification record
 
-Pending: push both branches, connect Pages and Worker builds, verify production/preview isolation, complete domain purchase and validate DNS/HTTPS/301. No paid plan is authorized.
+2026-10-11: private repository created; both main and dev pushed at initial commit `30c007c`. Local checks and 111 tests passed. All 285 original public files retain their pre-deployment hashes.
+
+Both new API Workers have been deployed independently using the existing Wrangler authorization. Production version: `a56542a6-03b1-4f77-a73f-570d2e8aef76`; preview version: `f073249a-b0b4-493e-bdf0-4d812673f4cb`. Preview status endpoint reports its native Workers AI binding as configured.
+
+Cloudflare's GitHub App authorization for this repository and domain purchase are confirmed. Pending: first Pages build, Worker build connections, live site verification and DNS/HTTPS/301. No paid Workers plan is authorized.
 
 ## Official references
 
