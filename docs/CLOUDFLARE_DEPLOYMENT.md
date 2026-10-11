@@ -85,7 +85,11 @@ Add the actual apex to the production Worker's `ALLOWED_ORIGINS` and deploy thro
 
 Both new API Workers have been deployed independently using the existing Wrangler authorization. Production version: `a56542a6-03b1-4f77-a73f-570d2e8aef76`; preview version: `f073249a-b0b4-493e-bdf0-4d812673f4cb`. Preview status endpoint reports its native Workers AI binding as configured.
 
-Cloudflare's GitHub App authorization for this repository and domain purchase are confirmed. Pending: first Pages build, Worker build connections, live site verification and DNS/HTTPS/301. No paid Workers plan is authorized.
+Cloudflare's GitHub App authorization and domain ownership are confirmed. Pages production at `https://youkai-ou.com` and preview at `https://dev.yaohai-portfolio.pages.dev` return the desk homepage. Production and preview Workers are connected to native Builds on main and dev respectively, with other-branch builds disabled. The user approved Cloudflare's managed default build token; the same token is reused inside Cloudflare and never copied to GitHub or client code.
+
+The apex certificate is active. A Cloudflare Single Redirect named `Portfolio canonical HTTPS address` redirects www (HTTP or HTTPS) and apex HTTP to `https://youkai-ou.com`, preserving the path and query string with HTTP 301. Both hostnames have Pages custom-domain records. Domain registration expires on 2027-10-11; keep ownership renewed.
+
+GitHub's manually dispatched validation passed for `6a4b1cc`; Cloudflare's dev build also succeeded. Pending: final release merge, native API build verification and end-to-end browser checks. No paid Workers plan is enabled.
 
 ## Official references
 
