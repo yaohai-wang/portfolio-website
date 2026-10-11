@@ -65,7 +65,7 @@ function loadAsset(src) {
 function load(index) {
   const u = universes[index];
   const assets = [loadAsset(path(index)), loadAsset(windowPath(index)),
-    loadAsset(`${base}approved-window-mask.png`)];
+    loadAsset(`${base}approved-window-alpha-v2.png`)];
   // CSS screen/dialog textures must be ready alongside the physical objects.
   assets.push(loadAsset(`./assets/desk-materials/${u.id}.svg`));
   return Promise.all(assets);

@@ -25,7 +25,7 @@ from bpy_extras.object_utils import world_to_camera_view
 HERE = Path(__file__).resolve().parent
 DEFAULT_OUTPUT = HERE / 'desk-unified.blend'
 DEFAULT_METADATA = HERE / 'unified-layout.json'
-REMOVED_PREFIXES = ('Digital clock |', 'Valet tray |', 'Phone |', 'Power bank |', 'Earbuds |')
+REMOVED_PREFIXES = ('Flip clock |', 'Digital clock |', 'Valet tray |', 'Phone |', 'Power bank |', 'Earbuds |')
 CAMERA_LOCATION = (-1.9, -3.25, 2.10)
 CAMERA_TARGET = (.06, .16, 1.20)
 SPIDER_CONTACT = Vector((0, .055, .027))
@@ -132,15 +132,22 @@ def _replace_drawn_screens(folder):
         obj['desk_semantic'] = 'screen-art'
         obj['screen_art_source'] = 'Original programmatic drawing with Kai name'
     face = bpy.data.objects['Portrait display | quiet analogue clock']
-    neutral = bpy.data.materials.new('News | neutral matte display beneath interactive cover')
-    neutral.use_nodes = True
-    bsdf = neutral.node_tree.nodes.get('Principled BSDF')
-    bsdf.inputs['Base Color'].default_value = (.016, .022, .030, 1)
+    material = bpy.data.materials.new('News | illustrated luminous pixels')
+    material.use_nodes = True
+    bsdf = material.node_tree.nodes.get('Principled BSDF')
     bsdf.inputs['Roughness'].default_value = .78
     bsdf.inputs['Specular IOR Level'].default_value = .18
-    neutral.diffuse_color = (.016, .022, .030, 1)
+    image = bpy.data.images.load(str(HERE.parents[1] / 'dist/assets/desk-news/news-cover-v1.png'), check_existing=False)
+    image.name = 'News | static illustrated portal cover'
+    image.pack()
+    texture = material.node_tree.nodes.new('ShaderNodeTexImage')
+    texture.image = image
+    material.node_tree.links.new(texture.outputs['Color'], bsdf.inputs['Base Color'])
+    material.node_tree.links.new(texture.outputs['Color'], bsdf.inputs['Emission Color'])
+    bsdf.inputs['Emission Strength'].default_value = .23
     face.data.materials.clear()
-    face.data.materials.append(neutral)
+    face.data.materials.append(material)
+    face['screen_art_source'] = 'Static news cover; live news only after opening'
     face['desk_semantic'] = 'news-screen'
 
 

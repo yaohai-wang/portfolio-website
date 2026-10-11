@@ -19,7 +19,7 @@ from bpy_extras.object_utils import world_to_camera_view
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 STYLES = {'watercolor','comic','punk','mandala','pop','future','renaissance','ink','graffiti','offset'}
-FORBIDDEN = ('Digital clock |','Valet tray |','Phone |','Power bank |','Earbuds |')
+FORBIDDEN = ('Flip clock |', 'Digital clock |','Valet tray |','Phone |','Power bank |','Earbuds |')
 ROOTS = {
     'clock': ('Clock | original small desk clock location',8),
     'camera': ('DSLR | unified physical desk placement',305),
@@ -137,8 +137,12 @@ def validate(args):
               and quad[0][1]<quad[3][1] and quad[1][1]<quad[2][1])
     news=scene.objects['Portrait display | quiet analogue clock']
     mats=[m for m in news.data.materials if m]
-    check('Old portrait clock picture removed',len(mats)==1 and mats[0].name.startswith('News | neutral')
-          and not any(n.type=='TEX_IMAGE' for n in mats[0].node_tree.nodes))
+    news_images=[n.image for m in mats for n in m.node_tree.nodes if n.type=='TEX_IMAGE' and n.image]
+    expected_news=hashlib.sha256((PROJECT/'dist/assets/desk-news/news-cover-v1.png').read_bytes()).hexdigest()
+    check('Portrait display uses the packed static news cover',len(mats)==1 and len(news_images)==1
+          and news_images[0].packed_file is not None
+          and hashlib.sha256(news_images[0].packed_file.data).hexdigest()==expected_news
+          and news.data.uv_layers.active is not None)
     scenescreens=[]
     for obj in scene.objects:
         if obj.get('desk_semantic')=='screen-art':
@@ -150,6 +154,18 @@ def validate(args):
     expected_cover=hashlib.sha256((HERE/'references/shinkenchiku-2024-10-cover.png').read_bytes()).hexdigest()
     actual_cover=[hashlib.sha256(i.packed_file.data).hexdigest() for i in cover_images if i.packed_file]
     check('User magazine cover is byte-for-byte preserved',actual_cover==[expected_cover],actual_cover)
+    mask=bpy.data.images.load(str(PROJECT/'dist/assets/desk-universes/approved-window-alpha-v2.png'),check_existing=False)
+    mask.colorspace_settings.name='Non-Color'
+    def mask_pixel(x,y):
+        index=((mask.size[1]-1-y)*mask.size[0]+x)*4
+        return list(mask.pixels[index:index+4])
+    coverage={name:mask_pixel(*xy) for name,xy in {
+        'window':(50,300),'main_monitor':(1000,500),
+        'weather_clock':(950,900),'cleared_shelf':(1320,180)}.items()}
+    check('Window mask carries real alpha coverage for Safari',mask.channels==4
+          and coverage['window'][3]>.99
+          and all(coverage[k][3]<.01 for k in ['main_monitor','weather_clock','cleared_shelf'])
+          and all(min(value[:3])>.99 for value in coverage.values()),coverage)
     fingerprint=layout_fingerprint(scene)
     manifest_state={'present':args.manifest.exists(),'complete':False,'styles':[]}
     if args.manifest.exists():

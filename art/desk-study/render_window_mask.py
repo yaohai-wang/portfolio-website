@@ -1,7 +1,8 @@
 """Render an exterior-only display mask from the complete desk scene.
 
-The approved artwork is displayed through this mask by the web page. White is
-visible sky or distant City geometry; black is the room and every desk object.
+The approved artwork is displayed through this RGBA mask by the web page. Opaque
+alpha is visible sky or distant City geometry; transparent alpha is the room
+and every desk object. White RGB makes alpha and luminance fallback agree.
 The source Blender scene, camera, object geometry and original artwork are not
 saved or modified. Antialiased edges follow the shared 1920 x 1200 camera.
 
@@ -14,9 +15,10 @@ from pathlib import Path
 import sys
 
 import bpy
+import numpy as np
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_OUTPUT = HERE.parents[1] / 'dist/assets/desk-universes/approved-window-mask.png'
+DEFAULT_OUTPUT = HERE.parents[1] / 'dist/assets/desk-universes/approved-window-alpha-v2.png'
 
 
 def layout_fingerprint(scene):
@@ -95,12 +97,32 @@ def main():
     scene.render.image_settings.compression = 50
     assert layout_fingerprint(scene) == fingerprint, 'Mask must preserve all object transforms'
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    scene.render.filepath = str(args.output)
+    # Render a temporary luminance plate, then store coverage in PNG alpha.
+    # Safari versions without mask-mode:luminance must not show the entire
+    # original desk illustration as an opaque foreground layer.
+    temporary = args.output.with_name(args.output.stem + '-luminance.tmp.png')
+    scene.render.filepath = str(temporary)
     bpy.ops.render.render(write_still=True)
+    plate = bpy.data.images.load(str(temporary), check_existing=False)
+    plate.colorspace_settings.name = 'Non-Color'
+    pixels = np.empty(len(plate.pixels), dtype=np.float32)
+    plate.pixels.foreach_get(pixels)
+    rgba = pixels.reshape((-1, 4))
+    coverage = rgba[:, 0].copy()
+    rgba[:, :3] = 1.0
+    rgba[:, 3] = coverage
+    mask = bpy.data.images.new('Window | portable alpha coverage', width=1920, height=1200, alpha=True)
+    mask.colorspace_settings.name = 'Non-Color'
+    mask.alpha_mode = 'STRAIGHT'
+    mask.pixels.foreach_set(pixels)
+    mask.filepath_raw = str(args.output)
+    mask.file_format = 'PNG'
+    mask.save()
+    temporary.unlink()
     print('APPROVED_WINDOW_MASK ' + json.dumps({
         'output': str(args.output), 'geometry': fingerprint,
         'size': [1920, 1200], 'exterior_objects': exterior_count,
-        'foreground': 'black', 'exterior': 'white',
+        'foreground': 'transparent', 'exterior': 'opaque', 'encoding': 'RGBA alpha',
         'source_blend_saved': False,
     }), flush=True)
 
