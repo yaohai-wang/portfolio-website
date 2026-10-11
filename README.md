@@ -1,6 +1,8 @@
 # 王耀海 · 互动个人主页
 
-**GitHub + Cloudflare 部署准备（2026-10-11）：** 用户已选择私有仓库 `yaohai-wang/portfolio-website`，生产分支 `main`，日常开发分支 `dev`，正式首页为桌面场景。`npm run build:pages` 生成 `.cloudflare/site/`，其中 `/` 为桌面，`/profile` 保留人物主页。原始 `dist/` 和全部图片不因构建而改变。线上资源是否已创建、域名是否生效，以 [Cloudflare 部署记录](docs/CLOUDFLARE_DEPLOYMENT.md) 为准；下方 Sites 地址是之前的独立版本。
+**已上线（2026-10-11）：** 正式网址 [youkai-ou.com](https://youkai-ou.com)，开发预览 [dev.yaohai-portfolio.pages.dev](https://dev.yaohai-portfolio.pages.dev)。私有仓库 `yaohai-wang/portfolio-website`：在 `dev` 开发和预览，确认后通过 PR 合并到 `main`，Cloudflare 自动检查、构建并更新正式站和对应 AI API。域名随项目持续使用，更新不换地址；`www` 与 HTTP 自动 301 到正式 HTTPS 地址。
+
+正式首页为桌面场景，`/profile` 保留人物主页。`npm run build:pages` 生成 `.cloudflare/site/`，不修改原始 `dist/` 及图片。部署和维护操作见 [Cloudflare 部署记录](docs/CLOUDFLARE_DEPLOYMENT.md)。下方 Sites 地址是之前的独立版本。
 
 **2026-10-11 桌面 UI/UX 已统一并发布：** 主界面保留静态画稿，移除实时钟表、新闻控件及电脑AI入口标记。电脑、新闻屏、时钟与相机统一为透明热点、短提示、镜头聚焦、内容面板和返回；手机上方保留完整物件，下方展开同级面板。真实 Cloudflare Workers AI 继续沿用免费方案；点击后新闻/天气经同一个 Worker 更新，来源不可用时明确标记缓存。新增面板生命周期、响应式相机与Worker数据测试已通过（项目合计107项），桌面/手机UI和真实AI已验证。Sites私有更新已发布成功，访问范围仍为仅本人：[在线桌面](https://yaohai-personal-world.peaceful-wor-8088.chatgpt.site/desk-universes.html)。详见 [聊天及交互说明](docs/KAI_CHAT.md) 与 `work/qa/desk-interactions/`。本地入口 `http://127.0.0.1:4173/desk-universes.html`。
 
