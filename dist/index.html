@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eeede9">
+  <meta name="description" content="王耀海，建筑研究背景与 AI 产品实践。点击衣服上的刺绣，了解我的作品、经历与日常。">
+  <meta property="og:title" content="王耀海 · 我的世界">
+  <meta property="og:description" content="AI 产品实践、建筑研究，以及我的小小世界。">
+  <title>王耀海 · 我的世界</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./cinematic.css">
+  <link rel="stylesheet" href="./illustrated-scene.css">
+  <link rel="stylesheet" href="./illustrated-home.css">
+  <link rel="preload" as="image" href="./assets/character-illustrated-v1.png">
+</head>
+<body class="scene-loading">
+  <a class="skip-link" href="#explore-button">跳过场景 / Skip scene</a>
+  <div class="studio-atmosphere" aria-hidden="true"></div>
+  <div class="site-shell" id="site-shell">
+    <main id="main" class="main-layout" tabindex="-1">
+      <section class="character-stage" aria-label="Interactive character">
+        <div id="scene" class="scene-canvas" aria-label="点击大衣上的刺绣，了解我的故事"></div>
+        <div id="scene-status" class="scene-status" role="status"><span class="loading-ring"></span><span data-ui="loading">正在准备我的小世界…</span></div>
+        <div id="scene-fallback" class="scene-fallback" hidden><img class="fallback-character" src="./assets/character-face-likeness-v8.png" alt="人物面部插画"><p></p><button class="secondary-button" data-action="retry" data-ui="retry">重新加载</button></div>
+        <div class="scene-tooltip" id="scene-tooltip" role="status" hidden></div>
+      </section>
+      <h1 class="person-name" id="hero-title"><button class="name-button" id="explore-button" data-action="explore" data-ui="name" aria-label="王耀海 · 全部介绍与设置">王耀海</button></h1>
+    </main>
+  </div>
+  <button class="intro-skip" id="intro-skip" data-action="skip-intro" hidden>跳过开场</button>
+  <button class="transition-cancel" id="transition-cancel" data-action="cancel-transition" hidden aria-label="取消"><span data-icon="close"></span></button>
+  <div id="panel-backdrop" class="panel-backdrop" hidden></div>
+  <aside id="detail-panel" class="detail-panel glass" role="dialog" aria-modal="true" aria-labelledby="panel-title" hidden>
+    <div class="panel-top"><button class="icon-button panel-back" data-action="panel-back" aria-label="返回" data-icon="chevron-left"></button><span class="panel-section-label" id="panel-section-label"></span><div class="panel-languages language-switch" role="group" aria-label="Language"><button data-lang="zh-CN" lang="zh-CN">中</button><button data-lang="en" lang="en">EN</button><button data-lang="ja" lang="ja">日</button></div><button class="icon-button" data-action="close" aria-label="关闭" data-icon="close"></button></div>
+    <div class="panel-body" id="panel-body" tabindex="-1"></div>
+  </aside>
+  <div class="toast glass" id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><div class="noscript"><h1>王耀海 · AI 产品经理</h1><p>2027届求职者，东京科学大学建筑学硕士在读。参与华为 AI 客服建设，独立设计并发布理想之家试玩版，参与饮食与健康 AI 助手开发。</p><p>邮箱：<a href="mailto:xxcsyar@gmail.com">xxcsyar@gmail.com</a> · 微信：Yaooioo</p><p>开启 JavaScript 后可以点击人物衣服上的刺绣，浏览中文、英文与日文完整内容。</p></div></noscript>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

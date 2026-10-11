@@ -1,0 +1,41 @@
+.illustrated-stage{position:absolute;inset:0;overflow:hidden;outline:none;isolation:isolate;--pointer-x:0px;--pointer-y:0px;--art-width:360px;--art-height:540px;touch-action:pan-y}
+.illustrated-stage:focus-visible{outline:1px solid rgba(112,117,112,.35);outline-offset:-14px;border-radius:28px}
+.illustrated-camera{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform;z-index:2}
+.illustrated-frame{position:absolute;left:50%;top:50%;width:var(--art-width);height:var(--art-height);transform:translate(-50%,-50%);opacity:0;transform-origin:50% 74%;will-change:transform,opacity}
+.is-ready .illustrated-frame{opacity:1}
+.illustrated-sway{position:absolute;inset:0;transform:rotate(var(--pointer-lean,0deg));transform-origin:50% 98.5%;transition:transform 1.3s cubic-bezier(.16,.75,.18,1)}
+.illustrated-breath{position:absolute;inset:0;animation:illustratedBreath 6.8s ease-in-out infinite;animation-play-state:paused;transform-origin:50% 98.5%}
+.illustrated-stage.is-idle-animated .illustrated-breath{animation-play-state:running}
+.illustrated-character{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 11px 18px rgba(31,29,23,.05))}
+.illustrated-eyelids{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity 45ms linear;--blink-left-x:47.07%;--blink-left-y:9.77%;--blink-left-rx:2.2%;--blink-left-ry:.94%;--blink-right-x:53.42%;--blink-right-y:10.94%;--blink-right-rx:2.1%;--blink-right-ry:.94%}
+.illustrated-eyelid{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none;-webkit-mask-image:var(--blink-mask);mask-image:var(--blink-mask)}
+.illustrated-eyelid-left{--blink-mask:radial-gradient(ellipse var(--blink-left-rx) var(--blink-left-ry) at var(--blink-left-x) var(--blink-left-y),#000 84%,transparent 100%)}
+.illustrated-eyelid-right{--blink-mask:radial-gradient(ellipse var(--blink-right-rx) var(--blink-right-ry) at var(--blink-right-x) var(--blink-right-y),#000 84%,transparent 100%)}
+.illustrated-embroidery{position:absolute;inset:0}
+.embroidery-hit{position:absolute;display:block;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;margin:0;border:0;border-radius:40%;background:none;transform:translate(-50%,-50%);cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;isolation:isolate;box-shadow:none}
+.embroidery-hit:disabled{cursor:default;pointer-events:none}
+.embroidery-focus-ring{position:absolute;inset:4px;translate:calc(-1 * var(--hit-shift-x,0px)) calc(-1 * var(--hit-shift-y,0px));display:block;pointer-events:none;border:1px solid rgba(255,235,193,.82);border-radius:35%;opacity:0;transform:scale(.8);transition:opacity .3s ease,transform .5s cubic-bezier(.16,1,.3,1);box-shadow:0 0 14px rgba(234,209,158,.1),inset 0 0 9px rgba(245,227,185,.05)}
+.embroidery-hit:hover .embroidery-focus-ring,.embroidery-hit:focus-visible .embroidery-focus-ring{opacity:1;transform:scale(1)}
+.embroidery-hit:focus-visible .embroidery-focus-ring{border-width:2px;box-shadow:0 0 0 2px rgba(25,26,24,.8),0 0 0 3px rgba(250,242,221,.7)}
+.illustrated-ground-shadow{position:absolute;width:calc(var(--art-width) * .47);height:calc(var(--art-height) * .035);left:50%;top:calc(50% + var(--art-height) * .468);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(42,37,31,.18),rgba(42,37,31,.065) 43%,transparent 72%);filter:blur(7px);opacity:.42;z-index:0;pointer-events:none}
+.illustrated-portal{position:absolute;left:50%;top:49%;height:calc(var(--art-height) * .84);width:calc(var(--art-width) * .86);transform:translate(-50%,-50%);opacity:0;pointer-events:none;z-index:1;will-change:transform,opacity}
+.illustrated-portal-core{position:absolute;inset:0;border-radius:48% 51% 47% 52% / 45% 44% 54% 55%;background:radial-gradient(ellipse at 45% 42%,#141217 5%,#1a171d 36%,#2b252f 74%,#74646e 92%,transparent 100%);box-shadow:inset 5px 3px 16px rgba(232,216,239,.11),inset -6px -4px 18px rgba(156,128,145,.3),0 0 38px rgba(62,39,54,.15)}
+.illustrated-portal-rim{position:absolute;inset:-2px;border:2px solid rgba(140,120,139,.38);border-radius:48% 51% 47% 52% / 45% 44% 54% 55%;box-shadow:0 0 16px rgba(159,145,177,.3),inset 0 0 10px rgba(214,185,208,.4)}
+.illustrated-portal-aura{position:absolute;inset:-18px;border-radius:50%;border:1px solid rgba(167,159,171,.16);filter:blur(4px)}
+.illustrated-stage:not(.is-interactive) .embroidery-focus-ring{opacity:0;transition:none}
+.illustrated-stage.is-focused .illustrated-breath,.illustrated-stage.is-intro .illustrated-breath,.illustrated-stage.is-inspecting .illustrated-breath{animation-play-state:paused}
+.illustrated-stage.is-focused .illustrated-sway,.illustrated-stage.is-intro .illustrated-sway{transform:none;transition:transform .3s}
+.illustrated-stage.is-focused .illustrated-ground-shadow{opacity:0;transition:opacity .4s}
+.illustrated-stage.is-reduced .illustrated-breath{animation:none}
+.illustrated-stage.is-reduced .illustrated-sway{transition:none;transform:none}
+.illustrated-stage.is-reduced .embroidery-focus-ring{transition:none}
+@keyframes illustratedBreath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.0025)}}
+@media(max-width:600px){.illustrated-character{filter:drop-shadow(0 7px 12px rgba(31,29,23,.04))}.illustrated-stage:focus-visible{outline-offset:-8px}.illustrated-ground-shadow{filter:blur(5px)}}
+@media(prefers-reduced-motion:reduce){.illustrated-breath{animation:none}.illustrated-sway{transition:none}.embroidery-focus-ring{transition:none}}
+/* The animation uses a 2D painted rig; the resting master remains unmodified. */
+.illustrated-rig{position:absolute;left:-50%;top:-16.6666667%;width:200%;height:133.3333333%;pointer-events:none;display:none;max-width:none}
+.illustrated-stage.is-performing .illustrated-rig{display:block}
+.illustrated-stage.is-performing .illustrated-character,.illustrated-stage.is-performing .illustrated-eyelids{visibility:hidden}
+.illustrated-stage.is-performing .illustrated-breath{animation:none}
+.illustrated-stage.is-performing .illustrated-sway{transform:none;transition:none}
+.illustrated-stage.is-performing .illustrated-portal{display:none}

@@ -1,0 +1,40 @@
+{
+  "revision": "180",
+  "license": "MIT; see three-LICENSE.txt",
+  "modifications": "Only module imports and documentation example import paths were changed to local relative paths; implementation is unchanged.",
+  "characterAssetLicense": {
+    "title": "Snow Rig",
+    "copyright": "Blender Foundation",
+    "source": "https://studio.blender.org/characters/snow/v4/",
+    "license": "CC BY 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "Local personalized remodeling for the avatar study; not a final approved character.",
+    "scope": "Applies to the Snow-derived replacement character asset, independently of the Three.js runtime and its MIT license. The earlier procedural study is a separate historical asset."
+  },
+  "files": [
+    {
+      "file": "GLTFLoader.js",
+      "upstream": "https://raw.githubusercontent.com/mrdoob/three.js/r180/examples/jsm/loaders/GLTFLoader.js",
+      "upstreamSHA256": "67ac5551fdafa6e349bd80c8f8e5e39c136d6b2fb1ad647db9abb21dc86f9e4a",
+      "localSHA256": "ae653b5262ac2b30c228ebd853c57096cccb77bbc9e088138d79f4a070be789c"
+    },
+    {
+      "file": "OrbitControls.js",
+      "upstream": "https://raw.githubusercontent.com/mrdoob/three.js/r180/examples/jsm/controls/OrbitControls.js",
+      "upstreamSHA256": "b97879c748170baadeb3fb84cea1ffdf4674e283dc06042f34e2acb95a76042c",
+      "localSHA256": "1b9653158e407748d60afed1a071e6211f4ed276f18f1a7d09a923bcb7eaa18f"
+    },
+    {
+      "file": "BufferGeometryUtils.js",
+      "upstream": "https://raw.githubusercontent.com/mrdoob/three.js/r180/examples/jsm/utils/BufferGeometryUtils.js",
+      "upstreamSHA256": "fda7e946b8e0b5ab39b779206589e7a1079a22eb24efb89d7223e03fdfb1f751",
+      "localSHA256": "0dbfaa550020025316a185554494fc9d2a1d7952c7dae02ed6be841b6f24fb41"
+    },
+    {
+      "file": "RoomEnvironment.js",
+      "upstream": "https://raw.githubusercontent.com/mrdoob/three.js/r180/examples/jsm/environments/RoomEnvironment.js",
+      "upstreamSHA256": "c20f0b4677f6128a138d7152b85cbef9091f4f45cdfa05adca04d40c1697c7ae",
+      "localSHA256": "f57feb413ce7640395a7003d66144cdc46bc7bbd35016297f403b6ff9179cfef"
+    }
+  ]
+}

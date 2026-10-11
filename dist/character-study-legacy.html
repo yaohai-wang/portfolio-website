@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#eeede8">
+  <meta name="robots" content="noindex,nofollow">
+  <title>头像小样 · 王耀海</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./character-study.css">
+</head>
+<body>
+  <div class="study-shell">
+    <header class="study-header">
+      <a class="back-link" href="./">← 返回主页</a>
+      <span class="study-stage">Blender 可编辑头像小样 <span>未定稿</span></span>
+      <span class="study-name">王耀海</span>
+    </header>
+    <main>
+      <div class="study-intro"><p>CHARACTER STUDY / 01</p><h1>看清每一个细节。</h1><span>转动人物，核对五官、眼神与材质。</span></div>
+      <section class="viewer" aria-label="头像三维验收视图">
+        <div id="study-canvas" class="canvas-mount"></div>
+        <div id="study-status" class="viewer-status" role="status" aria-live="polite"><span class="loading-mark" aria-hidden="true"></span><strong id="status-title">正在载入头像</strong><p id="status-detail">准备三维模型与材质。</p><button id="retry" type="button" hidden>重新加载</button></div>
+        <span id="view-label" class="view-label" aria-live="polite">正面</span>
+        <p class="viewer-hint">拖动旋转 · 滚轮或双指缩放<br><span>键盘方向键旋转，Home 复位，空格播放表情</span></p>
+        <button id="fit-view" class="fit-button" type="button" disabled>完整构图 ↗</button>
+      </section>
+      <div class="study-controls" aria-label="头像核对工具">
+        <fieldset><legend>角度</legend><div class="button-row"><button type="button" data-view="front" aria-pressed="true" disabled>正面</button><button type="button" data-view="quarter" aria-pressed="false" disabled>斜侧</button><button type="button" data-view="side" aria-pressed="false" disabled>侧面</button></div></fieldset>
+        <fieldset><legend>照明</legend><div class="button-row"><button type="button" data-light="neutral" aria-pressed="true" disabled>中性</button><button type="button" data-light="soft" aria-pressed="false" disabled>柔光</button></div></fieldset>
+        <fieldset><legend>五官</legend><div class="button-row"><button id="glasses-toggle" type="button" aria-pressed="true" disabled>摘下眼镜</button><button id="expression-toggle" type="button" aria-pressed="false" disabled>播放表情</button><button id="expression-neutral" type="button" disabled>中性表情</button></div></fieldset>
+      </div>
+      <div class="study-note"><p id="asset-note" role="status">头像载入后可检查侧面、摘镜与微表情。</p><p>仅供造型验收。当前小样不代表最终人物已完成；侧面用于检查结构，不能凭正面照片认定侧貌还原。</p></div>
+    </main>
+    <footer><span>人物 · 五官 · 表情</span><span>独立验收页，主页人物保持原版本</span><span class="source-credit">基础拓扑：<a href="https://studio.blender.org/characters/snow/v4/" target="_blank" rel="noopener noreferrer">Snow Rig © Blender Foundation</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>；本地个性化改造，未定稿。</span></footer>
+  </div>
+  <noscript><p class="noscript-note">请启用 JavaScript 以查看三维头像。<a href="./">返回主页</a></p></noscript>
+  <script type="module" src="./character-study.js"></script>
+</body>
+</html>

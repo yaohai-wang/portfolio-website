@@ -1,0 +1,77 @@
+{
+  "generator": "built-in imagegen",
+  "source": "art/desk-study/renders/desk-wide.png",
+  "backgrounds": [
+    {
+      "file": "01-watercolor.png",
+      "width": 1586,
+      "height": 992,
+      "bytes": 3011849,
+      "http": 200
+    },
+    {
+      "file": "02-comic.png",
+      "width": 1586,
+      "height": 992,
+      "bytes": 3256457,
+      "http": 200
+    },
+    {
+      "file": "03-punk.png",
+      "width": 1586,
+      "height": 992,
+      "bytes": 4100328,
+      "http": 200
+    },
+    {
+      "file": "04-mandala.png",
+      "width": 1586,
+      "height": 992,
+      "bytes": 3532401,
+      "http": 200
+    },
+    {
+      "file": "05-pop.png",
+      "width": 1586,
+      "height": 992,
+      "bytes": 3412203,
+      "http": 200
+    },
+    {
+      "file": "06-future.png",
+      "width": 1586,
+      "height": 992,
+      "bytes": 2761359,
+      "http": 200
+    },
+    {
+      "file": "07-renaissance.png",
+      "width": 1586,
+      "height": 992,
+      "bytes": 4262642,
+      "http": 200
+    },
+    {
+      "file": "08-ink.png",
+      "width": 1586,
+      "height": 992,
+      "bytes": 4103973,
+      "http": 200
+    },
+    {
+      "file": "09-graffiti.png",
+      "width": 1586,
+      "height": 992,
+      "bytes": 3330877,
+      "http": 200
+    },
+    {
+      "file": "10-offset.png",
+      "width": 1586,
+      "height": 992,
+      "bytes": 3858884,
+      "http": 200
+    }
+  ],
+  "switch": "spider-head.svg (native vector UI asset)"
+}

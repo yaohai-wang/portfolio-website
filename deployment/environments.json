@@ -1,0 +1,12 @@
+{
+  "production": {
+    "branch": "main",
+    "apiOrigin": "https://kai-portfolio-api.yaohai-personal-world.workers.dev",
+    "workerConfig": "workers/desk-chat/wrangler.production.jsonc"
+  },
+  "preview": {
+    "branch": "dev",
+    "apiOrigin": "https://kai-portfolio-api-dev.yaohai-personal-world.workers.dev",
+    "workerConfig": "workers/desk-chat/wrangler.preview.jsonc"
+  }
+}

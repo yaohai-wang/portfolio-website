@@ -1,0 +1,22 @@
+/* The active home uses finished illustration directly. No mesh is rendered. */
+:root{--ink:#333537;--soft-ink:#7a7c7e}
+body{background:#f1f0eb}
+.studio-atmosphere{background:radial-gradient(ellipse at 48% 32%,#fffefa 0%,#f5f4ef 45%,#e9e9e5 100%)}
+.studio-atmosphere::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 70%,rgba(200,215,221,.2),transparent 60%);pointer-events:none}
+.scene-canvas,.scene-canvas:active{cursor:default;touch-action:pan-y}
+.character-stage{inset:12px 0 105px}
+.person-name{bottom:36px;font-size:31px;letter-spacing:10px;text-indent:10px;font-weight:430}
+.name-button{position:relative;padding:15px 22px}
+.name-button::after{content:"";position:absolute;left:calc(50% - 10px);bottom:4px;width:20px;height:1px;background:currentColor;opacity:.18;transition:width .3s,left .3s,opacity .3s}
+.name-button:hover::after,.name-button:focus-visible::after{left:calc(50% - 24px);width:48px;opacity:.55}
+.name-button:hover{color:#795a49}
+.detail-panel{background:rgba(248,249,247,.8);-webkit-backdrop-filter:blur(38px) saturate(1.1)}
+.scene-tooltip{pointer-events:none}
+.scene-loading .person-name{opacity:1;transform:translateX(-50%)}
+.design-character{max-height:70svh;max-width:100%;width:auto;filter:none}
+.scene-fallback{padding:0;inset:6% 8%;background:transparent}
+.fallback-character{height:65%;max-width:100%;object-fit:contain}
+@media(min-width:1400px){.character-stage{inset:22px 0 116px}.person-name{bottom:44px;font-size:35px}}
+@media(max-width:900px){.character-stage{inset:18px 0 115px}.person-name{bottom:47px;font-size:29px}html[lang=en] .person-name{font-size:29px}}
+@media(max-width:420px){.character-stage{inset:18px 0 117px}.person-name{bottom:48px;font-size:27px}}
+@media(max-height:550px){.character-stage{inset:5px 0 57px}.person-name{bottom:9px;font-size:23px}html[lang=en] .person-name{font-size:24px}}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eeede8">
+  <meta name="robots" content="noindex,nofollow">
+  <title>王耀海 · 正面人物动画</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <style>
+    body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: #eeede8; color: #363735; font: 16px/1.6 system-ui, sans-serif; }
+    main { padding: 2rem; text-align: center; }
+    h1 { font-size: 1.35rem; font-weight: 500; }
+    a { color: inherit; text-underline-offset: .25em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>王耀海</h1>
+    <p>正在进入正面人物动画页面。</p>
+    <a id="home-link" href="./index.html">打开个人主页 · Open homepage · ホームへ</a>
+  </main>
+  <script>
+    const destination = new URL('./index.html', window.location.href);
+    destination.search = window.location.search;
+    destination.hash = window.location.hash;
+    document.getElementById('home-link').href = destination.href;
+    window.location.replace(destination.href);
+  </script>
+</body>
+</html>

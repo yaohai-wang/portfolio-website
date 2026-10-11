@@ -1,0 +1,21 @@
+{
+  "left": 15.78125,
+  "right": 84.21875,
+  "top": 13.25,
+  "bottom": 88.25,
+  "anchorX": 49.27741885185242,
+  "anchorY": 84.03534144163132,
+  "anchorObject": "monitor_contact",
+  "contactWorld": [
+    0.0,
+    0.054999999701976776,
+    0.027000000700354576
+  ],
+  "size": [
+    640,
+    800
+  ],
+  "renderStyle": "Sprayed flecks and vivid pigment splashes on painted tonal planes",
+  "geometry": "Shared physical head, lenses and concealed screen-edge clip; no display pedestal",
+  "shader": "Geometry normals + stepped illustration pigments + procedural print/paint + AO; physical backface ink shell"
+}

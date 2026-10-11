@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="430" viewBox="0 0 460 430">
+  <defs><filter id="spray"><feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="3" seed="31" result="noise"/><feComposite in="noise" in2="SourceGraphic" operator="in"/><feColorMatrix type="saturate" values=".4"/></filter></defs>
+  <g fill="none" stroke-linecap="round"><path d="M-28 48Q36 11 127 19t74-18M307 421q96-56 169-47" stroke="#5eaa9b" stroke-width="45" opacity=".17"/><path d="m-9 391 105-34m-77 52 43-24M358 33l121 43" stroke="#ba4c89" stroke-width="18" opacity=".2"/><path d="m2 73 83-26m-38 13 1 29m354 303 44-15m-15 8v31" stroke="#6375b5" stroke-width="3" opacity=".35"/></g>
+  <g fill="#403953" opacity=".2"><circle cx="25" cy="131" r="1.5"/><circle cx="32" cy="119" r=".6"/><circle cx="43" cy="128" r="2"/><circle cx="17" cy="117" r=".8"/><circle cx="10" cy="139" r=".7"/><circle cx="51" cy="119" r=".7"/><circle cx="64" cy="139" r=".9"/><circle cx="37" cy="144" r=".5"/><circle cx="397" cy="295" r="1"/><circle cx="407" cy="307" r="2"/><circle cx="418" cy="294" r=".6"/><circle cx="427" cy="318" r=".8"/><circle cx="391" cy="323" r=".7"/><circle cx="429" cy="281" r=".6"/><circle cx="369" cy="305" r=".5"/></g>
+  <path d="M0 0h152L0 85Zm460 345v85H323Z" fill="#646778" filter="url(#spray)" opacity=".15"/>
+</svg>

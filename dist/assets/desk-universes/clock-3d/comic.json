@@ -1,0 +1,57 @@
+{
+  "css": {
+    "left": "42%",
+    "top": "64%",
+    "width": "16%",
+    "height": "19%"
+  },
+  "screenCorners": {
+    "topLeft": [
+      46.75123989582062,
+      70.84544003009796
+    ],
+    "topRight": [
+      54.71857190132141,
+      68.61894130706787
+    ],
+    "bottomRight": [
+      54.6900749206543,
+      74.83574748039246
+    ],
+    "bottomLeft": [
+      46.771448850631714,
+      77.23555862903595
+    ]
+  },
+  "screenLogicalSize": [
+    300,
+    135
+  ],
+  "physicalBounds": {
+    "left": 44.77775990962982,
+    "right": 54.849082231521606,
+    "top": 66.6318416595459,
+    "bottom": 77.71008908748627
+  },
+  "worldCenter": [
+    -0.019999999552965164,
+    0.028999999165534973,
+    0.7950000166893005
+  ],
+  "physicalSizeMeters": [
+    0.255,
+    0.088,
+    0.125
+  ],
+  "fullFrameSize": [
+    4758,
+    2976
+  ],
+  "source": "Native Blender rounded weather clock; real procedural paint/halftone/crosshatch; blank screen for live DOM",
+  "size": [
+    761,
+    566
+  ],
+  "style": "comic",
+  "surfaceTechnique": "Graphic three-tone shading and shadow halftone"
+}

@@ -1,0 +1,59 @@
+{
+  "size": [
+    799,
+    572
+  ],
+  "overlay": "native-render-border",
+  "fullFrameSize": [
+    4758,
+    2976
+  ],
+  "css": {
+    "left": "5.2%",
+    "top": "67.8%",
+    "width": "16.8%",
+    "height": "19.2%"
+  },
+  "physicalBounds": {
+    "left": 10.200349241495132,
+    "top": 72.59870171546936,
+    "right": 16.652925312519073,
+    "bottom": 81.91681951284409
+  },
+  "clickable": {
+    "left": 10.200349241495132,
+    "top": 72.59870171546936,
+    "width": 6.452576071023941,
+    "height": 9.318117797374725
+  },
+  "worldCenter": [
+    -0.8976176381111145,
+    0.3324892818927765,
+    0.7896999716758728
+  ],
+  "deskContact": [
+    13.9,
+    79.8
+  ],
+  "rotationDegrees": -22,
+  "physicalSizeMeters": [
+    0.149,
+    0.181,
+    0.115
+  ],
+  "shadow": "Cycles local desk shadow catcher included",
+  "camera": {
+    "location": [
+      -1.899999976158142,
+      -3.25,
+      2.0999999046325684
+    ],
+    "target": [
+      0.06,
+      0.16,
+      1.2
+    ],
+    "lens": 54
+  },
+  "source": "Original native Blender geometry, user supplied Nikon D5600 photograph as visual reference only"
+}

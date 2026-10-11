@@ -1,0 +1,16 @@
+{
+  "library": "three.js",
+  "tag": "r180",
+  "revision": "180",
+  "license": "MIT",
+  "sources": {
+    "GLTFExporter.js": "https://raw.githubusercontent.com/mrdoob/three.js/r180/examples/jsm/exporters/GLTFExporter.js",
+    "three-LICENSE.txt": "https://raw.githubusercontent.com/mrdoob/three.js/r180/LICENSE"
+  },
+  "upstreamExporterSHA256": "e7c29444454eb321b39e4c8b3062944f4fd5299a0e7483e9cb8c0594cdec829f",
+  "localExporterSHA256": "953862ff7d39c2039f66532a27c04414389b5a49b4f147c3d85e4e836a6f0cda",
+  "modifications": [
+    "Only the bare import from 'three' was rewritten to '../../dist/vendor/three.module.js'."
+  ],
+  "textureUtils": "Not required: this model uses CanvasTexture; compressed textures are not accepted by this export script."
+}

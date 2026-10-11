@@ -1,0 +1,102 @@
+[
+  {
+    "style": "watercolor",
+    "file": "watercolor.png",
+    "geometry": "7494abacf23aa606f3d5f0df562d7198a8dad6ca64a6eac61f3a79226649d2e5",
+    "objects": 1847,
+    "engine": "BLENDER_EEVEE_NEXT",
+    "width": 1920,
+    "height": 1200,
+    "seconds": 73.9
+  },
+  {
+    "style": "comic",
+    "file": "comic.png",
+    "geometry": "7494abacf23aa606f3d5f0df562d7198a8dad6ca64a6eac61f3a79226649d2e5",
+    "objects": 1847,
+    "engine": "BLENDER_EEVEE_NEXT",
+    "width": 1920,
+    "height": 1200,
+    "seconds": 213.39
+  },
+  {
+    "style": "punk",
+    "file": "punk.png",
+    "geometry": "7494abacf23aa606f3d5f0df562d7198a8dad6ca64a6eac61f3a79226649d2e5",
+    "objects": 1847,
+    "engine": "BLENDER_EEVEE_NEXT",
+    "width": 1920,
+    "height": 1200,
+    "seconds": 64.62
+  },
+  {
+    "style": "mandala",
+    "file": "mandala.png",
+    "geometry": "7494abacf23aa606f3d5f0df562d7198a8dad6ca64a6eac61f3a79226649d2e5",
+    "objects": 1847,
+    "engine": "BLENDER_EEVEE_NEXT",
+    "width": 1920,
+    "height": 1200,
+    "seconds": 34.86
+  },
+  {
+    "style": "pop",
+    "file": "pop.png",
+    "geometry": "7494abacf23aa606f3d5f0df562d7198a8dad6ca64a6eac61f3a79226649d2e5",
+    "objects": 1847,
+    "engine": "BLENDER_EEVEE_NEXT",
+    "width": 1920,
+    "height": 1200,
+    "seconds": 41.2
+  },
+  {
+    "style": "future",
+    "file": "future.png",
+    "geometry": "7494abacf23aa606f3d5f0df562d7198a8dad6ca64a6eac61f3a79226649d2e5",
+    "objects": 1847,
+    "engine": "BLENDER_EEVEE_NEXT",
+    "width": 1920,
+    "height": 1200,
+    "seconds": 128.91
+  },
+  {
+    "style": "renaissance",
+    "file": "renaissance.png",
+    "geometry": "7494abacf23aa606f3d5f0df562d7198a8dad6ca64a6eac61f3a79226649d2e5",
+    "objects": 1847,
+    "engine": "BLENDER_EEVEE_NEXT",
+    "width": 1920,
+    "height": 1200,
+    "seconds": 102.04
+  },
+  {
+    "style": "ink",
+    "file": "ink.png",
+    "geometry": "7494abacf23aa606f3d5f0df562d7198a8dad6ca64a6eac61f3a79226649d2e5",
+    "objects": 1847,
+    "engine": "BLENDER_EEVEE_NEXT",
+    "width": 1920,
+    "height": 1200,
+    "seconds": 95.42
+  },
+  {
+    "style": "graffiti",
+    "file": "graffiti.png",
+    "geometry": "7494abacf23aa606f3d5f0df562d7198a8dad6ca64a6eac61f3a79226649d2e5",
+    "objects": 1847,
+    "engine": "BLENDER_EEVEE_NEXT",
+    "width": 1920,
+    "height": 1200,
+    "seconds": 114.52
+  },
+  {
+    "style": "offset",
+    "file": "offset.png",
+    "geometry": "7494abacf23aa606f3d5f0df562d7198a8dad6ca64a6eac61f3a79226649d2e5",
+    "objects": 1847,
+    "engine": "BLENDER_EEVEE_NEXT",
+    "width": 1920,
+    "height": 1200,
+    "seconds": 118.68
+  }
+]

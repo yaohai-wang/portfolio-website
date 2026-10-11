@@ -1,0 +1,21 @@
+name: Check website
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - run: node scripts/check.mjs
+      - run: node --test tests/*.test.mjs
+      - run: node scripts/build-pages.mjs
+        env:
+          DEPLOY_BRANCH: ${{ github.head_ref || github.ref_name }}

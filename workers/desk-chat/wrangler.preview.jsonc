@@ -1,0 +1,19 @@
+{
+  "name": "kai-portfolio-api-dev",
+  "main": "index.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "ai": {"binding": "AI"},
+  "ratelimits": [{"name": "CHAT_RATE_LIMITER", "namespace_id": "2026101103", "simple": {"limit": 3, "period": 60}}],
+  "vars": {
+    "WORKERS_AI_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "PREVIEW_SITE_HOST": "yaohai-portfolio.pages.dev",
+    "ALLOWED_ORIGINS": "http://127.0.0.1:4173,http://localhost:4173,http://127.0.0.1:4175,http://localhost:4175,https://dev.yaohai-portfolio.pages.dev",
+    "CHAT_MAX_CONCURRENT": "1",
+    "CHAT_REQUESTS_PER_MINUTE": "6",
+    "CHAT_CLIENT_REQUESTS_PER_MINUTE": "3",
+    "CHAT_REQUESTS_PER_DAY": "20",
+    "CHAT_TIMEOUT_MS": "45000"
+  },
+  "observability": {"enabled": false}
+}

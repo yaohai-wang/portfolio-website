@@ -1,0 +1,435 @@
+{
+  "generatedAt": "2026-10-11T08:05:26.858Z",
+  "refreshIntervalSeconds": 21600,
+  "categories": [
+    {
+      "id": "world-ai",
+      "label": "世界 AI",
+      "sourceUrl": "https://news.google.com/search?q=artificial%20intelligence",
+      "checkedAt": "2026-10-11T08:05:26.858Z",
+      "expectedCount": 10,
+      "updatedAt": "2026-10-11T08:05:26.858Z",
+      "status": "live",
+      "items": [
+        {
+          "id": "e5f705685192e78d",
+          "title": "The problem with your AI therapist",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQRHpmWXBXUGZEam1JbGNZTUdtSXpKZ3oyQTM4cjFVel9JZ1h5NkJwbFNWVE9CbXMydmtvcm9iTFFWZ2EwYXVMX1pCTmNma2o1alF3TllVVlNKU0djQWptNVMzWHVOZUxBNUVYOS1JNGFETFNTb0NsZS1Nc0N6MmtsTjEzXzc?oc=5",
+          "source": "Financial Times",
+          "publishedAt": "2026-10-11T04:00:16.000Z"
+        },
+        {
+          "id": "a2cf4f0067d925f8",
+          "title": "In Silicon Valley, AI founders cheer Trump’s calls for the industry to police itself on safety",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPX291RmlBcG5lT01mbXhCeFVFUGRkaVppc1FBcjEzU1J4NlVsdng1ZnZTaS04VmFIV2xRNDhzRGY2MVJhMTMzUm50bDRBYVpFSnlNMjE1R2o1Z2cxU1lxeWhiSWhIbjlrbDhQblZ6dmFLVFRhYzlVWDIyY1JoOFhaQXBqaC1xbWdKSy1kWVBGYw?oc=5",
+          "source": "AP News",
+          "publishedAt": "2026-10-11T03:03:00.000Z"
+        },
+        {
+          "id": "8b67b9316f195612",
+          "title": "AI is creating a 'human premium' for art made by people. But will it hold?",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE82U3g1TEhGeGhWTHJYYnlYeGR2SHJiWHVieWYwei0teDJRSDdodVVmN2lnNnNEel92a1RXei1mMy11Nm5LX1ZkRHNGZzczbzNXd29RM3FGY3IyeUU?oc=5",
+          "source": "BBC",
+          "publishedAt": "2026-10-10T23:18:16.000Z"
+        },
+        {
+          "id": "1bb363a2e3490ee0",
+          "title": "Microsoft’s Satya Nadella says AI models need an ‘emergency brake’",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOdkNKbTdSU3VkMlhaaTY4ZmdjQ3dGWlFQbkpXTnNjMkZCVDkyenpBaUVBRk5vQzdXQWFIbk1Waks1YjNjWnVBV056T04tcGczUW1PUHhnSU5oQ2JUYmtTckdqemVTTEFOWjBHT01DaVJESXVoMDdZdURfT2pjNmU0ZVlvWGV2TFpGMnNoeTJxUkIxSENjbWlyaTAzVnFhcDQ?oc=5",
+          "source": "TechCrunch",
+          "publishedAt": "2026-10-10T21:47:51.000Z"
+        },
+        {
+          "id": "b52ca330e1c748e8",
+          "title": "Nvidia in talks to invest further in Reflection AI or buy it, FT reports",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQQXpmTnVsdlhWdUt0a0hnSUg1YUVoRWNhT2JSQ24yeHFvRWVPdG5SNzNsWkNLVS0zbng0UWZrMS1zaGtXRmNzRThMamRUNXJPUGRwX09vN2J0dXFSUW9ZSThFeGZ6bTg5bnFqVVktSk91RzBNMkN0MGFOX2FSSEFZMzZ4TXhMb1dsc1hpLUwtY1pmeERoMnE0M2llTEI0X1V2cGxRc1UtMnpYUmc?oc=5",
+          "source": "Reuters",
+          "publishedAt": "2026-10-10T19:33:44.000Z"
+        },
+        {
+          "id": "d3a7e47c004974a8",
+          "title": "Nvidia in talks to acquire US ‘open’ model start-up Reflection AI",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNSFAzNzlXTG5BbHZkbU5EX3lMZEl6Z3ZROVJPbE5NbFNwdXQtZ3N3cDlCYTNBVlg2VF9fTVE5RnIxS0I3b0dUejNudmZseG03RzVCdTBBS3hWaWM5S05KYV9WLWVOMENkODV0N2RXQzctank0bVpfSWo1bjNmbGg0Wi1RWFA?oc=5",
+          "source": "Financial Times",
+          "publishedAt": "2026-10-10T18:14:28.000Z"
+        },
+        {
+          "id": "c087f15ca3c9b46f",
+          "title": "A timeline of developments in AI safety since the attack on Hugging Face",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPaUdUMlp0Z0xkQTl3clhkT2VWYy1EclBLWWpQOGJJc1Bad2xkdTk5eGR3YmdEUC1EZmtibnFZREhkV1BzLURrTlNkbnRDVDRqS1RrUHFhRy1TSGRpeWVldEtfbG1GY2YtQW9VSnZpV3BFM0VhcFlhQXhzOWFiampadkdleFJpYXZxLTdLSGRXcUJ5dE0ta1ZDVjJtaw?oc=5",
+          "source": "AP News",
+          "publishedAt": "2026-10-10T16:41:00.000Z"
+        },
+        {
+          "id": "f3d6f2015b1e1b54",
+          "title": "Anthropic’s Claude AI submits a false tip on a Philadelphia unsolved homicide case",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOLXhqV3p0UGc3M1lxVTI0RG1qMXJmd0Rnb3ZXbDdQQXpqYjEwcGplMkgtTXdBRjJRcVBYclRmMGlSYzV1RS0yM1VCN1JkYlhDekU1LXNsNVB3SFJKM1RWZEpCQnlQTTVadjNpSXZoQi1oVVhtVVY5REprcHRZRFNQdE5RWl9lTnVwMnAxZE9NanVBNmdIR1pzOFRXM1NjLTFHcVE?oc=5",
+          "source": "AP News",
+          "publishedAt": "2026-10-10T16:11:44.000Z"
+        },
+        {
+          "id": "aa6e9ad4e5c362ac",
+          "title": "Anthropic is cutting off its internal evaluations from the internet",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPa2xCTW03U0tfNkxxUDMyUEtsLXhvTUhaZWdtVlRhcmJCc2dLU1FtSXptZlZhZ0pCODI3NkpPWkhOVkZCYWlhenhNVEtQd1NjdU5za21Pbm9VVl8zQjh3bzNrcHhHOWR0eXJyY1NUZEtPMUJ0ZG4xNmFfS3R0T2NJTGxITVpvdGMwdDdYS3dUUXg4YnVseFV5a1JETGFqT29SY05mbWxBTjU4NjIzS1MzN05wWk9nOFM0OWh2LXJ6aUlsM0V1RlE?oc=5",
+          "source": "The Verge",
+          "publishedAt": "2026-10-10T14:41:16.000Z"
+        },
+        {
+          "id": "5dad47ddc79fcecd",
+          "title": "AI agent makers are promising privacy — will they deliver?",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPS0hzZ3h3OHJXbWRqNkc5ZmROTkJKaXZtQ2p3MmktTUZ0WG91YmJUUUVaWGk0cV84YU4zWVBJTDl5dTlRakhmNC11cld3MTc5M1hMOU1kTnQyd254cW5CTDRqVU1IQjBDR2dMdDRQWDVpdGRmT1ZuY3hjTFlhQjVGU0pMZ2RURWVXMnVyWlExcTNYcjdJTWJLSmlkWDFLZ3NjcGx2VUJyenExZzA?oc=5",
+          "source": "The Verge",
+          "publishedAt": "2026-10-10T13:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "china-ai",
+      "label": "中国 AI",
+      "sourceUrl": "https://news.google.com/search?q=中国%20人工智能",
+      "checkedAt": "2026-10-11T08:05:26.858Z",
+      "expectedCount": 10,
+      "updatedAt": "2026-10-11T08:05:26.858Z",
+      "status": "live",
+      "items": [
+        {
+          "id": "0996fec04469c0c4",
+          "title": "【大华股份荣获中国（广西）-东盟“人工智能+应急管理”科技创新大赛二等奖】PjTime.COM 技术介绍大华",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE56amhGMFRPY29EMkxPWHU5aEFqNW41YlI4MkhHSlV3R21LcXNnX2xIRWZWY2Uwa2k4QmFoem16UXBscjJyVksyNU1lZXJZRmV5dXFHV0t6TUhScUU?oc=5",
+          "source": "投影时代",
+          "publishedAt": "2026-10-11T06:45:00.000Z"
+        },
+        {
+          "id": "5bd048541fd575ac",
+          "title": "中国科学院工业人工智能研究所PAIWorld将在2026物理AI与世界模型大会发布",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9HMUp4SE9XSXN3SmNjUnc1cjN6ek9VcHotbDZ3NENjOHVuQmx1Z1k0cE1ZWkNnZW1qaEdJaUZ5Zjg4R1g3R2llOGp5WnFkWS1QVWp3RVpGRVNNTUdwdzJKOG9CRVVuZU8xZi1FNmozSGJkRjh5?oc=5",
+          "source": "新华网江苏频道",
+          "publishedAt": "2026-10-11T03:19:30.000Z"
+        },
+        {
+          "id": "4f8b78778f2ab7c2",
+          "title": "人工智能正导致中国上班族一个人做三个人的工作。",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPSEZUa3YxN1B3eTR4emF5cFZZZFIxOGdxdTdpdHJxcTB3VE5qMC1kU2JBd2JhalhPQnlWSFhaYjc4Mzd5ejVyTlFEUnNRVl9KOXoxcXYwRWlIYkg0cW0xa1EycnM3RGlHZ19VNGRoNjdsRktKU3hwOUc4UUd6SU9DUjN6aG5vRGdBVzZrOVNQMHE0T0pf?oc=5",
+          "source": "Vietnam.vn",
+          "publishedAt": "2026-10-11T03:09:36.000Z"
+        },
+        {
+          "id": "f82ece16308306c9",
+          "title": "中国AI竞争从争夺算力转向经营算力：数据中心扩张、模型降价与阿里资本开支",
+          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBydnM1WnJxMHV6ekg5bXRXS2pNSnJBeW9EWnB1Q1U4WEFyUDNHRzN1YlRJdjhwOVFzZTdicFpBTE1xd0Z3aktnQ1lnemo2NV8xUmFNOQ?oc=5",
+          "source": "虎嗅网",
+          "publishedAt": "2026-10-11T02:42:15.000Z"
+        },
+        {
+          "id": "dfb51b98745de436",
+          "title": "科研需要AI，AI需要什么|中国科学院文献情报中心|光明日报|大模型|语料库|科技_手机新浪网",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9sT0J3SEV5aEtQVEFqWWxZb2ctUXhRR0dnODlrUldOb19RRzNvOVFKWkl6OFh4SVZSSm5zU2E4cThRcThGN1NHSU1MeGdYZ2J1SEEwaW5RZmc2U2ZSZmZuM2dlS0JNZEsyVzJBbXdUOVVSZ2ZsREVWZA?oc=5",
+          "source": "新浪财经",
+          "publishedAt": "2026-10-11T02:41:35.000Z"
+        },
+        {
+          "id": "357d215c20efb653",
+          "title": "【安徽经济报】我省推出“AI造物”系列赛事",
+          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBOaFI4X1V3Z0FPSktlWTYtYlV6VTVUTDRVbWt0cEI3M29HUDdSSTNrenVDNS1LVkdOQzlCdVB5eWIzNWVHOWZUTGJCVndNMnpZV1RBcU1hZw?oc=5",
+          "source": "中国科大新闻网",
+          "publishedAt": "2026-10-10T16:53:31.000Z"
+        },
+        {
+          "id": "b0e2c3ad4148ebb9",
+          "title": "中国AI产业第一大省，呼之欲出",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPLUJDV21qVmtJa1RKQ0ZsYTBGY25QcUxzRmkzV0hEQmdTRVJVenYtSThJNXVxX3BuNUxVZVh1QVd0ZmtIN1ZjVWdmSUlLaWlCNlJnMGViZ3E2TnlxYi1RQm15d0twbHlBODNnQWRtbi15WHluSnY5eURfQTR3ckM5Sg?oc=5",
+          "source": "新浪网",
+          "publishedAt": "2026-10-10T14:10:00.000Z"
+        },
+        {
+          "id": "3157e01cd6b295a8",
+          "title": "“算力资源借我一用”…拖中国AI后腿的芯片",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPYzdjU2Z5b1pvZ01uLUpubU5DSjFPOFF6clZMUUVZdjRyRkY1SENqMG5MVF91dTctVGEzQzlkd21oZXoyV2daMGtRTDFLY3Q2Q2hTNl8wS2FJM1hRano2czJHRC01cmZHU21CM1F5QkdSbUFOTFpiZ2xMWEJkc0IweEhjYmd2bzd5SEJVX0Ntei1NNzU4OVRVSUFremRHSTNX?oc=5",
+          "source": "朝鮮日報中文版",
+          "publishedAt": "2026-10-10T13:54:13.000Z"
+        },
+        {
+          "id": "b9531c4a28a7bb13",
+          "title": "微言微语 - 中国掀起AI 历史剧热潮却引发历史叙事权与AI创作边界的争议",
+          "url": "https://news.google.com/rss/articles/CBMi2wNBVV95cUxQTkNZZEhIbzlpTWlIQzNvclA0MUVQNzZLYnhmQmprQ0tKbVNkRkgteUItU0ZjRVJsaU9xcWFSbXc4V01pbWRpN3BfLVlvcnpNWXJ2eTd2ajR5WXExSU5RWnZVM19fWHA2bUpoaE4yTVNSUHFWeU9CaDh1TVVJbVV1Tms0S3dmWHJUd1Fndk15QmJDZGczSGFCMUh0ajJGTTF5ZWpGZW1aR2M4Si0wcUNveGFvUzRaeTNBdThQZzVicmVnZHhpeGR2Q1dzZVRBU0pxMGVkV2JyeXV5WEstN2xGUnNKeTJIMnc4VmJKNmltOHBQVUdpb193TV9IeGw2TWxuY0RqaFR5ZUtNdm1TbDQzRjMzTkxoT1hxWTc4U1k2Y1VfZ0tUVUFvQ1p4SlhrS3FNV3VXY3NqZlZTMjJCU05aXzZ5SjNhZEczSkZFZkFBNHpwTWU1eXhvVFNMaW9MU1lzblBfaGQ3TVJKQm10NEtfTkdfeG1hOWFBc3lDSHljckE0ZEc5eExfbWNWQ3dUaTEwMHQ0WlZDYmFOQThtTkRBZXpVNlNLeGwxSmtJS1ZNVElNRmE3ZU9VeTBkTkpURU5MZXhDR05wWmgxbmU5c2NDNFRBQ1U5b1BnMnlN?oc=5",
+          "source": "RFI",
+          "publishedAt": "2026-10-10T12:17:45.000Z"
+        },
+        {
+          "id": "e502c5796ec42eed",
+          "title": "让AI会“动手”更会“动脑” 中国科学院工业人工智能研究所PAIWorld将在2026物理AI与世界模型大会发布",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxObnczMV9IV0ZMbE5rc1RWdkpXSzdBV3dKVmxvdExLVDhPMDRPYnpqampnQ1RCRnI2NXRXUUdqeEszSktzSTRYM3NqeEI3SGl3MnVrVXByRGhpMHhwcWJpa3hRTG44SEk3b29hQ3RCU0Zzbm5zNGR4bEVWdE9rRzlyU2trYw?oc=5",
+          "source": "新浪网",
+          "publishedAt": "2026-10-10T11:40:54.000Z"
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "label": "建筑",
+      "sourceUrl": "https://www.archdaily.com/",
+      "checkedAt": "2026-10-11T08:05:26.858Z",
+      "expectedCount": 10,
+      "updatedAt": "2026-10-11T08:05:26.858Z",
+      "status": "live",
+      "items": [
+        {
+          "id": "bbe554ebfb951172",
+          "title": "Mahachai Residence / Patara Architects",
+          "url": "https://www.archdaily.com/1186228/mahachai-residence-patara-architects",
+          "source": "ArchDaily",
+          "publishedAt": "2026-10-10T21:00:00.000Z"
+        },
+        {
+          "id": "3b8a4777ca725106",
+          "title": "Prukpirom House Renovation (PPR House) / S+S Architects",
+          "url": "https://www.archdaily.com/1186235/prukpirom-house-renovation-ppr-house-s-plus-s-architects",
+          "source": "ArchDaily",
+          "publishedAt": "2026-10-10T17:00:00.000Z"
+        },
+        {
+          "id": "68dd843090b624fd",
+          "title": "La Negrita House / Estudio Palacios",
+          "url": "https://www.archdaily.com/1186656/la-negrita-house-estudio-palacios",
+          "source": "ArchDaily",
+          "publishedAt": "2026-10-10T16:00:00.000Z"
+        },
+        {
+          "id": "6a12ffa56167796b",
+          "title": "Haras House / Felipe Hess Arquitetos",
+          "url": "https://www.archdaily.com/1032917/haras-house-felipe-hess-arquitetos",
+          "source": "ArchDaily",
+          "publishedAt": "2026-10-10T15:00:00.000Z"
+        },
+        {
+          "id": "a2fa1758f5de51ec",
+          "title": "CASA MG / Startup Architettura",
+          "url": "https://www.archdaily.com/1186467/casa-mg-startup-architettura",
+          "source": "ArchDaily",
+          "publishedAt": "2026-10-10T11:00:00.000Z"
+        },
+        {
+          "id": "9b8a0023d95b47ce",
+          "title": "Acronym Collective Studio transforms former brewery in Czech Republic into community centre",
+          "url": "https://www.dezeen.com/2026/10/10/brewery-cultural-centre-brno-acronym-collective-studio/",
+          "source": "Dezeen",
+          "publishedAt": "2026-10-10T10:00:16.000Z"
+        },
+        {
+          "id": "358544ab342de7db",
+          "title": "Childcare Centre Mowgli / Natrufied Architecture",
+          "url": "https://www.archdaily.com/1186615/childcare-centre-mowgli-natrufied-architecture",
+          "source": "ArchDaily",
+          "publishedAt": "2026-10-10T10:00:00.000Z"
+        },
+        {
+          "id": "547f6aef3878b299",
+          "title": "The Future as Propaganda: Soviet Architecture in Kazakhstan and the Imagery of a New Era",
+          "url": "https://www.archdaily.com/1185733/the-future-as-propaganda-soviet-architecture-in-kazakhstan-and-the-imagery-of-a-new-era",
+          "source": "ArchDaily",
+          "publishedAt": "2026-10-10T07:30:00.000Z"
+        },
+        {
+          "id": "15ed88a4d74358fe",
+          "title": "An unfinished domestic device as a threshold between interior and landscape / EX.",
+          "url": "https://www.archdaily.com/1186084/an-unfinished-domestic-device-as-a-threshold-between-interior-and-landscape-studio-ex",
+          "source": "ArchDaily",
+          "publishedAt": "2026-10-10T06:00:00.000Z"
+        },
+        {
+          "id": "80e9e70af0c17794",
+          "title": "This week Jaguar's much-anticipated Type 01 electric car was unveiled",
+          "url": "https://www.dezeen.com/2026/10/10/jaguar-type-01-electric-car-this-week/",
+          "source": "Dezeen",
+          "publishedAt": "2026-10-10T05:00:58.000Z"
+        }
+      ]
+    },
+    {
+      "id": "weibo",
+      "label": "微博热点",
+      "sourceUrl": "https://s.weibo.com/top/summary?cate=realtimehot",
+      "checkedAt": "2026-10-11T08:05:26.858Z",
+      "expectedCount": 10,
+      "updatedAt": "2026-10-11T08:05:26.858Z",
+      "status": "live",
+      "items": [
+        {
+          "id": "2270082b7e230fa6",
+          "title": "大二专科生称靠切片三年赚七百万",
+          "url": "https://s.weibo.com/weibo?q=%E5%A4%A7%E4%BA%8C%E4%B8%93%E7%A7%91%E7%94%9F%E7%A7%B0%E9%9D%A0%E5%88%87%E7%89%87%E4%B8%89%E5%B9%B4%E8%B5%9A%E4%B8%83%E7%99%BE%E4%B8%87",
+          "source": "微博热搜 · 60s 聚合",
+          "rank": 1,
+          "observedAt": "2026-10-11T08:05:26.858Z",
+          "heat": 1187714
+        },
+        {
+          "id": "1d1e68d95b9d4ae0",
+          "title": "双方父母都觉得自己占了天大的便宜",
+          "url": "https://s.weibo.com/weibo?q=%E5%8F%8C%E6%96%B9%E7%88%B6%E6%AF%8D%E9%83%BD%E8%A7%89%E5%BE%97%E8%87%AA%E5%B7%B1%E5%8D%A0%E4%BA%86%E5%A4%A9%E5%A4%A7%E7%9A%84%E4%BE%BF%E5%AE%9C",
+          "source": "微博热搜 · 60s 聚合",
+          "rank": 2,
+          "observedAt": "2026-10-11T08:05:26.858Z",
+          "heat": 868347
+        },
+        {
+          "id": "32ff18547435aba1",
+          "title": "这些文物见证伟大远征",
+          "url": "https://s.weibo.com/weibo?q=%E8%BF%99%E4%BA%9B%E6%96%87%E7%89%A9%E8%A7%81%E8%AF%81%E4%BC%9F%E5%A4%A7%E8%BF%9C%E5%BE%81",
+          "source": "微博热搜 · 60s 聚合",
+          "rank": 3,
+          "observedAt": "2026-10-11T08:05:26.858Z",
+          "heat": 788168
+        },
+        {
+          "id": "56d4216adc3e1836",
+          "title": "代露娃被导演说没有教养",
+          "url": "https://s.weibo.com/weibo?q=%E4%BB%A3%E9%9C%B2%E5%A8%83%E8%A2%AB%E5%AF%BC%E6%BC%94%E8%AF%B4%E6%B2%A1%E6%9C%89%E6%95%99%E5%85%BB",
+          "source": "微博热搜 · 60s 聚合",
+          "rank": 4,
+          "observedAt": "2026-10-11T08:05:26.858Z",
+          "heat": 715050
+        },
+        {
+          "id": "c8d797794ab7ebdf",
+          "title": "社保应该在应保尽保下功夫",
+          "url": "https://s.weibo.com/weibo?q=%E7%A4%BE%E4%BF%9D%E5%BA%94%E8%AF%A5%E5%9C%A8%E5%BA%94%E4%BF%9D%E5%B0%BD%E4%BF%9D%E4%B8%8B%E5%8A%9F%E5%A4%AB",
+          "source": "微博热搜 · 60s 聚合",
+          "rank": 5,
+          "observedAt": "2026-10-11T08:05:26.858Z",
+          "heat": 411609
+        },
+        {
+          "id": "155b62cee08e028b",
+          "title": "梅艳芳连灵位上的籍贯信息都是假的",
+          "url": "https://s.weibo.com/weibo?q=%E6%A2%85%E8%89%B3%E8%8A%B3%E8%BF%9E%E7%81%B5%E4%BD%8D%E4%B8%8A%E7%9A%84%E7%B1%8D%E8%B4%AF%E4%BF%A1%E6%81%AF%E9%83%BD%E6%98%AF%E5%81%87%E7%9A%84",
+          "source": "微博热搜 · 60s 聚合",
+          "rank": 6,
+          "observedAt": "2026-10-11T08:05:26.858Z",
+          "heat": 396334
+        },
+        {
+          "id": "b5c3e619358cd2e2",
+          "title": "46岁数学家凭AI炒股登上富豪榜",
+          "url": "https://s.weibo.com/weibo?q=46%E5%B2%81%E6%95%B0%E5%AD%A6%E5%AE%B6%E5%87%ADAI%E7%82%92%E8%82%A1%E7%99%BB%E4%B8%8A%E5%AF%8C%E8%B1%AA%E6%A6%9C",
+          "source": "微博热搜 · 60s 聚合",
+          "rank": 7,
+          "observedAt": "2026-10-11T08:05:26.858Z",
+          "heat": 352005
+        },
+        {
+          "id": "fff49c43da53eebc",
+          "title": "尼泊尔再次暴发严重山洪",
+          "url": "https://s.weibo.com/weibo?q=%E5%B0%BC%E6%B3%8A%E5%B0%94%E5%86%8D%E6%AC%A1%E6%9A%B4%E5%8F%91%E4%B8%A5%E9%87%8D%E5%B1%B1%E6%B4%AA",
+          "source": "微博热搜 · 60s 聚合",
+          "rank": 8,
+          "observedAt": "2026-10-11T08:05:26.858Z",
+          "heat": 318847
+        },
+        {
+          "id": "54a77f3b1a4440b0",
+          "title": "被字节开除实习生创业获2亿美元估值",
+          "url": "https://s.weibo.com/weibo?q=%E8%A2%AB%E5%AD%97%E8%8A%82%E5%BC%80%E9%99%A4%E5%AE%9E%E4%B9%A0%E7%94%9F%E5%88%9B%E4%B8%9A%E8%8E%B72%E4%BA%BF%E7%BE%8E%E5%85%83%E4%BC%B0%E5%80%BC",
+          "source": "微博热搜 · 60s 聚合",
+          "rank": 9,
+          "observedAt": "2026-10-11T08:05:26.858Z",
+          "heat": 257624
+        },
+        {
+          "id": "8ffc67a21a7a1612",
+          "title": "高芙回复张帅支持",
+          "url": "https://s.weibo.com/weibo?q=%E9%AB%98%E8%8A%99%E5%9B%9E%E5%A4%8D%E5%BC%A0%E5%B8%85%E6%94%AF%E6%8C%81",
+          "source": "微博热搜 · 60s 聚合",
+          "rank": 10,
+          "observedAt": "2026-10-11T08:05:26.858Z",
+          "heat": 257115
+        }
+      ],
+      "dataSource": "微博热搜 · 60s 聚合",
+      "dataSourceUrl": "https://github.com/vikiboss/60s",
+      "aggregated": true,
+      "note": "榜单由 60s 公开聚合提供，保留微博原话题链接；上游未提供发布时间，显示本次抓取时间。"
+    },
+    {
+      "id": "japan",
+      "label": "日本",
+      "sourceUrl": "https://news.web.nhk/newsweb/",
+      "checkedAt": "2026-10-11T08:05:26.858Z",
+      "expectedCount": 10,
+      "updatedAt": "2026-10-11T08:05:26.858Z",
+      "status": "live",
+      "items": [
+        {
+          "id": "56bc41e7a3151a06",
+          "title": "石破前首相 簗農相発言を批判“全国民の代表者との認識ない”",
+          "url": "https://news.web.nhk/newsweb/na/nd-20261011de57884",
+          "source": "NHK · 政治",
+          "publishedAt": "2026-10-11T05:47:00.000Z"
+        },
+        {
+          "id": "f9265422c915d50f",
+          "title": "自民 古屋前選対委員長 台湾訪問 頼総統と会談",
+          "url": "https://news.web.nhk/newsweb/na/nd-20261011de57877",
+          "source": "NHK · 政治",
+          "publishedAt": "2026-10-11T05:09:29.000Z"
+        },
+        {
+          "id": "9344ada7cc09daf3",
+          "title": "【動画】Pickup NEWS（10月11日）",
+          "url": "https://news.web.nhk/newsweb/na/nd-20261010de57622",
+          "source": "NHK · 社会",
+          "publishedAt": "2026-10-11T04:55:30.000Z"
+        },
+        {
+          "id": "1de22ce769527a6e",
+          "title": "天皇皇后両陛下 青森で国民スポーツ大会の卓球競技を観戦",
+          "url": "https://news.web.nhk/newsweb/na/nd-20261011de57868",
+          "source": "NHK · 社会",
+          "publishedAt": "2026-10-11T03:53:00.000Z"
+        },
+        {
+          "id": "8e1813db95274c46",
+          "title": "目黒のさんま祭 不漁で解凍のサンマも人気",
+          "url": "https://news.web.nhk/newsweb/na/nd-20261011de57863",
+          "source": "NHK · 社会",
+          "publishedAt": "2026-10-11T03:24:00.000Z"
+        },
+        {
+          "id": "d1939e078cb1d1d2",
+          "title": "木原長官 \"野党と丁寧に議論 減税法案など成立を\" NHK日曜討論",
+          "url": "https://news.web.nhk/newsweb/na/nd-20261011de57836",
+          "source": "NHK · 政治",
+          "publishedAt": "2026-10-11T02:21:41.000Z"
+        },
+        {
+          "id": "5cff55dbc40f0e06",
+          "title": "茂木外相 米 ルビオ国務長官にICC制裁への日本の立場伝達",
+          "url": "https://news.web.nhk/newsweb/na/nd-20261010de57789",
+          "source": "NHK · 政治",
+          "publishedAt": "2026-10-10T22:31:00.000Z"
+        },
+        {
+          "id": "5e5c409ce9d5c15d",
+          "title": "NHK全国学校音楽コンクール 高校の部が開催",
+          "url": "https://news.web.nhk/newsweb/na/nd-20261010de57727",
+          "source": "NHK · 社会",
+          "publishedAt": "2026-10-10T20:05:00.000Z"
+        },
+        {
+          "id": "601df915a71e114f",
+          "title": "【動画】Pickup NEWS（10月10日）",
+          "url": "https://news.web.nhk/newsweb/na/nd-20261009de57476",
+          "source": "NHK · 社会",
+          "publishedAt": "2026-10-10T11:04:22.000Z"
+        },
+        {
+          "id": "8ccf5d2ddc461507",
+          "title": "将棋の西山朋佳女流四冠 女性初のプロ棋士権利獲得",
+          "url": "https://news.web.nhk/newsweb/na/nd-20261010de57697",
+          "source": "NHK · 社会",
+          "publishedAt": "2026-10-10T10:41:00.000Z"
+        }
+      ]
+    }
+  ]
+}

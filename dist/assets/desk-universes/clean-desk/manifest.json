@@ -1,0 +1,119 @@
+{
+  "revision": "remove-powerbank-earbuds-monitor-prop",
+  "generator": "builtin imagegen",
+  "retainedTrayObjects": [
+    "phone"
+  ],
+  "images": [
+    {
+      "file": "01-watercolor.png",
+      "size": [
+        1586,
+        992
+      ],
+      "bytes": 2752155,
+      "sha256": "118e67183b148baa60bc8600e893939f162e14f24ee82efafbfa70ead95c1575",
+      "httpStatus": 200,
+      "bakedMonitorProp": false
+    },
+    {
+      "file": "02-comic.png",
+      "size": [
+        1586,
+        992
+      ],
+      "bytes": 3054289,
+      "sha256": "3f34259f04075cfc33d6a688bf822c54a709d6bfda9b12e7d9568b1c68936fa9",
+      "httpStatus": 200,
+      "bakedMonitorProp": false
+    },
+    {
+      "file": "03-punk.png",
+      "size": [
+        1586,
+        992
+      ],
+      "bytes": 3301952,
+      "sha256": "6ee5b9761d2844da0d7b7e1dd2e3fbdcfdd7f26c68f2e78749eb043415353a17",
+      "httpStatus": 200,
+      "bakedMonitorProp": true
+    },
+    {
+      "file": "04-mandala.png",
+      "size": [
+        1586,
+        992
+      ],
+      "bytes": 2837480,
+      "sha256": "3c8d051e066d33eaec5ea57239f39e49d7cb21b44d1d78ebe3c22671f02caeed",
+      "httpStatus": 200,
+      "bakedMonitorProp": true
+    },
+    {
+      "file": "05-pop.png",
+      "size": [
+        1586,
+        992
+      ],
+      "bytes": 3237673,
+      "sha256": "d6adcbc57536f00127a48a65026e308bc5ee5745404761c5a4e14a9f3bbb2e1d",
+      "httpStatus": 200,
+      "bakedMonitorProp": false
+    },
+    {
+      "file": "06-future.png",
+      "size": [
+        1586,
+        992
+      ],
+      "bytes": 2544426,
+      "sha256": "6e2d511efd7d041d4f3fc2e625a10413d53154f7159f34dc9f5097b8050dd1af",
+      "httpStatus": 200,
+      "bakedMonitorProp": false
+    },
+    {
+      "file": "07-renaissance.png",
+      "size": [
+        1586,
+        992
+      ],
+      "bytes": 3717814,
+      "sha256": "0aaade807212b147a25c3f1e07be9477ae2379959e5767741fcfcf32064191c9",
+      "httpStatus": 200,
+      "bakedMonitorProp": false
+    },
+    {
+      "file": "08-ink.png",
+      "size": [
+        1584,
+        993
+      ],
+      "bytes": 3533874,
+      "sha256": "62bcc8e1e0a9472daffadb4604cb25e53b21f38d6f6441563b96a4195d2ceabf",
+      "httpStatus": 200,
+      "bakedMonitorProp": true
+    },
+    {
+      "file": "09-graffiti.png",
+      "size": [
+        1586,
+        992
+      ],
+      "bytes": 3112420,
+      "sha256": "aad41583ea0cfe476a377f6c52fe832af0605d769a0012296bcdca4ad6f7cb0a",
+      "httpStatus": 200,
+      "bakedMonitorProp": false
+    },
+    {
+      "file": "10-offset.png",
+      "size": [
+        1586,
+        992
+      ],
+      "bytes": 3440671,
+      "sha256": "0bc53543f211c1b7bad44dcf38f7c1182b0eaec17f9542046c8dd16e3517a491",
+      "httpStatus": 200,
+      "bakedMonitorProp": false
+    }
+  ]
+}

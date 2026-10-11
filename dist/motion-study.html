@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>正面动作 · 入场核对</title>
+  <style>
+    :root{color-scheme:light;font-family:system-ui,-apple-system,sans-serif;color:#34322f;background:#f6f4ee}
+    *{box-sizing:border-box}body{margin:0;padding:28px}main{max-width:1240px;margin:auto}a{color:inherit;text-underline-offset:4px}h1{font-size:26px;font-weight:600;margin:24px 0 8px}p{line-height:1.7;color:#67635d}h2{font-size:18px;font-weight:600;margin:36px 0 16px}
+    .showcase{display:grid;grid-template-columns:minmax(270px,1.2fr) minmax(260px,1fr);align-items:center;gap:32px;background:#fcfbf7;border:1px solid #e5e1d8;border-radius:20px;padding:24px 40px;margin-top:24px}
+    .frame{position:relative;width:72%;aspect-ratio:2/3;margin:0 auto;overflow:visible}.showcase .frame{width:min(72%,330px)}
+    canvas{position:absolute;left:-50%;top:-16.6666667%;width:200%;height:133.3333333%;max-width:none;pointer-events:none}.original{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+    .shadow{position:absolute;left:32%;bottom:-.3%;width:36%;height:2%;border-radius:50%;background:#57514a;filter:blur(5px);transform:scale(var(--shadow-scale,1));opacity:var(--shadow-opacity,.24)}
+    .floor{position:absolute;left:-10%;right:-10%;bottom:.52%;height:1px;background:linear-gradient(90deg,transparent,#ddd7ca,transparent)}
+    .controls{min-width:0}.buttons{display:flex;flex-wrap:wrap;gap:8px}button,select{font:inherit;color:inherit;background:#fff;border:1px solid #d9d4c9;border-radius:9px;padding:10px 13px;min-height:44px}button{cursor:pointer}button:hover{background:#eeebe4}button:disabled,select:disabled{opacity:.5;cursor:wait}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #83755c;outline-offset:3px}
+    label{display:block;margin:22px 0 8px;font-size:14px}select{width:100%}input[type=range]{width:100%;accent-color:#77705f;min-height:32px}.status{font-variant-numeric:tabular-nums;font-size:14px;line-height:1.7;min-height:54px;margin-top:16px}.status strong{display:block;font-weight:500}.data{font-size:12px;color:#7b766c}
+    .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}figure{margin:0;background:#fcfbf7;border:1px solid #e5e1d8;border-radius:16px;padding:24px 12px 18px;min-width:0}figcaption{padding:18px 10px 0;font-size:14px;line-height:1.6}figcaption small{display:block;color:#7b766c;font-variant-numeric:tabular-nums}.error{color:#9a3328}
+    @media(max-width:700px){body{padding:18px}.showcase{grid-template-columns:1fr;padding:24px 22px;gap:24px}.showcase .frame{width:min(72%,280px)}.gallery{grid-template-columns:1fr}.gallery .frame{max-width:260px}.controls{padding-top:8px}h1{font-size:23px}}
+  </style>
+</head>
+<body>
+<main>
+  <a href="./">← 返回人物首页</a>
+  <h1>正面动作与入场核对</h1>
+  <p>开发检查页：检查手臂关节、落地接触、围巾与衣摆跟随，以及动作结束后的原画衔接。</p>
+  <section class="showcase" aria-label="动作播放与逐帧检查">
+    <div class="frame">
+      <div class="floor" aria-hidden="true"></div><div id="preview-shadow" class="shadow" aria-hidden="true"></div>
+      <canvas id="preview" width="2048" height="2048" role="img" aria-label="正面人物动作预览"></canvas>
+    </div>
+    <div class="controls">
+      <div class="buttons"><button id="play-entrance" disabled>播放入场</button><button id="play-greeting" disabled>播放挥手</button><button id="reset" disabled>重置</button></div>
+      <label for="motion-kind">动作</label>
+      <select id="motion-kind" disabled><option value="entrance">黑洞入场 · 5.4 秒</option><option value="greeting">抬手招呼 · 2.8 秒</option></select>
+      <label for="motion-time">逐帧时间 <output id="time-label">0.00 秒</output></label>
+      <input id="motion-time" type="range" min="0" max="5.4" step="0.01" value="0" disabled>
+      <label for="exact-time">定格时间（秒）</label><input id="exact-time" type="number" min="0" max="5.4" step="0.01" value="5.4" disabled><button id="seek-time" disabled>定格</button>
+      <div class="status"><strong id="motion-state" role="status" aria-live="polite">正在载入原画…</strong><output id="pose-data" class="data"></output></div>
+      <p class="data">正面二维关节动画；跃起采用恒定重力，落地保持脚底接触地面。衣料跟随使用解析阻尼响应。</p>
+    </div>
+  </section>
+  <h2>关键动作定格</h2>
+  <section id="contact-sheet" class="gallery" aria-label="入场与招呼关键帧"></section>
+</main>
+<script type="module" src="./motion-study.js"></script>
+</body>
+</html>

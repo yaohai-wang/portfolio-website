@@ -1,0 +1,13 @@
+# Desk universes — shared generation brief
+
+Use the built-in image_gen imagegen tool for each separate requested final image. Read the imagegen skill if needed. The user supplied ten artistic reference sheets and asked for differently drawn versions of their existing desk plus a central Spider-Man head used as a real switch button. Root is making the transparent head and interactive viewer separately.
+
+EDIT TARGET: `/Users/youkaiou/Desktop/个人介绍/portfolio-web/art/desk-study/renders/desk-wide.png`.
+
+Every background image must preserve the edit target's exact wide landscape composition, perspective, camera, object geometry, relative sizes and positions: walnut desk, central monitor, left suspended open laptop, right vertical tablet with analog clock, long horizontal task light, window and city on left, shelving/plant on right, monitor riser, keyboard/mouse mat, coffee and notebook on left, wooden phone tray on right, desk digital clock under the riser. Keep all these objects recognizable and fully in their existing places. Do not invent people, extra computers, rearranged furniture, cropped scenes, collages or panels. Preserve the main monitor's `yaohai.` typography if possible; other screen text may remain minimal.
+
+ONE deliberate content change across all images: remove the tiny pale green figurine on the center of the monitor riser (near 49% horizontal, 62% vertical of the target) and its little round dark plinth. Leave that spot as empty riser surface, because a separate clickable Spider-Man head will be composited there. Do NOT paint a Spider-Man head or any other figurine into the background. No buttons, titles, watermarks, borders, style labels or UI in the image.
+
+Use the second supplied image ONLY as an artistic style reference, NOT a composition/content reference. Ignore its explanatory text and logos. Radically reinterpret ALL physical surfaces, screen artwork, city/window/background as the specified hand-made art medium, not a photograph with a color filter. Still maintain exact target scene composition. Landscape image, target aspect ratio 16:10, high detail. Each image is a standalone full-frame artwork, not a grid.
+
+Save imagegen output by copying its returned local output into `/Users/youkaiou/Desktop/个人介绍/portfolio-web/dist/assets/desk-universes/` using the assigned filename. Do not modify prior desk PNGs or Blender files. Record the exact full prompt and output path in your assigned `PROMPTS-*.md` in this art directory. Report final image dimensions, verified appearance, and any issue to root. Use the image-generation tool's returned output path; never scan unrelated files. Images must be actually generated, not mere recolor filters.

@@ -1,0 +1,16 @@
+{
+  "name": "yaohai-personal-world",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.16.0 <23" },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/check.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
+    "news:update": "node scripts/update-desk-news.mjs",
+    "weather:update": "node scripts/update-desk-weather.mjs"
+  }
+}
