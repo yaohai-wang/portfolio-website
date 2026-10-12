@@ -3,7 +3,7 @@
  * Load last: this layer unifies existing modules without replacing their content. */
 
 /* Screens are transparent hit areas. Their pixels already belong to the scene. */
-#desk-app[data-style] :is(.dn-screen,.dw-clock,.dn-screen-art,.dc-screen-trigger) {
+#desk-app :is(.dn-screen,.dw-clock,.dn-screen-art,.dc-screen-trigger) {
   background:transparent;
   box-shadow:none;
   border:0;
@@ -11,13 +11,13 @@
   text-shadow:none;
   padding:0;
 }
-#desk-app[data-style] .dn-screen {
+#desk-app .dn-screen {
   display:block;
   width:100%;
   height:100%;
   gap:0;
 }
-#desk-app[data-style] .dn-screen-art {
+#desk-app .dn-screen-art {
   position:absolute;
   inset:0;
   display:block;
@@ -37,18 +37,18 @@
   -webkit-tap-highlight-color:transparent;
 }
 @media(hover:hover) and (pointer:fine) {
-  #desk-app[data-style] .desk-object:hover {
+  #desk-app .desk-object:hover {
     background-color:color-mix(in srgb,var(--dm-paper,#fff) 8%,transparent);
     outline-color:color-mix(in srgb,var(--dm-accent,#e6c9ea) 65%,white);
     box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dm-paper,#fff) 35%,transparent);
   }
 }
-#desk-app[data-style] .desk-object:focus-visible {
+#desk-app .desk-object:focus-visible {
   outline:2px solid var(--dm-accent,#e6c9ea);
   outline-offset:-2px;
   background-color:color-mix(in srgb,var(--dm-paper,#fff) 12%,transparent);
 }
-#desk-app[data-style] .desk-object:active {
+#desk-app .desk-object:active {
   background-color:color-mix(in srgb,var(--dm-paper,#fff) 17%,transparent);
   outline-color:var(--dm-accent,#e6c9ea);
   box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--dm-ink,#333) 40%,transparent);
@@ -99,7 +99,6 @@
   isolation:isolate;
   transform-origin:85% 30%;
 }
-.desk-panel[data-style=future] {color-scheme:dark}
 .desk-panel[open] {display:block;animation:desk-panel-enter 320ms cubic-bezier(.2,.85,.25,1) both}
 .desk-panel:not([open]) {display:none}
 .desk-panel::backdrop {background:transparent;backdrop-filter:none}
@@ -166,7 +165,7 @@
   gap:14px;
 }
 .desk-panel :is(.dc-brand,.dn-reader-header>div,.dw-heading>div,.dp-header>div) {min-width:0}
-.desk-panel[data-style] :is(.dc-title,.dn-reader-header h2,.dw-heading h2,.dp-header h2) {
+.desk-panel :is(.dc-title,.dn-reader-header h2,.dw-heading h2,.dp-header h2) {
   font-family:var(--letter-face,var(--dm-title,Georgia,serif));
   font-weight:var(--letter-weight,var(--dm-title-weight,600));
   font-size:clamp(27px,2.6vw,36px);
@@ -194,7 +193,7 @@
   gap:2px;
   scrollbar-width:thin;
 }
-.desk-panel[data-style] .dn-reader-tabs .dn-category {padding:12px 9px;font-size:12px}
+.desk-panel .dn-reader-tabs .dn-category {padding:12px 9px;font-size:12px}
 .desk-panel .dn-reader-tabs .dn-category:first-child {margin-left:-9px}
 .desk-panel .dn-reader-tabs .dn-category[aria-pressed=true]::after {left:9px;right:9px}
 .desk-panel .dn-reader-meta {padding:15px var(--panel-pad) 0;gap:12px;align-items:flex-start}
@@ -213,12 +212,12 @@
   margin-inline:var(--panel-pad);
 }
 .desk-panel .dw-detail-clock {flex-wrap:wrap;gap:22px;margin-top:10px;margin-bottom:23px}
-.desk-panel[data-style] .dw-large-time {font-size:64px;letter-spacing:-2px;line-height:1.15}
-.desk-panel[data-style] .dw-large-time span {font-size:23px;letter-spacing:0;margin-left:5px}
+.desk-panel .dw-large-time {font-size:64px;letter-spacing:-2px;line-height:1.15}
+.desk-panel .dw-large-time span {font-size:23px;letter-spacing:0;margin-left:5px}
 .desk-panel .dw-timezone {margin-top:7px}
 .desk-panel .dw-hero-weather {min-width:0;grid-template-columns:46px auto;gap:0 10px}
 .desk-panel .dw-large-icon {width:44px;height:44px}
-.desk-panel[data-style] .dw-hero-temperature {font-size:32px;letter-spacing:0}
+.desk-panel .dw-hero-temperature {font-size:32px;letter-spacing:0}
 .desk-panel .dw-metrics {grid-template-columns:repeat(3,minmax(0,1fr));gap:19px 12px;padding:20px 0}
 .desk-panel .dw-metrics>div {min-width:0}
 .desk-panel .dw-metrics strong {font-size:14px;overflow-wrap:anywhere}
@@ -330,7 +329,7 @@
   .desk-panel[open]:is(.is-closing,[data-closing=true]) {animation-name:desk-sheet-leave}
   .desk-panel-bar {padding-block:7px}
   .desk-panel :is(.dc-header,.dn-reader-header,.dw-heading,.dp-header) {padding-block:18px 16px}
-  .desk-panel[data-style] :is(.dc-title,.dn-reader-header h2,.dw-heading h2,.dp-header h2) {font-size:28px}
+  .desk-panel :is(.dc-title,.dn-reader-header h2,.dw-heading h2,.dp-header h2) {font-size:28px}
   .desk-panel .dc-header {padding-block:10px 9px;align-items:center}
   .desk-panel .dc-eyebrow,.desk-panel .dc-description {display:none}
   .desk-panel .dc-title {margin:0}

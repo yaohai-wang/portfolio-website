@@ -4,8 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#11121a">
-  <meta name="description" content="耀海的桌面，十个平行宇宙。点击主显示器顶部的蜘蛛侠头雕摆件，切换不同艺术画风。">
+  <meta name="description" content="Kai 的五种整体桌面风格。点击蜘蛛侠，同时切换房间、窗外城市、物品和界面，探索对话、新闻、天气和相册。">
   <title>桌面平行宇宙 · Kai</title>
+  <script src="./ui/theme-registry.js"></script>
+  <script src="./ui/theme-bootstrap.js"></script>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./desk-universes.css">
   <link rel="stylesheet" href="./desk-news.css">
@@ -16,22 +18,37 @@
   <link rel="stylesheet" href="./desk-lettering.css">
   <link rel="stylesheet" href="./desk-chat.css">
   <link rel="stylesheet" href="./desk-interactions.css">
+  <link rel="stylesheet" href="./ui/theme-tokens.css">
+  <link rel="stylesheet" href="./ui/components.css">
+  <link rel="stylesheet" href="./ui/theme-switcher.css">
+  <link rel="stylesheet" href="./ui/theme-transition.css">
+  <link rel="stylesheet" href="./desk-music.css">
+  <link rel="stylesheet" href="./desk-food.css">
+  <link rel="stylesheet" href="./desk-dream-home.css">
+  <link rel="stylesheet" href="./desk-about.css">
+  <link rel="stylesheet" href="./desk-research.css">
   <script src="./desk-universes.js" type="module"></script>
 </head>
-<body>
-  <main id="desk-app" data-style="watercolor">
+<body class="ui-theme-scope">
+  <main id="desk-app">
     <div class="ambient" aria-hidden="true"></div>
     <div class="artboard" id="artboard">
       <div class="scene-frame" id="scene-frame">
-        <div class="scene-layer" id="current-layer" data-style="watercolor">
-          <img class="scene-image" id="scene-image" src="./assets/desk-universes/unified-scene/watercolor.png" alt="水彩画风的耀海桌面，主显示器顶部放着蜘蛛侠头雕摆件，右侧平放着《新建築》2024年10月号杂志。" fetchpriority="high" draggable="false">
-          <img class="approved-window-view" src="./assets/desk-universes/kai-backgrounds/01-watercolor.png" alt="" aria-hidden="true" fetchpriority="high" draggable="false">
+        <div class="scene-layer" id="current-layer" data-scene-status="loading" aria-busy="true" hidden>
+          <img class="scene-image" id="scene-image" src="./assets/desk-themes/scenes/comic.png" alt="Kai 的桌面模型：展示板、建筑玩具、耳机、手机、拉面与可乐；右侧尼康相机可打开相册。" fetchpriority="high" draggable="false">
+          <img id="window-image" class="approved-window-view current-window" src="./assets/desk-themes/windows/comic.png" alt="" aria-hidden="true" fetchpriority="high" draggable="false">
         </div>
-        <button class="spider-switch" id="spider-switch" type="button" aria-label="点击显示器上的蜘蛛侠摆件，切换到美式漫画画风" aria-describedby="switch-hint"></button>
+        <button class="spider-switch" id="spider-switch" type="button" aria-label="点击显示器上的蜘蛛侠摆件，切换整体风格" aria-describedby="switch-hint"></button>
         <div id="desk-chat-mount" class="desk-chat-mount"></div>
         <div id="desk-weather-mount" class="desk-weather-mount"></div>
         <div id="desk-news-mount" class="desk-news-mount"></div>
         <button id="camera-gallery" class="camera-gallery" type="button" aria-label="点击尼康相机，添加和查看照片"></button>
+        <button id="music-headphones" type="button" aria-label="点击耳机，打开音乐台"></button>
+        <button id="dream-home-toy" type="button" aria-label="点击木屋，打开理想之家"></button>
+        <button id="about-board" type="button" aria-label="点击 KAI WANG 个人介绍看板，了解王耀海"></button>
+        <button id="research-magazine" type="button" aria-label="点击桌上图册，打开我的研究"></button>
+        <button id="food-ramen" type="button" aria-label="点击拉面，打开爱吃爱喝"></button>
+        <button id="food-drink" type="button" aria-label="点击可乐，打开爱吃爱喝"></button>
       </div>
     </div>
 
@@ -42,23 +59,31 @@
         <button id="open-news" class="quiet-button" type="button" data-panel-shortcut="news" aria-haspopup="dialog">新闻</button>
         <button id="open-weather" class="quiet-button" type="button" data-panel-shortcut="weather" aria-haspopup="dialog">天气</button>
         <button id="open-photos" class="quiet-button" type="button" data-panel-shortcut="photos" aria-haspopup="dialog">相册</button>
+        <button id="open-music" class="quiet-button" type="button" data-panel-shortcut="music" aria-haspopup="dialog">音乐</button>
+        <button id="open-about" class="quiet-button" type="button" data-panel-shortcut="about" aria-haspopup="dialog">我的介绍</button>
+        <button id="open-research" class="quiet-button" type="button" data-panel-shortcut="research" aria-haspopup="dialog">我的研究</button>
+        <button id="open-food" class="quiet-button" type="button" data-panel-shortcut="food" aria-haspopup="dialog">吃喝</button>
+        <button id="open-dream-home" class="quiet-button" type="button" data-panel-shortcut="dream-home" aria-haspopup="dialog">理想之家</button>
         <button id="reset-view" class="quiet-button" type="button" aria-label="回到全景" title="回到全景（R）">回到全景</button>
         <button id="help-toggle" class="quiet-button help-button" type="button" aria-haspopup="dialog" aria-label="桌面操作说明">?</button>
       </nav>
     </header>
     <footer class="controls">
-      <div class="style-caption" aria-live="polite" aria-atomic="true"><span class="style-count" id="style-count">01 <i>/ 10</i></span><h1 id="style-title">印象派水彩</h1><span id="style-subtitle" hidden></span></div>
-      <nav class="style-nav" id="style-nav" aria-label="选择桌面画风"></nav>
-      <div class="switch-hint"><button class="boom-sound-button" id="boom-sound" type="button" aria-label="关闭切换音效" aria-pressed="true" title="切换音效：已开启"><svg class="speaker-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4Zm12-1q5 4 0 8m3-11q7 7 0 14"/></svg><svg class="speaker-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4Zm12 0 6 6m0-6-6 6"/></svg></button><p id="switch-hint">点击显示器上的蜘蛛侠，切换画风<span>拖动探索 · 滚轮缩放</span></p></div>
+      <div class="style-caption" aria-live="polite" aria-atomic="true"><span class="style-count" id="style-count">EARTH-001</span><h1 id="style-title">Comic World</h1><span id="style-subtitle" hidden></span></div>
+      <nav class="style-nav" id="style-nav" aria-label="选择整体风格"></nav>
+      <div class="switch-hint"><button class="boom-sound-button" id="boom-sound" type="button" aria-label="关闭切换音效" aria-pressed="true" title="切换音效：已开启"><svg class="speaker-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4Zm12-1q5 4 0 8m3-11q7 7 0 14"/></svg><svg class="speaker-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4Zm12 0 6 6m0-6-6 6"/></svg></button><p id="switch-hint">点击显示器上的蜘蛛侠，切换整体风格<span>拖动探索 · 滚轮缩放</span></p></div>
     </footer>
-    <p class="object-tip" id="object-tip" hidden>切换画风</p>
-    <p class="load-status" id="load-status" role="status" hidden></p>
+    <p class="object-tip" id="object-tip" hidden>切换整体风格</p>
+    <div class="load-status" id="load-status" role="status" aria-live="polite"><span id="scene-status-message">正在载入整体风格…</span><button class="quiet-button scene-retry" id="scene-retry" type="button" hidden>重试</button></div>
     <dialog class="help-panel" id="help-panel" aria-labelledby="help-title">
       <div class="help-heading"><h2 id="help-title">探索这张桌子</h2><button id="close-help" class="quiet-button" type="button" aria-label="关闭操作说明">×</button></div>
       <dl><div><dt>点击主显示器</dt><dd>与 Kai 的 AI 分身聊聊；连接不可用时会标注预设回答</dd></div></dl>
-      <dl><div><dt>点击天气闹钟</dt><dd>查看东京时间、当日天气与逐小时预报</dd></div><div><dt>点击新闻显示器</dt><dd>阅读五类新闻，每六小时更新</dd></div><div><dt>点击尼康相机</dt><dd>添加照片到此浏览器的本地相册</dd></div><div><dt>点击蜘蛛侠摆件</dt><dd>切换到下一个画风</dd></div><div><dt>拖动桌面</dt><dd>移动视角，查看桌面的其他位置</dd></div><div><dt>滚轮 / 双指缩放</dt><dd>放大或缩小桌面细节</dd></div><div><dt>空格 / ← →</dt><dd>前后切换画风</dd></div><div><dt>数字 1–9 / 0</dt><dd>直接选择十种画风</dd></div><div><dt>R / 回到全景</dt><dd>恢复初始视角</dd></div></dl>
+      <dl><div><dt>点击书架耳机</dt><dd>打开《はなび》音乐台；返回桌面后继续播放，播放条可暂停。部分网易云歌曲可能受会员、地区或音源限制。</dd></div></dl>
+      <dl><div><dt>点击木屋</dt><dd>了解理想之家，并在新标签页进入产品。</dd></div></dl>
+      <dl><div><dt>点击拉面或可乐</dt><dd>爱吃爱喝！天天吃天天喝！</dd></div></dl>
+      <dl><div><dt>点击天气闹钟</dt><dd>查看东京时间、当日天气与逐小时预报</dd></div><div><dt>点击新闻显示器</dt><dd>阅读五类新闻，每六小时更新</dd></div><div><dt>点击尼康相机</dt><dd>添加照片到此浏览器的本地相册</dd></div><div><dt>点击蜘蛛侠摆件</dt><dd>切换到下一个整体风格</dd></div><div><dt>拖动桌面</dt><dd>移动视角，查看桌面的其他位置</dd></div><div><dt>滚轮 / 双指缩放</dt><dd>放大或缩小桌面细节</dd></div><div><dt>空格 / 选择器内 ← →</dt><dd>前后切换整体风格</dd></div><div><dt>数字 1–5</dt><dd>直接选择五种整体风格</dd></div><div><dt>R / 回到全景</dt><dd>恢复初始视角</dd></div></dl>
     </dialog>
-    <noscript><p class="noscript">请启用 JavaScript，以点击蜘蛛侠摆件切换桌面画风。</p></noscript>
+    <noscript><p class="noscript">请启用 JavaScript，以点击蜘蛛侠摆件切换整体风格。</p></noscript>
   </main>
 </body>
 </html>

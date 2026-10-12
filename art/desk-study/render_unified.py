@@ -33,7 +33,7 @@ def main():
     parser.add_argument('--resume', action='store_true', help='Keep finished renders with this same scene fingerprint')
     parser.add_argument('--refresh', action='store_true', help='Replace requested styles while retaining other manifest entries')
     parser.add_argument('--output', type=Path,
-                        default=HERE.parents[1] / 'dist/assets/desk-universes/unified-scene')
+                        default=HERE.parents[1] / 'archive/legacy-desk-universes-generated/unified-scene')
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
     if args.fast:
         from unified_materials_fast import apply_style

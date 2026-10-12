@@ -3,6 +3,7 @@ import {cp, mkdir, readFile, readdir, rm, stat, writeFile} from 'node:fs/promise
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {runChecks} from './check.mjs';
+import {isApprovedResearchPdf} from './research-publications.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const SOURCE = path.join(ROOT, 'dist');
@@ -23,12 +24,19 @@ export function resolveDeployment(env = process.env) {
 }
 
 export function assertPublishable(relative, bytes) {
-  if (/(?:^|\/)(?:\.[^/]+|node_modules|references|workers|scripts|tests)(?:\/|$)|\.(?:pem|key|p12|map|log|pdf|docx?)$/i.test(relative)) {
+  const publicPath = relative.replaceAll('\\', '/');
+  if (/^assets\/(?:desk-universes|desk-materials)(?:\/|$)|(?:^|\/)(?:archive|legacy-desk-universes(?:-generated)?)(?:\/|$)/i.test(publicPath)) {
+    throw new Error(`Retired desk artwork must stay outside the publish directory: ${relative}`);
+  }
+  if (!isApprovedResearchPdf(publicPath, bytes) && /(?:^|\/)(?:\.[^/]+|node_modules|references|workers|scripts|tests)(?:\/|$)|\.(?:pem|key|p12|map|log|pdf|docx?)$/i.test(relative)) {
     throw new Error(`Private or internal file in publish directory: ${relative}`);
   }
   if (bytes.length > 25 * 1024 * 1024) throw new Error(`Cloudflare asset exceeds 25 MiB: ${relative}`);
   if (/\.(?:html|css|js|json|txt|svg)$/i.test(relative)) {
     const source = bytes.toString('utf8');
+    if (/assets\/(?:desk-universes|desk-materials)\//i.test(source)) {
+      throw new Error(`Public file still references retired desk artwork: ${relative}`);
+    }
     if (/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|\b(?:github_pat_[A-Za-z0-9_]{40,}|gh[pousr]_[A-Za-z0-9]{30,}|sk-(?:proj-)?[A-Za-z0-9_-]{24,}|gsk_[A-Za-z0-9]{24,})\b/.test(source)) {
       throw new Error(`Credential-like value in public file: ${relative}`);
     }

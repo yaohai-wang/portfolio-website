@@ -12,6 +12,17 @@
 .dp-add:hover{background:#465644}.dp-add:disabled,.dp-empty-add:disabled{opacity:.55;cursor:wait}
 .dp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 20px;padding:27px 36px 8px}
 .dp-grid:empty{display:none}
+.dp-folders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px;padding:36px var(--panel-pad,36px) 12px}
+.dp-folders[hidden],.dp-album-nav[hidden],.dp-grid[hidden]{display:none}
+html[data-ui-theme] .desk-panel .dp-folders .dp-folder{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0;padding:12px;text-align:left;border-radius:var(--ui-radius-control);isolation:isolate}
+.dp-folder::before{content:"";position:absolute;left:calc(-1 * var(--ui-border-width,1px));top:-14px;width:42%;height:14px;z-index:-1;background:var(--ui-primary,var(--dp-ink));border:var(--ui-border-width,1px) var(--ui-border-style,solid) var(--ui-border-color,var(--dp-line));border-bottom:0;border-radius:var(--ui-radius-control,4px) var(--ui-radius-control,4px) 0 0}
+.dp-folder-cover{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border:var(--ui-border-width,1px) var(--ui-border-style,solid) var(--ui-border-color,var(--dp-line));box-sizing:border-box}
+.dp-folder-label{font:650 18px/1.5 var(--ui-font-title,sans-serif);color:var(--ui-text,var(--dp-ink));overflow-wrap:anywhere}
+.dp-folder-meta{font:500 12px/1.5 var(--ui-font-label,sans-serif);color:var(--ui-muted,var(--dp-muted))}
+.dp-album-nav{padding:20px var(--panel-pad,36px) 0}
+@media(max-width:650px){.dp-folders{gap:28px 14px}.dp-folder-label{font-size:16px}html[data-ui-theme] .desk-panel .dp-folders .dp-folder{padding:9px}}
+.desk-panel .dp-album--portrait .dp-photo-open{aspect-ratio:3/4}
+.dp-album-grid .dp-photo-open img{object-fit:contain;background:var(--dp-paper)}
 .dp-photo{min-width:0;margin:0}
 .dp-photo-open{display:block;position:relative;width:100%;aspect-ratio:4/3;padding:8px;background:#fff;border:1px solid #252c2311;box-shadow:0 3px 12px #2426190a;transition:transform .2s,box-shadow .2s;overflow:hidden;border-radius:2px}
 .dp-photo-open:hover{transform:translateY(-3px);box-shadow:0 6px 18px #24261913}

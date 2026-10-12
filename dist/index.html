@@ -8,14 +8,20 @@
   <meta property="og:title" content="王耀海 · 我的世界">
   <meta property="og:description" content="AI 产品实践、建筑研究，以及我的小小世界。">
   <title>王耀海 · 我的世界</title>
+  <script src="./ui/theme-registry.js"></script>
+  <script src="./ui/theme-bootstrap.js"></script>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./cinematic.css">
   <link rel="stylesheet" href="./illustrated-scene.css">
   <link rel="stylesheet" href="./illustrated-home.css">
+  <link rel="stylesheet" href="./ui/theme-tokens.css">
+  <link rel="stylesheet" href="./ui/components.css">
+  <link rel="stylesheet" href="./ui/theme-switcher.css">
+  <link rel="stylesheet" href="./ui/theme-transition.css">
   <link rel="preload" as="image" href="./assets/character-illustrated-v1.png">
 </head>
-<body class="scene-loading">
+<body class="scene-loading ui-theme-scope ui-profile">
   <a class="skip-link" href="#explore-button">跳过场景 / Skip scene</a>
   <div class="studio-atmosphere" aria-hidden="true"></div>
   <div class="site-shell" id="site-shell">
@@ -38,6 +44,7 @@
   </aside>
   <div class="toast glass" id="toast" role="status" aria-live="polite" hidden></div>
   <noscript><div class="noscript"><h1>王耀海 · AI 产品经理</h1><p>2027届求职者，东京科学大学建筑学硕士在读。参与华为 AI 客服建设，独立设计并发布理想之家试玩版，参与饮食与健康 AI 助手开发。</p><p>邮箱：<a href="mailto:xxcsyar@gmail.com">xxcsyar@gmail.com</a> · 微信：Yaooioo</p><p>开启 JavaScript 后可以点击人物衣服上的刺绣，浏览中文、英文与日文完整内容。</p></div></noscript>
+  <script type="module" src="./ui/profile-theme.js"></script>
   <script type="module" src="./app.js"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@ from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
 
 HERE=Path(__file__).resolve().parent
-OUT=(HERE/'../../dist/assets/desk-universes/magazine-3d').resolve();OUT.mkdir(parents=True,exist_ok=True)
+OUT=(HERE/'../../archive/legacy-desk-universes-generated/magazine-3d').resolve();OUT.mkdir(parents=True,exist_ok=True)
 COVER=HERE/'references/shinkenchiku-2024-10-cover.png'
 bpy.context.preferences.filepaths.save_version=0
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)

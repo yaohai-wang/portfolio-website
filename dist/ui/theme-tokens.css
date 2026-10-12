@@ -1,0 +1,67 @@
+/* Phase 1 foundation. Values come only from theme-registry.js/early bootstrap.
+ * Explicit opt-in UI classes keep scene imagery, transparent object hotspots,
+ * existing layouts, and business controls unchanged until their adapter phase. */
+:where(.ui-theme-scope) {
+  color-scheme:var(--ui-color-scheme);
+  --dm-paper:var(--ui-surface);
+  --dm-ink:var(--ui-text);
+  --dm-muted:var(--ui-muted);
+  --dm-accent:var(--ui-accent);
+  --dm-line:var(--ui-border-color);
+  --dm-title:var(--ui-font-title);
+  --dm-title-weight:var(--ui-title-weight);
+  --dm-rule:var(--ui-border-width) var(--ui-border-style);
+  --dm-round:var(--ui-radius-panel);
+  --dm-shadow:var(--ui-shadow-panel);
+  --dm-texture:var(--ui-surface-decoration);
+  --dm-size:var(--ui-decoration-size);
+}
+
+:where(.ui-surface) {
+  color:var(--ui-text);
+  background-color:var(--ui-surface);
+  font-family:var(--ui-font-body);
+  font-size:var(--ui-text-base);
+  line-height:var(--ui-line-height);
+}
+:where(.ui-title) {
+  color:var(--ui-text);
+  font-family:var(--ui-font-title);
+  font-size:var(--ui-title-size);
+  font-weight:var(--ui-title-weight);
+  letter-spacing:var(--ui-title-tracking);
+}
+:where(.ui-label) {
+  font-family:var(--ui-font-label);
+  font-size:var(--ui-text-sm);
+}
+:where(.ui-muted) { color:var(--ui-muted) }
+
+/* Override only UI durations. Existing scene/illustration animation and the
+ * user's motion preference remain managed by their original controllers. */
+@media (prefers-reduced-motion:reduce) {
+  html[data-ui-theme] {
+    --ui-duration-fast:0ms!important;
+    --ui-duration-normal:0ms!important;
+    --ui-duration-universe:0ms!important;
+  }
+}
+html.reduce-motion[data-ui-theme] {
+  --ui-duration-fast:0ms!important;
+  --ui-duration-normal:0ms!important;
+  --ui-duration-universe:0ms!important;
+}
+@media (forced-colors:active) {
+  :where(.ui-theme-scope) {
+    --ui-text:CanvasText;
+    --ui-muted:CanvasText;
+    --ui-bg:Canvas;
+    --ui-surface:Canvas;
+    --ui-surface-raised:Canvas;
+    --ui-border-color:CanvasText;
+    --ui-focus:Highlight;
+    --ui-shadow-control:none;
+    --ui-shadow-panel:none;
+    --ui-surface-decoration:none;
+  }
+}

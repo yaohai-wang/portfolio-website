@@ -98,7 +98,6 @@ export function createDeskInteractions({ app, artboard, camera, tooltip }) {
       entry.returnFocus = initiatingElement;
       active = entry;
       hideTip();
-      dialog.dataset.style = app.dataset.style;
       app.dataset.panelOpen = id;
       setExpanded(entry, true);
       dialog.show();

@@ -5,7 +5,7 @@ from bpy_extras.object_utils import world_to_camera_view
 
 HERE=os.path.dirname(os.path.abspath(__file__))
 bpy.context.preferences.filepaths.save_version=0
-OUT=os.path.abspath(os.path.join(HERE,'../../dist/assets/desk-universes/sculpture-3d-v2'))
+OUT=os.path.abspath(os.path.join(HERE,'../../archive/legacy-desk-universes-generated/sculpture-3d-v2'))
 os.makedirs(OUT,exist_ok=True)
 bpy.ops.object.select_all(action='SELECT'); bpy.ops.object.delete(use_global=False)
 for data in list(bpy.data.materials): bpy.data.materials.remove(data)

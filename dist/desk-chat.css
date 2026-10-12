@@ -57,29 +57,6 @@
 .dc-disclaimer{margin:13px 3px 0;font-size:10px;line-height:1.6;color:var(--dc-muted)}
 .dc-dialog :is(button,a):focus-visible,.dc-conversation:focus-visible{outline:2px solid var(--dc-accent);outline-offset:3px}
 .dc-sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-/* Material rules also change the marks and contours, while long replies remain readable. */
-.dc-dialog[data-style=watercolor] .dc-header{background:radial-gradient(ellipse at 25% 60%,#c4a2c934,transparent 65%),radial-gradient(ellipse at 88% 25%,#99bfd734,transparent 60%)}
-.dc-dialog[data-style=watercolor] .dc-message-bubble{border-radius:10px 17px 12px 19px;border-style:dotted}
-.dc-dialog[data-style=comic] .dc-title{transform:rotate(-3deg);text-shadow:2px 2px 0 #a6283e40}
-.dc-dialog[data-style=comic] :is(.dc-suggestion,.dc-message-bubble){border-width:2px;border-radius:3px;box-shadow:2px 2px 0 var(--dc-ink)}
-.dc-dialog[data-style=punk] .dc-title{background:var(--dc-ink);color:var(--dc-paper);padding:4px 9px;transform:rotate(-2deg);box-shadow:4px 3px #b9bd56}
-.dc-dialog[data-style=punk] :is(.dc-suggestion,.dc-message-bubble){border-radius:1px;border-style:dashed}
-.dc-dialog[data-style=mandala] .dc-title{letter-spacing:.075em}
-.dc-dialog[data-style=mandala] .dc-identity{border:3px double var(--dc-line);border-radius:14px 14px 1px 1px}
-.dc-dialog[data-style=mandala] .dc-message-bubble{border-width:3px;border-style:double;border-radius:17px 17px 3px 3px}
-.dc-dialog[data-style=pop] .dc-title{text-shadow:2px 2px 0 var(--dc-paper),4px 3px 0 #e34a72}
-.dc-dialog[data-style=pop] :is(.dc-suggestion,.dc-message-bubble){border-width:2px;border-radius:0;box-shadow:3px 3px #54b4ca}
-.dc-dialog[data-style=future] .dc-title{letter-spacing:.065em}
-.dc-dialog[data-style=future] .dc-header{background:linear-gradient(165deg,transparent 72%,#83b7bf14 72%,#83b7bf14 76%,transparent 76%)}
-.dc-dialog[data-style=future] .dc-message-bubble{border-radius:0 10px 0 10px;border-left:3px solid var(--dc-accent)}
-.dc-dialog[data-style=renaissance] .dc-title{font-style:italic;letter-spacing:.035em}
-.dc-dialog[data-style=renaissance] :is(.dc-suggestion,.dc-message-bubble){border-style:double;border-width:3px;border-radius:2px 7px 3px 5px}
-.dc-dialog[data-style=ink] .dc-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
-.dc-dialog[data-style=ink] .dc-message-bubble{border-radius:4px 9px 3px 6px;box-shadow:2px 2px 0 var(--dc-paper),3px 3px 0 var(--dc-ink)}
-.dc-dialog[data-style=graffiti] .dc-title{text-decoration:underline;text-decoration-color:#c78fad;text-decoration-thickness:5px;text-underline-offset:4px;transform:rotate(-2deg)}
-.dc-dialog[data-style=graffiti] :is(.dc-suggestion,.dc-message-bubble){border-radius:9px 3px 14px 4px;box-shadow:2px 2px #9dc2ae}
-.dc-dialog[data-style=offset] .dc-title{text-shadow:1.5px .75px #b1556380,-.75px -.5px #41879580}
-.dc-dialog[data-style=offset] :is(.dc-suggestion,.dc-message-bubble){border-radius:2px;box-shadow:1.5px 1px #b6506477,-1px -.7px #3b98a177}
 @media(max-width:600px){.dc-dialog{width:calc(100vw - 20px);height:calc(100dvh - 24px);margin:auto;border-radius:var(--dm-round,12px)}.dc-header{padding:22px 21px 19px}.dc-title{font-size:47px}.dc-header-actions{gap:11px}.dc-description{font-size:13px}.dc-status-bar{padding:10px 21px}.dc-status-note{font-size:10px}.dc-conversation{padding:25px 21px}.dc-welcome-mark{font-size:29px}.dc-welcome-text{font-size:15px;line-height:1.85}.dc-suggestions{gap:9px}.dc-suggestion{padding:11px 12px;font-size:12px!important;min-height:54px}.dc-message{max-width:98%}.dc-message-user{max-width:91%}.dc-message-bubble{padding:13px 15px}.dc-message-content{font-size:15px;line-height:1.85}.dc-composer{padding:13px 15px 15px}.dc-input-row{padding:10px 10px 10px 13px;gap:7px}.dc-input-hint{visibility:hidden}.dc-disclaimer{font-size:10px;margin-top:8px}.dc-input{font-size:16px}.dc-send,.dc-stop{min-width:65px;padding:8px 10px}}
 @media(max-height:620px){.dc-header{padding-top:16px;padding-bottom:14px}.dc-title{font-size:40px}.dc-description{margin-top:7px}.dc-eyebrow{display:none}.dc-conversation{padding-top:20px}.dc-welcome{margin-bottom:16px}.dc-welcome-mark{margin-bottom:8px;font-size:27px}.dc-disclaimer{margin-top:7px}.dc-composer{padding-top:11px;padding-bottom:11px}}
 @media(prefers-reduced-motion:reduce){.dc-screen-hint{transition:none;transform:none}}

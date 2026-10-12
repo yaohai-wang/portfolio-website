@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <defs><pattern id="cyan" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(16)"><circle cx="2" cy="2" r=".62" fill="#137889" opacity=".2"/></pattern><pattern id="magenta" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-16)"><circle cx="3" cy="3" r=".62" fill="#ac3c63" opacity=".17"/></pattern><filter id="pulp"><feTurbulence type="fractalNoise" baseFrequency=".46" numOctaves="3" seed="8"/><feColorMatrix type="matrix" values="0 0 0 0 .39 0 0 0 0 .32 0 0 0 0 .21 0 0 0 .12 0"/></filter></defs>
+  <rect width="120" height="120" fill="url(#cyan)"/><rect width="120" height="120" fill="url(#magenta)"/>
+  <g fill="none" stroke="#715f49" stroke-width=".55" opacity=".22"><path d="m9 33 15 2m27-20 12-1m12 46 13 2m-70 29 10-1m55 18 18-3m-42-25 9 2"/></g>
+  <rect width="120" height="120" filter="url(#pulp)" opacity=".45"/>
+</svg>

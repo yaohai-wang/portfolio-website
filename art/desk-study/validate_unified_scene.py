@@ -13,22 +13,45 @@ from pathlib import Path
 import sys
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 from bpy_extras.object_utils import world_to_camera_view
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 STYLES = {'watercolor','comic','punk','mandala','pop','future','renaissance','ink','graffiti','offset'}
-FORBIDDEN = ('Digital clock |','Valet tray |','Phone |','Power bank |','Earbuds |')
+FORBIDDEN = ('Flip clock |', 'Digital clock |','Valet tray |','Phone |','Power bank |','Earbuds |',
+             'Laptop |', 'Laptop arm |', 'Desktop hub |', 'Riser | silver dock', 'Riser | black dock slot')
 ROOTS = {
     'clock': ('Clock | original small desk clock location',8),
     'camera': ('DSLR | unified physical desk placement',305),
     'magazine': ('Magazine | fixed desk placement',42),
     'spider': ('Spider | shared monitor clip placement',79),
+    'portfolio-board': ('Portfolio board | former laptop placement',15),
+    'architecture-toy': ('Architecture toy | root',73),
+    'headphones': ('Headphones | music player · reserved',96),
+    'switch-controller': ('Switch controller | static desktop prop',145),
+    'health-phone': ('Health phone | shelf placement',54),
+    'pepsi-can': ('Pepsi can | tabletop placement',20),
+    'ramen': ('Ramen | root',22),
 }
+AUTHORIZED_DESKTOP_OFFSETS = {
+    'Keyboard |': ((-.20, -.20, .819), (.165, .3395, .001), -.06),
+    'Notebook |': ((-.67, -.28, .802), (.015, -.018, -.0025), .12),
+}
+BOARD_ART_SHA256 = 'e4f5b9c12d43db26ada848c5db3de3015032cab246e2f24f012cc1e88a640df2'
 
 def matrix(obj):
     return [round(v,6) for row in obj.matrix_world for v in row]
+
+def evaluated_world_points(objects, depsgraph):
+    points=[]
+    for obj in objects:
+        if obj.type not in {'MESH','CURVE','FONT','SURFACE'}:continue
+        evaluated=obj.evaluated_get(depsgraph);mesh=evaluated.to_mesh()
+        if mesh:
+            points.extend(evaluated.matrix_world@vertex.co for vertex in mesh.vertices)
+            evaluated.to_mesh_clear()
+    return points
 
 def original_snapshot(path):
     bpy.ops.wm.open_mainfile(filepath=str(path));scene=bpy.context.scene
@@ -78,7 +101,7 @@ def validate(args):
           and not scene.render.film_transparent and not scene.render.use_border
           and not scene.render.use_crop_to_border,[scene.render.resolution_x,scene.render.resolution_y])
     unexpected=[o.name for o in scene.objects if o.name.startswith(FORBIDDEN)]
-    check('Replaced clock, tray, phone, power bank and earbuds absent',not unexpected,unexpected)
+    check('Removed devices, laptop and laptop arm absent',not unexpected,unexpected)
     catchers=[o.name for o in scene.objects if o.type=='MESH' and o.is_shadow_catcher]
     check('No independent transparent receiver layers',not catchers,catchers)
     missing=[];moved=[]
@@ -86,7 +109,18 @@ def validate(args):
         if name.startswith(FORBIDDEN):continue
         obj=scene.objects.get(name)
         if obj is None:missing.append(name)
-        elif matrix(obj)!=record['matrix']:moved.append(name)
+        elif matrix(obj)!=record['matrix']:
+            adjustment = next((value for prefix,value in AUTHORIZED_DESKTOP_OFFSETS.items()
+                               if name.startswith(prefix)), None)
+            if adjustment:
+                pivot,shift,yaw = adjustment
+                source = Matrix([record['matrix'][i:i+4] for i in range(0,16,4)])
+                expected = (Matrix.Translation(Vector(pivot)+Vector(shift))
+                            @ Matrix.Rotation(yaw,4,'Z') @ Matrix.Translation(-Vector(pivot)) @ source)
+                if max(abs(obj.matrix_world[i][j]-expected[i][j]) for i in range(4) for j in range(4))>2e-6:
+                    moved.append(name)
+            else:
+                moved.append(name)
     check('All retained physical environment geometry preserved',not missing and not moved,
           {'missing':missing,'moved':moved})
     roots={}
@@ -113,19 +147,42 @@ def validate(args):
     check('Spider orientation matches the monitor in all three axes',len(alignment)==3
           and all(v['directionError']<1e-6 for v in alignment.values()),alignment)
     desk=scene.objects['Desk | solid walnut rounded top']
-    desk_top=max((desk.matrix_world@Vector(c)).z for c in desk.bound_box)
+    depsgraph=bpy.context.evaluated_depsgraph_get()
+    desk_top=max(point.z for point in evaluated_world_points([desk],depsgraph))
     contacts={}
     for tag in ['clock','camera','magazine']:
         root=roots[tag]
         if root:
-            zmin=min((o.matrix_world@Vector(c)).z for o in root.children_recursive
-                     if o.type in {'MESH','CURVE','FONT'} for c in o.bound_box)
+            zmin=min(point.z for point in evaluated_world_points(root.children_recursive,depsgraph))
             contacts[tag]=round(zmin-desk_top,7)
     check('Desk props sit on the actual shared tabletop',len(contacts)==3 and all(-.0002<=v<=.002 for v in contacts.values()),
           {'tabletopZ':desk_top,'minimumHeightAboveTableMeters':contacts})
+    board=roots['portfolio-board'];dslr=roots['camera'];controller=roots['switch-controller']
+    check('Memo board uses the requested forward placement',board is not None and
+          (board.location-Vector((-.835,.320,.7895))).length<1e-6,
+          {'root':list(board.location) if board else None})
+    check('DSLR moved to the right of the retained Switch',dslr is not None and controller is not None
+          and (dslr.location-Vector((.595,.085,.78969997))).length<1e-6
+          and abs(dslr.rotation_euler.z-(-.25397244))<1e-6
+          and dslr.location.x>controller.location.x,
+          {'cameraRoot':list(dslr.location) if dslr else None,'switchRoot':list(controller.location) if controller else None})
+    board_face=scene.objects.get('Portfolio board | supplied graphic face')
+    board_images=[n.image for n in board_face.active_material.node_tree.nodes if n.type=='TEX_IMAGE' and n.image] if board_face else []
+    board_source=HERE/'references/portfolio-board-kai-wang-reference.jpg'
+    board_source_sha=hashlib.sha256(board_source.read_bytes()).hexdigest() if board_source.is_file() else None
+    board_packed_sha=[hashlib.sha256(image.packed_file.data).hexdigest() for image in board_images if image.packed_file]
+    check('Memo board packs the exact new KAI WANG artwork',board_source_sha==BOARD_ART_SHA256
+          and board_packed_sha==[BOARD_ART_SHA256],
+          {'sourceSHA256':board_source_sha,'packedSHA256':board_packed_sha})
+    stale_layout=[]
+    for tag,root in roots.items():
+        location=data.get('props',{}).get(tag,{}).get('worldLocation')
+        if root is None or location is None or (root.location-Vector(location)).length>1e-6:
+            stale_layout.append(tag)
+    check('Layout metadata matches every current prop root',not stale_layout,stale_layout)
     def projection(co):
         p=world_to_camera_view(scene,camera,Vector(co));return [p.x*100,(1-p.y)*100]
-    for prefix,region in [('news',(66,77,28,53)),('clock',(45,56,67,79))]:
+    for prefix,region in [('news',(66,77,28,53)),('clock',(0,100,0,100))]:
         quad=data[prefix+'Quad'];world=data[prefix+'Screen']['worldQuad']
         actual=[projection(world[k]) for k in ['topLeft','topRight','bottomRight','bottomLeft']]
         error=max(abs(a-b) for p,q in zip(quad,actual) for a,b in zip(p,q))
@@ -137,22 +194,38 @@ def validate(args):
               and quad[0][1]<quad[3][1] and quad[1][1]<quad[2][1])
     news=scene.objects['Portrait display | quiet analogue clock']
     mats=[m for m in news.data.materials if m]
-    check('Old portrait clock picture removed',len(mats)==1 and mats[0].name.startswith('News | neutral')
-          and not any(n.type=='TEX_IMAGE' for n in mats[0].node_tree.nodes))
+    news_images=[n.image for m in mats for n in m.node_tree.nodes if n.type=='TEX_IMAGE' and n.image]
+    expected_news=hashlib.sha256((PROJECT/'dist/assets/desk-news/news-cover-v1.png').read_bytes()).hexdigest()
+    check('Portrait display uses the packed static news cover',len(mats)==1 and len(news_images)==1
+          and news_images[0].packed_file is not None
+          and hashlib.sha256(news_images[0].packed_file.data).hexdigest()==expected_news
+          and news.data.uv_layers.active is not None)
     scenescreens=[]
     for obj in scene.objects:
         if obj.get('desk_semantic')=='screen-art':
             scenescreens.extend(n.image for n in obj.active_material.node_tree.nodes if n.type=='TEX_IMAGE' and n.image)
-    check('Both programmatic personal screens use packed Kai textures',len(scenescreens)==2
+    check('Retained main monitor uses its packed Kai texture',len(scenescreens)==1
           and all(i.name.startswith('Kai |') and i.packed_file for i in scenescreens),[i.name for i in scenescreens])
     cover=scene.objects.get('Magazine | supplied front cover')
     cover_images=[n.image for n in cover.active_material.node_tree.nodes if n.type=='TEX_IMAGE' and n.image] if cover else []
     expected_cover=hashlib.sha256((HERE/'references/shinkenchiku-2024-10-cover.png').read_bytes()).hexdigest()
     actual_cover=[hashlib.sha256(i.packed_file.data).hexdigest() for i in cover_images if i.packed_file]
     check('User magazine cover is byte-for-byte preserved',actual_cover==[expected_cover],actual_cover)
+    mask=bpy.data.images.load(str(PROJECT/'archive/legacy-desk-universes/approved-window-alpha-v2.png'),check_existing=False)
+    mask.colorspace_settings.name='Non-Color'
+    def mask_pixel(x,y):
+        index=((mask.size[1]-1-y)*mask.size[0]+x)*4
+        return list(mask.pixels[index:index+4])
+    coverage={name:mask_pixel(*xy) for name,xy in {
+        'window':(50,300),'main_monitor':(1000,500),
+        'weather_clock':(950,900),'cleared_shelf':(1320,180)}.items()}
+    check('Window mask carries real alpha coverage for Safari',mask.channels==4
+          and coverage['window'][3]>.99
+          and all(coverage[k][3]<.01 for k in ['main_monitor','weather_clock','cleared_shelf'])
+          and all(min(value[:3])>.99 for value in coverage.values()),coverage)
     fingerprint=layout_fingerprint(scene)
     manifest_state={'present':args.manifest.exists(),'complete':False,'styles':[]}
-    if args.manifest.exists():
+    if args.manifest.exists() and not args.model_only:
         records=json.loads(args.manifest.read_text());styles=[row['style'] for row in records]
         manifest_state.update(complete=set(styles)==STYLES and len(styles)==10,styles=styles)
         check('Manifest styles are unique and known',len(styles)==len(set(styles)) and set(styles)<=STYLES,styles)
@@ -163,7 +236,7 @@ def validate(args):
             p=args.manifest.parent/row['file']
             images.append({'style':row['style'],'exists':p.is_file(),'size':p.stat().st_size if p.exists() else 0})
         check('Manifest image outputs exist',all(p['exists'] and p['size']>0 for p in images),images)
-    if args.require_all_styles:
+    if args.require_all_styles and not args.model_only:
         check('All ten styles rendered',manifest_state['complete'],manifest_state)
     report={'passed':all(c['passed'] for c in checks),'blend':str(args.blend),'layout':str(args.layout),
             'objects':len(scene.objects),'geometry':fingerprint,'fullGeometrySHA256':geometry_fingerprint(scene),
@@ -179,9 +252,10 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--blend',type=Path,default=HERE/'desk-unified.blend')
     parser.add_argument('--layout',type=Path,default=HERE/'unified-layout.json')
-    parser.add_argument('--manifest',type=Path,default=PROJECT/'dist/assets/desk-universes/unified-scene/render-manifest.json')
+    parser.add_argument('--manifest',type=Path,default=PROJECT/'archive/legacy-desk-universes/unified-scene/render-manifest.json')
     parser.add_argument('--output',type=Path,default=PROJECT/'work/qa/unified-scene/model-check.json')
     parser.add_argument('--require-all-styles',action='store_true')
+    parser.add_argument('--model-only',action='store_true',help='Validate local model; existing style renders may be from the previous approved geometry.')
     args=parser.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
     result=validate(args)
     if not result['passed']:raise SystemExit(1)

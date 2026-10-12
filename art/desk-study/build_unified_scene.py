@@ -23,9 +23,11 @@ from mathutils import Matrix, Vector
 from bpy_extras.object_utils import world_to_camera_view
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
 DEFAULT_OUTPUT = HERE / 'desk-unified.blend'
 DEFAULT_METADATA = HERE / 'unified-layout.json'
-REMOVED_PREFIXES = ('Digital clock |', 'Valet tray |', 'Phone |', 'Power bank |', 'Earbuds |')
+REMOVED_PREFIXES = ('Flip clock |', 'Digital clock |', 'Valet tray |', 'Phone |', 'Power bank |', 'Earbuds |',
+                    'Laptop |', 'Laptop arm |', 'Desktop hub |', 'Riser | silver dock', 'Riser | black dock slot')
 CAMERA_LOCATION = (-1.9, -3.25, 2.10)
 CAMERA_TARGET = (.06, .16, 1.20)
 SPIDER_CONTACT = Vector((0, .055, .027))
@@ -105,21 +107,65 @@ def _append_spider():
     return root, collection
 
 
+def _collect_prop(root, collection_name):
+    """Keep each newly authored module easy to select and edit in Blender."""
+    collection = bpy.data.collections.new(collection_name)
+    bpy.context.scene.collection.children.link(collection)
+    for obj in [root, *root.children_recursive]:
+        for old in list(obj.users_collection):
+            old.objects.unlink(obj)
+        collection.objects.link(obj)
+
+
+def _relax_desktop_arrangement(scene, roots):
+    """User-requested small offsets, keeping furniture and display poses fixed."""
+    roots['camera'].location.x = .595
+    roots['camera'].location.y = .085
+    roots['camera'].rotation_euler.z += .13
+    roots['camera']['layout_note'] = 'On the bare desktop just behind and right of the Switch controller, clear of the riser'
+    roots['clock'].location = (-.415, .120, .795)
+    roots['clock']['layout_note'] = 'Immediately above-left of the partially tucked keyboard, feet on the bare desk'
+    # The keyboard now bridges the mat and bare tabletop. Extend only its two
+    # hidden rear feet by the mat thickness so neither floats behind the mat.
+    for foot in [o for o in scene.objects if o.name.startswith('Keyboard | hidden silicone foot')]:
+        for vertex in foot.data.vertices:
+            if vertex.co.z < 0:
+                vertex.co.z -= .0075
+        foot['layout_note'] = 'Rear rubber foot extended to meet bare tabletop below the mat level'
+    cable = scene.objects['Keyboard | rear USB cable']
+    route = [(-.048, -.112, .819), (.002, -.060, .812),
+             (.035, .020, .807), (.035, .090, .806)]
+    for point, position in zip(cable.data.splines[0].bezier_points, route):
+        point.co = position
+        point.handle_left_type = 'AUTO'
+        point.handle_right_type = 'AUTO'
+    cable['layout_note'] = 'Route behind the partially tucked keyboard, clear of the clock and riser legs'
+    for prefix, name, pivot, shift, yaw in [
+            ('Keyboard |', 'Desktop arrangement | lightly angled keyboard',
+             (-.20, -.20, .819), (.165, .3395, .001), -.06),
+            ('Notebook |', 'Desktop arrangement | casually placed notebook',
+             (-.67, -.28, .802), (.015, -.018, -.0025), .12)]:
+        group = bpy.data.objects.new(name, None)
+        scene.collection.objects.link(group)
+        pivot = Vector(pivot)
+        group.location = pivot
+        bpy.context.view_layer.update()
+        for obj in [o for o in scene.objects if o.name.startswith(prefix)]:
+            world = obj.matrix_world.copy()
+            obj.parent = group
+            obj.matrix_parent_inverse = Matrix.Identity(4)
+            obj.matrix_basis = Matrix.Translation(-pivot) @ world
+        group.location = pivot + Vector(shift)
+        group.rotation_euler.z = yaw
+        group['layout_note'] = 'Small natural rotation and offset requested by the user'
+    scene['layout_revision'] = 'Camera beside the right Switch; memo board 10 cm forward with supplied Kai Wang artwork; keyboard half tucked'
+
+
 def _replace_drawn_screens(folder):
     for object_name, filename in [
         ('Monitor | personal studio image', 'monitor.png'),
-        ('Laptop | curated browser screen', 'laptop.png'),
     ]:
         obj = bpy.data.objects.get(object_name)
-        if obj is None and filename == 'laptop.png':
-            # The saved model uses an explicit laptop screen name; match its
-            # existing image slot if another source revision changes wording.
-            matches = [o for o in bpy.context.scene.objects if o.name.startswith('Laptop |')
-                       and o.active_material and o.active_material.use_nodes
-                       and any(n.type == 'TEX_IMAGE' and n.image and n.image.name == 'laptop.png'
-                               for n in o.active_material.node_tree.nodes)]
-            if len(matches) == 1:
-                obj = matches[0]
         if obj is None:
             raise RuntimeError(f'Missing original image surface: {object_name}')
         tex_nodes = [n for n in obj.active_material.node_tree.nodes if n.type == 'TEX_IMAGE']
@@ -132,15 +178,22 @@ def _replace_drawn_screens(folder):
         obj['desk_semantic'] = 'screen-art'
         obj['screen_art_source'] = 'Original programmatic drawing with Kai name'
     face = bpy.data.objects['Portrait display | quiet analogue clock']
-    neutral = bpy.data.materials.new('News | neutral matte display beneath interactive cover')
-    neutral.use_nodes = True
-    bsdf = neutral.node_tree.nodes.get('Principled BSDF')
-    bsdf.inputs['Base Color'].default_value = (.016, .022, .030, 1)
+    material = bpy.data.materials.new('News | illustrated luminous pixels')
+    material.use_nodes = True
+    bsdf = material.node_tree.nodes.get('Principled BSDF')
     bsdf.inputs['Roughness'].default_value = .78
     bsdf.inputs['Specular IOR Level'].default_value = .18
-    neutral.diffuse_color = (.016, .022, .030, 1)
+    image = bpy.data.images.load(str(HERE.parents[1] / 'dist/assets/desk-news/news-cover-v1.png'), check_existing=False)
+    image.name = 'News | static illustrated portal cover'
+    image.pack()
+    texture = material.node_tree.nodes.new('ShaderNodeTexImage')
+    texture.image = image
+    material.node_tree.links.new(texture.outputs['Color'], bsdf.inputs['Base Color'])
+    material.node_tree.links.new(texture.outputs['Color'], bsdf.inputs['Emission Color'])
+    bsdf.inputs['Emission Strength'].default_value = .23
     face.data.materials.clear()
-    face.data.materials.append(neutral)
+    face.data.materials.append(material)
+    face['screen_art_source'] = 'Static news cover; live news only after opening'
     face['desk_semantic'] = 'news-screen'
 
 
@@ -237,7 +290,9 @@ def export_layout(scene, roots, path=DEFAULT_METADATA):
     monitor = monitor_screen_layout(scene)
     all_roots = {key: {'root': root.name, 'worldLocation': list(root.location),
                       'bounds': bounds(root.children_recursive),
-                      'objects': len(root.children_recursive)} for key,root in roots.items()}
+                      'objects': len(root.children_recursive),
+                      'interactionState': root.get('interaction_state', 'existing'),
+                      'futureModule': root.get('future_module')} for key,root in roots.items()}
     report = {
         'schemaVersion': 1, 'source': 'desk-unified.blend',
         'rendering': 'Complete physical environment and all props share one camera, scene and material pass',
@@ -262,6 +317,11 @@ def export_layout(scene, roots, path=DEFAULT_METADATA):
         'hotspots': {'spider': all_roots['spider']['bounds'], 'camera': all_roots['camera']['bounds'],
                      'magazine': all_roots['magazine']['bounds'], 'clock': all_roots['clock']['bounds'],
                      'news': bounds([news])},
+        'reservedModules': {
+            'aiProduct': {'prop': 'architecture-toy', 'enabled': False},
+            'musicPlayer': {'prop': 'headphones', 'enabled': False},
+        },
+        'authoringPhase': 'Local model only; existing website images and hit targets are not republished',
         'removedPrefixes': list(REMOVED_PREFIXES),
         'objects': len(scene.objects),
         'lights': [o.name for o in scene.objects if o.type == 'LIGHT'],
@@ -286,6 +346,27 @@ def build(output_path=None, metadata_path=None, save=True):
     roots['camera'], _ = _append_root('nikon-d5600-desk.blend', 'DSLR | unified physical desk placement', '07 Nikon camera', 'camera')
     roots['magazine'], _ = _append_root('shinkenchiku-magazine.blend', 'Magazine | fixed desk placement', '08 Shinkenchiku magazine', 'magazine')
     roots['spider'], _ = _append_spider()
+    from build_portfolio_board import build as build_portfolio_board
+    from build_architecture_toy import build as build_architecture_toy
+    from build_headphones import build as build_headphones
+    from build_switch_controller import build as build_switch_controller
+    from build_health_phone import build as build_health_phone
+    from build_pepsi_can import build as build_pepsi_can
+    from build_ramen import build as build_ramen
+    from apply_health_phone_screen import apply as apply_health_phone_screen
+    roots['portfolio-board'] = build_portfolio_board()
+    roots['architecture-toy'] = build_architecture_toy(location=(-.64, -.060, .797), yaw=.16)
+    roots['headphones'] = build_headphones(location=(1.058, .681, 1.654), yaw=-.08)
+    roots['switch-controller'] = build_switch_controller(location=(.37, -.025, .797), yaw=-.42)
+    roots['health-phone'] = build_health_phone(location=(-.395, .285, .965), yaw=-.09)
+    roots['pepsi-can'] = build_pepsi_can(location=(.025, -.265, .797), yaw=-.10)
+    roots['ramen'] = build_ramen(location=(-.18, -.285, .797), yaw=.10)
+    apply_health_phone_screen()
+    for tag, name in [('architecture-toy', '11 Architecture toy - AI product'),
+                      ('headphones', '12 Headphones - music player'),
+                      ('switch-controller', '13 Switch controller - decoration')]:
+        _collect_prop(roots[tag], name)
+    _relax_desktop_arrangement(scene, roots)
     _replace_drawn_screens(textures)
     _mark_material_semantics()
     camera = scene.camera

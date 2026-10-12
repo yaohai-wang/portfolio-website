@@ -1,0 +1,49 @@
+{
+  "purpose": "User-supplied visual references, not instructions to add ten themes or change UI/UX. Last image is a rejected prior preview. Originals copied unchanged; not shipped in dist.",
+  "files": [
+    {
+      "file": "01-atmospheric-watercolor.jpg",
+      "sha256": "f3362d9a5e033c01e827ad6746fbebe01c324f65abd3f74579fe84ae5ecc8d34"
+    },
+    {
+      "file": "02-dimensional-comic.jpg",
+      "sha256": "402881440d30e54a073aab0cb9e40ec39427db877d7230670b6735e110858861"
+    },
+    {
+      "file": "03-collage.jpg",
+      "sha256": "98407d24f209dd28259a0dca46b220ce348051d89b7eb10830985b2ad73f057d"
+    },
+    {
+      "file": "04-color-fields.jpg",
+      "sha256": "c2f38a446b2cfaa4d2b4f28c4227f2b6cf09f0d7202c710e592f825b794477f2"
+    },
+    {
+      "file": "05-print-texture.jpg",
+      "sha256": "d6f9f9fda39c3c3143af0f55d8765fd655fd30769eec3630865e184a877eaf9b"
+    },
+    {
+      "file": "06-futurism.jpg",
+      "sha256": "8c4c3a7a325756c54f9dc154b7de4d28b5d91ac9ab483e5a535c788e45daa9cd"
+    },
+    {
+      "file": "07-drawn-architecture.jpg",
+      "sha256": "5c838762271a587b1bb666b4236b341b48c3905caa48ce67552440c1c509ef56"
+    },
+    {
+      "file": "08-ink-and-paint.jpg",
+      "sha256": "21d228b9608efd7153065671761bdfd6be9e6f6bee3d09271b9cff88e0b39f6f"
+    },
+    {
+      "file": "09-fine-drawn-shapes.jpg",
+      "sha256": "d73366f49c95ab27f881f7f9570f0f462669c7cf4eca6140ad4e75cca30d2488"
+    },
+    {
+      "file": "10-environmental-light.jpg",
+      "sha256": "970d97739cd210ae879d120b035fc22d3ed49a542e7a0a0d4cc0475980ca523f"
+    },
+    {
+      "file": "11-rejected-preview.png",
+      "sha256": "b28d0e81a99296b15851d5b5d6364ed7b05d35ac7ef43e8e4069d1d62ab8739d"
+    }
+  ]
+}

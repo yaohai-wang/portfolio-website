@@ -1,0 +1,48 @@
+/* Local integration of the approved food-design-preview.html. */
+#food-ramen,#food-drink{position:absolute;z-index:3;background:transparent;border:0;padding:0;border-radius:12%;cursor:pointer}
+html[data-ui-theme] .desk-panel.food-dialog{width:min(680px,51vw)}
+html[data-ui-theme] .desk-panel.food-dialog[open]{display:flex;flex-direction:column}
+.food-dialog .food-stage{flex-shrink:0;min-height:min(400px,75vw)}
+.food-stage{position:relative;display:flex;flex:1;align-items:center;justify-content:center;min-height:0;padding:30px 22px;overflow:hidden;isolation:isolate;container-type:inline-size}.food-stage:before{content:'';position:absolute;inset:22px;border:1px solid color-mix(in srgb,var(--ui-border-color) 20%,transparent);pointer-events:none;z-index:-1}.food-stage:after{content:'';position:absolute;inset:0;background:radial-gradient(circle,var(--ui-primary) .8px,transparent 1px);background-size:8px 8px;opacity:.08;z-index:-2}
+.food-words{width:100%;text-align:center;margin:0;position:relative}.food-words span{display:block;white-space:nowrap;font-family:var(--ui-font-title);font-weight:900;line-height:1.35;letter-spacing:-.04em}.food-words .first{font-size:18cqw;transform:rotate(-6deg);color:var(--ui-primary);text-shadow:3px 3px 0 var(--ui-surface-raised),6px 6px 0 var(--ui-border-color);margin-bottom:28px}.food-words .second{font-size:12.2cqw;transform:rotate(-3deg);color:var(--ui-text);background:var(--ui-accent);padding:10px 5px;border:var(--ui-border-width) solid var(--ui-border-color);box-shadow:var(--ui-shadow-panel)}
+.food-burst{position:absolute;inset:12% 4%;background:var(--ui-accent);clip-path:polygon(50% 0,57% 20%,77% 3%,76% 26%,99% 19%,86% 40%,100% 52%,83% 59%,97% 81%,74% 76%,77% 99%,58% 82%,44% 100%,38% 80%,15% 98%,21% 74%,0 78%,15% 58%,0 43%,22% 39%,8% 16%,33% 25%,34% 1%,45% 23%);opacity:.24;z-index:-1}
+/* Approved five-theme lettering, shared with the reviewed preview. */
+.food-words .glyph{display:inline-block;font:inherit;font-style:normal;position:relative}
+/* Cyberpunk: accelerating neon lettering, split-color edges and a rising baseline. */
+[data-ui-theme=cyberpunk] .food-words .first{transform:rotate(-9deg) skew(-11deg);font-style:italic;letter-spacing:-.065em;text-shadow:-3px 1px var(--ui-secondary),3px -1px var(--ui-surface-raised),0 0 22px color-mix(in srgb,var(--ui-primary) 40%,transparent);margin-bottom:38px}
+[data-ui-theme=cyberpunk] .first .glyph:nth-child(2n){transform:translateY(-.09em);color:var(--ui-surface);-webkit-text-stroke:2px var(--ui-primary);text-shadow:3px 3px var(--ui-secondary)}
+[data-ui-theme=cyberpunk] .first .glyph:last-child{transform:translateY(-.18em) rotate(12deg) scale(1.18);color:var(--ui-secondary)}
+[data-ui-theme=cyberpunk] .food-words .second{background:transparent;color:var(--ui-secondary);border:0;border-bottom:3px solid var(--ui-primary);box-shadow:0 7px 0 -5px var(--ui-secondary);transform:rotate(-5deg) skew(-12deg);padding:12px 0;text-shadow:2px 2px var(--ui-surface-raised),4px 4px color-mix(in srgb,var(--ui-secondary) 35%,transparent)}
+[data-ui-theme=cyberpunk] .second .glyph:nth-child(3n){transform:translateY(-.1em);color:var(--ui-primary)}
+[data-ui-theme=cyberpunk] .food-burst{opacity:.09;transform:rotate(18deg)}
+/* Pixel: stepped letter placement and hard extrusions, like a game title. */
+[data-ui-theme=pixel] .food-words .first{transform:rotate(-5deg);letter-spacing:-.07em;text-shadow:3px 0 var(--ui-surface-raised),0 3px var(--ui-surface-raised),4px 4px var(--ui-accent),7px 7px var(--ui-border-color);margin-bottom:38px}
+[data-ui-theme=pixel] .first .glyph:nth-child(2n){transform:translateY(-.13em) rotate(5deg);color:var(--ui-secondary)}
+[data-ui-theme=pixel] .first .glyph:nth-child(3){transform:translateY(.04em) rotate(-5deg)}
+[data-ui-theme=pixel] .first .glyph:last-child{transform:translateY(-.19em) rotate(10deg)}
+[data-ui-theme=pixel] .food-words .second{transform:rotate(3deg);background:transparent;border:0;box-shadow:none;text-shadow:2px 2px var(--ui-surface-raised),4px 4px var(--ui-accent);padding:10px 0;letter-spacing:-.055em}
+[data-ui-theme=pixel] .second .glyph:nth-child(2n){transform:translateY(.13em)}
+[data-ui-theme=pixel] .second .glyph:nth-child(3n){color:var(--ui-primary);transform:translateY(-.07em)}
+[data-ui-theme=pixel] .food-burst{clip-path:polygon(15% 0,85% 0,85% 15%,100% 15%,100% 85%,85% 85%,85% 100%,15% 100%,15% 85%,0 85%,0 15%,15% 15%);opacity:.18;transform:rotate(-7deg)}
+/* Blueprint: expressive hand-lettering and a loose drafting underline. */
+[data-ui-theme=blueprint] .food-words span{font-family:'Kaiti SC','STKaiti','KaiTi','Hiragino Mincho ProN',serif;font-weight:900}
+[data-ui-theme=blueprint] .food-words .first{transform:rotate(-8deg);text-shadow:2px 2px var(--ui-surface),3px 3px var(--ui-secondary);margin-bottom:36px}
+[data-ui-theme=blueprint] .first .glyph:nth-child(2n){transform:translateY(-.1em) rotate(8deg)}
+[data-ui-theme=blueprint] .first .glyph:nth-child(3){transform:rotate(-8deg)}
+[data-ui-theme=blueprint] .first .glyph:last-child{transform:rotate(12deg) scale(1.15)}
+[data-ui-theme=blueprint] .food-words .second{position:relative;transform:rotate(-4deg);background:transparent;color:var(--ui-text);border:0;box-shadow:none;padding:10px 0}
+[data-ui-theme=blueprint] .second .glyph:nth-child(2n){transform:translateY(.055em) rotate(-5deg)}
+[data-ui-theme=blueprint] .food-words .second:after{content:'';position:absolute;left:5%;right:3%;bottom:-8px;height:12px;border-top:3px solid var(--ui-primary);border-bottom:1px solid var(--ui-secondary);transform:rotate(-2deg) skew(-28deg);border-radius:50%}
+[data-ui-theme=blueprint] .food-burst{display:none}
+[data-ui-theme=blueprint] .food-stage:after{background-image:linear-gradient(var(--ui-border-color) 1px,transparent 1px),linear-gradient(90deg,var(--ui-border-color) 1px,transparent 1px);background-size:24px 24px}
+/* Retro: oversized WordArt-style arched type with solid offset extrusion. */
+[data-ui-theme=retro] .food-words .first{transform:rotate(-7deg) skew(-6deg);font-family:'Arial Black','PingFang SC',sans-serif;font-weight:900;letter-spacing:-.07em;text-shadow:1px 1px var(--ui-surface-raised),2px 2px var(--ui-surface-raised),3px 3px var(--ui-secondary),4px 4px var(--ui-secondary),5px 5px var(--ui-secondary),6px 6px var(--ui-border-color);margin-bottom:35px}
+[data-ui-theme=retro] .first .glyph:nth-child(2),[data-ui-theme=retro] .first .glyph:nth-child(4){transform:translateY(-.13em) rotate(-4deg)}
+[data-ui-theme=retro] .first .glyph:nth-child(3){transform:translateY(-.2em)}
+[data-ui-theme=retro] .first .glyph:last-child{transform:rotate(12deg)}
+[data-ui-theme=retro] .food-words .second{transform:rotate(5deg) skew(-5deg);background:transparent;color:var(--ui-secondary);box-shadow:none;border:0;text-shadow:2px 2px var(--ui-surface-raised),4px 4px var(--ui-primary);padding:12px 0}
+[data-ui-theme=retro] .second .glyph:nth-child(2n){transform:translateY(.07em) rotate(-3deg)}
+[data-ui-theme=retro] .food-burst{display:block;inset:19% 5%;clip-path:none;background:var(--ui-surface-raised);border:2px solid var(--ui-muted);box-shadow:var(--ui-shadow-inset);opacity:.55;transform:rotate(-5deg)}
+[data-ui-theme=retro] .food-stage:after{display:none}
+
+@media(max-width:899px){html[data-ui-theme] .desk-panel.food-dialog{width:auto}.food-dialog .food-stage{padding:22px 28px}.food-words .first{font-size:17cqw}.food-words .second{font-size:12cqw}}
