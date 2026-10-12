@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+<script src="./ui/theme-registry.js"></script>
+<script src="./ui/theme-bootstrap.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
@@ -18,8 +20,13 @@
     .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}figure{margin:0;background:#fcfbf7;border:1px solid #e5e1d8;border-radius:16px;padding:24px 12px 18px;min-width:0}figcaption{padding:18px 10px 0;font-size:14px;line-height:1.6}figcaption small{display:block;color:#7b766c;font-variant-numeric:tabular-nums}.error{color:#9a3328}
     @media(max-width:700px){body{padding:18px}.showcase{grid-template-columns:1fr;padding:24px 22px;gap:24px}.showcase .frame{width:min(72%,280px)}.gallery{grid-template-columns:1fr}.gallery .frame{max-width:260px}.controls{padding-top:8px}h1{font-size:23px}}
   </style>
+
+<link rel="stylesheet" href="./ui/theme-tokens.css">
+<link rel="stylesheet" href="./ui/theme-studies.css">
+<link rel="stylesheet" href="./ui/theme-switcher.css">
+<link rel="stylesheet" href="./ui/theme-transition.css">
 </head>
-<body>
+<body class="ui-theme-scope ui-study">
 <main>
   <a href="./">← 返回人物首页</a>
   <h1>正面动作与入场核对</h1>
@@ -44,5 +51,6 @@
   <section id="contact-sheet" class="gallery" aria-label="入场与招呼关键帧"></section>
 </main>
 <script type="module" src="./motion-study.js"></script>
+<script type="module" src="./ui/profile-theme.js"></script>
 </body>
 </html>

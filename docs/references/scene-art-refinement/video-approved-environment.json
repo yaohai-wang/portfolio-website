@@ -1,0 +1,13 @@
+{
+  "source": "/Users/youkaiou/Library/Containers/com.tencent.xinWeChat/Data/Documents/xwechat_files/wxid_1ovzclkk1wsu22_8594/temp/RWTemp/2026-10/4c4269c624cc4867deaa8915c2f748e5/d2ab81c71d1a3423df8edec02d8a6c3c.mp4",
+  "file": "docs/references/scene-art-refinement/video-approved-environment.mp4",
+  "sha256": "320ef1f6eba4662222bc48c93d88a59021c012425738035640fb1cbe998d0ce9",
+  "request": "之前的这个版本的整体环境和家具等等的就是很好的一个设计例子窗户外的风景也是。你可以完全按照这个设计思路来",
+  "scope": "Authoritative visual reference for environment/furniture/window; keep current model layout, five UI themes and all UI/UX. Do not restore old laptop/devices or ten-theme loader.",
+  "videoFrames": "work/qa/full-scene-refinement/video-reference/metadata.json",
+  "matchedArtworkFamily": [
+    "archive/legacy-desk-universes/kai-backgrounds/02-comic.png",
+    "archive/legacy-desk-universes/kai-backgrounds/06-future.png"
+  ],
+  "method": "Original video art created with native imagegen full-scene style transfer. Matching based on visual comparison, not byte identity of video frames."
+}

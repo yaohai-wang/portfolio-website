@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { isApprovedResearchPdf } from './research-publications.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -120,6 +121,7 @@ function assertPublicFiles(files) {
     : [];
   for (const filename of files) {
     const relative = path.relative(DIST, filename);
+    if (isApprovedResearchPdf(relative, fs.readFileSync(filename))) continue;
     assert.ok(!/(?:^|[/\\])references(?:[/\\]|$)|\.(?:docx?|pdf)$/i.test(relative), `Private source document included in dist: ${relative}`);
     assert.ok(!/(?:resume-source|original-concept|portrait-0[1-4]|codex-clipboard|character-style)/i.test(relative), `Private reference asset included in dist: ${relative}`);
     const size = fs.statSync(filename).size;

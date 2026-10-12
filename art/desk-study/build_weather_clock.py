@@ -7,7 +7,7 @@ from pathlib import Path
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
 HERE=Path(__file__).resolve().parent
-OUT=(HERE/'../../dist/assets/desk-universes/clock-3d').resolve();OUT.mkdir(parents=True,exist_ok=True)
+OUT=(HERE/'../../archive/legacy-desk-universes-generated/clock-3d').resolve();OUT.mkdir(parents=True,exist_ok=True)
 bpy.context.preferences.filepaths.save_version=0
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
 for m in list(bpy.data.materials):bpy.data.materials.remove(m)

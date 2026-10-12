@@ -1,0 +1,104 @@
+[
+  {
+    "source": "dist/desk-boom.css",
+    "sha256": "8c01524fc0e579f4d52bf606d1387a12ec03eda60fee59299106c0a071fdf04a"
+  },
+  {
+    "source": "dist/desk-lettering.css",
+    "sha256": "aa9ff9fea90d065085e4cfab8f4b83aefe0b84ab34c2e8a6c4546772ece46475"
+  },
+  {
+    "source": "dist/desk-news.css",
+    "sha256": "67eedf5d2eeb23c1ff304a031b60ed158a32811d8710352bc9cd5e7863c070ad"
+  },
+  {
+    "source": "dist/desk-weather.css",
+    "sha256": "a8c8a92448aba434fa9edff2827c5550a42b78f57df8de1d1c384832c33769cf"
+  },
+  {
+    "source": "dist/desk-materials.css",
+    "sha256": "9fb087252b7ea5c4ca9bbbba229e23e5ccce9e56ed6f4a748ca1e97f3849f372"
+  },
+  {
+    "source": "dist/desk-interactions.css",
+    "sha256": "ad3c8484e8b411471ccc6d08bcb10fb085af92d428fc4d31159dc59ee64a258a"
+  },
+  {
+    "source": "dist/desk-universes.css",
+    "sha256": "74d5e2372f7f7ccac1ce23668383a141f2a10454afcc8403d993ffec8bbe9e72"
+  },
+  {
+    "source": "dist/desk-chat.css",
+    "sha256": "694bd69621dc40e742a18c942655662a491de0bc7a6b653887ebc728412fc5c5"
+  },
+  {
+    "source": "dist/desk-photos.css",
+    "sha256": "2f67ef370461cfa4b8559ac4731a95f292c361408f61ecf6e1894070a0d7ac7c"
+  },
+  {
+    "source": "dist/desk-boom.js",
+    "sha256": "002f52e3ef2b04a1aa044c2361fff40095f58a41b193008d0a877df118706df6"
+  },
+  {
+    "source": "dist/desk-chat.js",
+    "sha256": "cd17badd8fa164c45eab74cc8774fb4a528981b70a06295c7fb899c6df18f340"
+  },
+  {
+    "source": "dist/desk-interactions.js",
+    "sha256": "ae024bd6ee552c806b98e8422844842735e172f137caa0084f842da6020e6020"
+  },
+  {
+    "source": "dist/desk-universes.js",
+    "sha256": "04f851080da7d27730e740661763c07ddb040345aaebb8941dde13cb38ad1eb0"
+  },
+  {
+    "source": "dist/assets/desk-materials/comic.svg",
+    "sha256": "85e313253eaeff98a3d659e9cf290908043b2dfff601195e98eac2890221259c",
+    "archive": "desk-materials/comic.svg"
+  },
+  {
+    "source": "dist/assets/desk-materials/future.svg",
+    "sha256": "6566b5e905b4d54936a0ae85e48ba3db0f3ba75ccde5469e15df6757727d7eb8",
+    "archive": "desk-materials/future.svg"
+  },
+  {
+    "source": "dist/assets/desk-materials/graffiti.svg",
+    "sha256": "36d7e6cc0dc82f1957b2bb25d6d4060b77a75fdc24ff6f030e914a88b1781618",
+    "archive": "desk-materials/graffiti.svg"
+  },
+  {
+    "source": "dist/assets/desk-materials/ink.svg",
+    "sha256": "150281363c03740204b68116e12753637bad2a859d88df469a7658c776c52301",
+    "archive": "desk-materials/ink.svg"
+  },
+  {
+    "source": "dist/assets/desk-materials/mandala.svg",
+    "sha256": "482401d6969089dfb1b161ff4f8e79aa000263f593ecb86655931614e6200daa",
+    "archive": "desk-materials/mandala.svg"
+  },
+  {
+    "source": "dist/assets/desk-materials/offset.svg",
+    "sha256": "dd8225b3c394665ef3d8b4e7c28e8d5d306678a313e819590e34ae5ba1311682",
+    "archive": "desk-materials/offset.svg"
+  },
+  {
+    "source": "dist/assets/desk-materials/pop.svg",
+    "sha256": "8ac111c37d897e363f4a916f7d600e9ad9bfa4de774ebf1f4f70cc7ae8f7a5a0",
+    "archive": "desk-materials/pop.svg"
+  },
+  {
+    "source": "dist/assets/desk-materials/punk.svg",
+    "sha256": "25914fb2d6a0bc41492676e537fbae333ed8876d42112b9c984cb0082b4c6c0a",
+    "archive": "desk-materials/punk.svg"
+  },
+  {
+    "source": "dist/assets/desk-materials/renaissance.svg",
+    "sha256": "d82ddd17d326306bd62ba53c28cf6db3a6322f4bfc1ee67059a996c626fc726e",
+    "archive": "desk-materials/renaissance.svg"
+  },
+  {
+    "source": "dist/assets/desk-materials/watercolor.svg",
+    "sha256": "7e15b5925eab3c40377c92b1a8bb0a5794105cce05b75e0ffbca80989a85f2cf",
+    "archive": "desk-materials/watercolor.svg"
+  }
+]

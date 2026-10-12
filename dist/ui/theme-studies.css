@@ -1,0 +1,30 @@
+/* Shared chrome for existing nonpublic review tools. Art, canvas, crops,
+ * animation timing, camera controls and physical lighting remain unchanged. */
+body.ui-study {
+  color:var(--ui-text); background:var(--ui-surface); color-scheme:var(--ui-color-scheme);
+  font-family:var(--ui-font-body); padding-bottom:calc(var(--ui-switcher-reserve,100px) + 16px);
+}
+.ui-study :is(h1,h2) { font-family:var(--ui-font-title); font-weight:var(--ui-title-weight) }
+.ui-study :is(p,figcaption,legend,.study-intro>span,.study-stage,.study-name,.study-note,.source-credit,.data,.back-link,#asset-note,.study-note p) { color:var(--ui-muted); line-height:var(--ui-line-height) }
+.ui-study :is(.study-controls,.controls) {
+  color:var(--ui-text); background:var(--ui-surface); padding:20px;
+  border:var(--ui-border-width) solid var(--ui-border-color); border-radius:var(--ui-radius-panel);
+  box-shadow:var(--ui-shadow-panel); background-image:var(--ui-surface-decoration); background-size:var(--ui-decoration-size);
+}
+.ui-study :is(.study-controls,.controls,.viewer-status) button,.ui-study .fit-button,.ui-study :is(select,input[type=number]) {
+  color:var(--ui-text); background:var(--ui-surface-raised); min-height:44px; min-width:44px;
+  border:var(--ui-border-width) solid var(--ui-border-color); border-radius:var(--ui-radius-control);
+  box-shadow:var(--ui-shadow-control); font:inherit; padding:8px 12px;
+}
+.ui-study :is(.study-controls,.controls) button:not(:disabled):hover { background:color-mix(in srgb,var(--ui-accent) 20%,var(--ui-surface)) }
+.ui-study :is(.study-controls,.controls) button:active { translate:var(--ui-control-press); box-shadow:var(--ui-shadow-inset) }
+.ui-study :is(button,a,input,select):focus-visible { outline:3px solid var(--ui-focus); outline-offset:3px }
+.ui-study button:disabled { opacity:.55; cursor:not-allowed }
+.ui-study button[aria-pressed=true] { outline:2px solid var(--ui-focus); outline-offset:2px }
+.ui-study input[type=range] { accent-color:var(--ui-primary); min-height:44px }
+.ui-study .viewer-status { color:var(--ui-text); background:var(--ui-surface) }
+.ui-study .viewer-status.is-error { color:var(--ui-danger) }
+.ui-study .showcase,.ui-study figure { color:var(--ui-text) }
+.ui-study .status { color:var(--ui-text) }
+.ui-study .study-controls { gap:20px }
+@media(max-width:600px) { .ui-study .study-controls { padding:12px; gap:16px 8px }.ui-study .button-row { flex-wrap:wrap } }

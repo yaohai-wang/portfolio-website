@@ -153,7 +153,6 @@ export function initDeskChat({ mount, panels, focusQuad }) {
   composer.append(inputLabel, inputRow, composerMeta, node('p', 'dc-disclaimer', 'AI 回答基于 Kai 的公开资料；连接不可用时会标注预设回答。具体信息请与本人确认。'));
   sheet.append(header, statusBar, conversation, composer, live); dialog.append(sheet); document.body.append(dialog);
 
-  function setStyle(style) { if (style) dialog.dataset.style = style; }
   function setConnection(state) {
     connection.dataset.state = state;
     connection.textContent = state === 'ready' ? 'AI 对话' : state === 'preset' ? '预设问答' : '正在连接…';
@@ -261,7 +260,6 @@ export function initDeskChat({ mount, panels, focusQuad }) {
   const panel = panels.bindPanel({
     id: 'chat', label: '聊聊', dialog, trigger, quad: focusQuad,
     onOpen() {
-      setStyle(mount.closest('[data-style]')?.dataset.style);
       updateInput();
       if (messages.length) scrollToEnd(true); else conversation.scrollTop = 0;
       checkConnection();
@@ -287,7 +285,7 @@ export function initDeskChat({ mount, panels, focusQuad }) {
     }
   });
   return {
-    open: panel.open, close: panel.close, setStyle,
+    open: panel.open, close: panel.close,
     destroy() {
       panel.close(); destroyed = true; cancelActive(); statusController?.abort(); panel.destroy?.();
       trigger.removeEventListener('click', panel.open); dialog.remove(); trigger.remove();

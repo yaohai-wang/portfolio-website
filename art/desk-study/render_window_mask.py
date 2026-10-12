@@ -18,7 +18,7 @@ import bpy
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_OUTPUT = HERE.parents[1] / 'dist/assets/desk-universes/approved-window-alpha-v2.png'
+DEFAULT_OUTPUT = HERE.parents[1] / 'archive/legacy-desk-universes-generated/approved-window-alpha-v2.png'
 
 
 def layout_fingerprint(scene):

@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 2,
+  "sourceModelSHA256": "07a82f771bfcef12266aa59e1f97cc20b53784e53613a8b89f53a374413cdfbe",
+  "logicalFrame": [
+    1600,
+    1000
+  ],
+  "themes": {
+    "comic": {
+      "file": "comic.png",
+      "width": 1586,
+      "height": 992,
+      "logicalWidth": 1600,
+      "logicalHeight": 1000,
+      "imageRendering": "auto",
+      "sha256": "0f964305a0185f19f788205dcbd0701df8fe9b8ce3a19b230ea26b35a39d6529",
+      "sourceModelSHA256": "07a82f771bfcef12266aa59e1f97cc20b53784e53613a8b89f53a374413cdfbe",
+      "sourceGeometrySHA256": "f98a122e59a0a3eba4a5855f67b03e91e0d9486c8c8c5016a98e8bb66f718135",
+      "method": "native imagegen complete-scene illustration",
+      "generationRecord": "work/qa/full-scene-refinement/approved-continuation/comic.json",
+      "sourceGeneratedPath": "/Users/youkaiou/.codex/generated_images/01a12bc9-4476-78a3-8be8-1d45649b8444/exec-f65d408a-d53c-4556-b888-b0f50fd6cfdf.png",
+      "windowComposition": "Byte-identical full-frame image in both existing slots; UI and mask unchanged"
+    },
+    "cyberpunk": {
+      "file": "cyberpunk.png",
+      "width": 1586,
+      "height": 992,
+      "logicalWidth": 1600,
+      "logicalHeight": 1000,
+      "imageRendering": "auto",
+      "sha256": "ed27663c85344d2488caf3128216b42bd754c74c8ca6485b2417ab6829e1facb",
+      "sourceModelSHA256": "07a82f771bfcef12266aa59e1f97cc20b53784e53613a8b89f53a374413cdfbe",
+      "sourceGeometrySHA256": "f98a122e59a0a3eba4a5855f67b03e91e0d9486c8c8c5016a98e8bb66f718135",
+      "method": "native imagegen complete-scene illustration",
+      "generationRecord": "work/qa/full-scene-refinement/approved-continuation/cyberpunk.json",
+      "sourceGeneratedPath": "/Users/youkaiou/.codex/generated_images/01a12b3e-5177-77e2-b4d7-c57182f54fc2/exec-33a93fa6-1cbb-4102-8221-b8f4e3e3b05e.png",
+      "windowComposition": "Byte-identical full-frame image in both existing slots; UI and mask unchanged"
+    },
+    "pixel": {
+      "file": "pixel.png",
+      "width": 1586,
+      "height": 992,
+      "logicalWidth": 1600,
+      "logicalHeight": 1000,
+      "imageRendering": "pixelated",
+      "sha256": "a91e78dd317ed2a56854d973a3972cd937f006ac1f2ba268d147441acdeb6d90",
+      "sourceModelSHA256": "07a82f771bfcef12266aa59e1f97cc20b53784e53613a8b89f53a374413cdfbe",
+      "sourceGeometrySHA256": "f98a122e59a0a3eba4a5855f67b03e91e0d9486c8c8c5016a98e8bb66f718135",
+      "method": "native imagegen complete-scene illustration",
+      "generationRecord": "work/qa/full-scene-refinement/pixel-retro-retry/pixel.json",
+      "sourceGeneratedPath": "/Users/youkaiou/.codex/generated_images/01a12b3e-5177-77e2-b4d7-c57182f54fc2/exec-56c10644-4ddf-482b-b944-98b0eb6239b9.png",
+      "windowComposition": "Byte-identical full-frame illustration in both existing slots; UI and mask unchanged"
+    },
+    "blueprint": {
+      "file": "blueprint.png",
+      "width": 1586,
+      "height": 992,
+      "logicalWidth": 1600,
+      "logicalHeight": 1000,
+      "imageRendering": "auto",
+      "sha256": "21aa94a61393ceaed8a99042480bd441f810777420fe89f80e7f82db620099cc",
+      "sourceModelSHA256": "07a82f771bfcef12266aa59e1f97cc20b53784e53613a8b89f53a374413cdfbe",
+      "sourceGeometrySHA256": "f98a122e59a0a3eba4a5855f67b03e91e0d9486c8c8c5016a98e8bb66f718135",
+      "method": "native imagegen complete-scene illustration",
+      "generationRecord": "work/qa/full-scene-refinement/approved-continuation/blueprint.json",
+      "sourceGeneratedPath": "/Users/youkaiou/.codex/generated_images/01a12b3e-5177-77e2-b4d7-c57182f54fc2/exec-b5325697-5717-48f5-bf40-30406ff9e9c9.png",
+      "windowComposition": "Byte-identical full-frame image in both existing slots; UI and mask unchanged"
+    },
+    "retro": {
+      "file": "retro.png",
+      "width": 1586,
+      "height": 992,
+      "logicalWidth": 1600,
+      "logicalHeight": 1000,
+      "imageRendering": "auto",
+      "sha256": "51648f5d3bcb96d5dde22ce0a7bf1388390b0ae4238a446b94e7bf0dff956c91",
+      "sourceModelSHA256": "07a82f771bfcef12266aa59e1f97cc20b53784e53613a8b89f53a374413cdfbe",
+      "sourceGeometrySHA256": "f98a122e59a0a3eba4a5855f67b03e91e0d9486c8c8c5016a98e8bb66f718135",
+      "method": "native imagegen complete-scene illustration",
+      "generationRecord": "work/qa/full-scene-refinement/pixel-retro-retry/retro.json",
+      "sourceGeneratedPath": "/Users/youkaiou/.codex/generated_images/01a12b3e-5177-77e2-b4d7-c57182f54fc2/exec-cdff94c6-246e-4987-b51d-8746bfc9a5e2.png",
+      "windowComposition": "Byte-identical full-frame illustration in both existing slots; UI and mask unchanged"
+    }
+  },
+  "protectedFilesUnchanged": true,
+  "status": "All five complete-scene illustrations adopted locally; no UI/UX changes",
+  "sourceGeometrySHA256": "f98a122e59a0a3eba4a5855f67b03e91e0d9486c8c8c5016a98e8bb66f718135",
+  "generatedArtworkCaution": "Source model and layout unchanged. Generated artwork is visually aligned; tiny lettering and contours are not guaranteed pixel-exact.",
+  "adoptedIllustrations": [
+    "comic",
+    "cyberpunk",
+    "pixel",
+    "blueprint",
+    "retro"
+  ],
+  "pendingIllustrations": [],
+  "sourceModelUnchanged": true,
+  "uiuxFilesUnchanged": 67,
+  "approvedComicBaselineSHA256": "0f964305a0185f19f788205dcbd0701df8fe9b8ce3a19b230ea26b35a39d6529",
+  "derivation": "Other adopted themes independently edit the same user-approved Comic. No generated variant is used as the next theme input."
+}

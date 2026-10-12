@@ -1,0 +1,837 @@
+{
+  "schemaVersion": 1,
+  "retiredOn": "2026-10-12",
+  "formerPublicDirectory": "dist/assets/desk-universes",
+  "archiveDirectory": "archive/legacy-desk-universes",
+  "fileCount": 204,
+  "totalBytes": 237903490,
+  "formerPublishFileCount": 196,
+  "formerPublishBytes": 237879567,
+  "retainedPublicCopies": [
+    {
+      "archiveFile": "kai-backgrounds/01-watercolor.png",
+      "publicFile": "dist/assets/desk-current/watercolor-window-original.png",
+      "bytes": 2478002,
+      "sha256": "0e5c69b9722fc1cc9b239bc05f7444afdb93c4a0ce0baeed45c257fa0b3783b1"
+    }
+  ],
+  "expectedPublishReductionBytes": 235401565,
+  "files": {
+    "01-watercolor.png": {
+      "bytes": 3011849,
+      "sha256": "02b19d56f1b1aa4864e47c7287f2900456f57cfb35d79c2a39e6fc9e2c547893"
+    },
+    "02-comic.png": {
+      "bytes": 3256457,
+      "sha256": "b89d60d472d36403fdb8d7ed918fe995a326c37f7b63e1811cdc570bed052952"
+    },
+    "03-punk.png": {
+      "bytes": 4100328,
+      "sha256": "628643a526c7c131ed47ed06cb3217adda233a450dc4c02df6da8659779ca562"
+    },
+    "04-mandala.png": {
+      "bytes": 3532401,
+      "sha256": "37f21714fef7bf9c75d4f5672566e18ea0b2110561ed7a69c0a7621e84c066af"
+    },
+    "05-pop.png": {
+      "bytes": 3412203,
+      "sha256": "694c72cc4e67e2d42349d7cc220bea6c73de4fc86a2e047f087f4f78474032e2"
+    },
+    "06-future.png": {
+      "bytes": 2761359,
+      "sha256": "8a0f049712d704bd997931c9a7d0f7d3be3d0215a7d60a85eea405a0beb859e6"
+    },
+    "07-renaissance.png": {
+      "bytes": 4262642,
+      "sha256": "5b2adcd6ee2da170b1922858622d75d8ad859edece9d4b428de235c554541d30"
+    },
+    "08-ink.png": {
+      "bytes": 4103973,
+      "sha256": "f87e680036ca8399dbfaf22423f49147897b43113b0ea86f9614bbea6d8e2c07"
+    },
+    "09-graffiti.png": {
+      "bytes": 3330877,
+      "sha256": "31299c7d902206c3251d9396d325c793b4fe0a27986d8f322d9516f0dddfcc6a"
+    },
+    "10-offset.png": {
+      "bytes": 3858884,
+      "sha256": "bdc620ffd581bbf61e80bf286276ba1b2d011546f845fd24bf9bd70715097160"
+    },
+    "approved-window-alpha-v2.png": {
+      "bytes": 75505,
+      "sha256": "d8425c2931325c48118ab4e33e28bd18dccf4b76f54ea744426994a70dd593b6"
+    },
+    "approved-window-mask 2.png": {
+      "bytes": 41650,
+      "sha256": "4a90327d84d7763675e030498d10db0aa042f25572bfe340e499dfebb6e1e0bb"
+    },
+    "approved-window-mask.png": {
+      "bytes": 41564,
+      "sha256": "ab45b619eabc3b92b5473a7062c99d9d895fb5d38734248acaef6df96e9fb3f2"
+    },
+    "clean-desk/01-watercolor.png": {
+      "bytes": 2752155,
+      "sha256": "118e67183b148baa60bc8600e893939f162e14f24ee82efafbfa70ead95c1575"
+    },
+    "clean-desk/02-comic.png": {
+      "bytes": 3054289,
+      "sha256": "3f34259f04075cfc33d6a688bf822c54a709d6bfda9b12e7d9568b1c68936fa9"
+    },
+    "clean-desk/03-punk.png": {
+      "bytes": 3301952,
+      "sha256": "6ee5b9761d2844da0d7b7e1dd2e3fbdcfdd7f26c68f2e78749eb043415353a17"
+    },
+    "clean-desk/04-mandala.png": {
+      "bytes": 2837480,
+      "sha256": "3c8d051e066d33eaec5ea57239f39e49d7cb21b44d1d78ebe3c22671f02caeed"
+    },
+    "clean-desk/05-pop.png": {
+      "bytes": 3237673,
+      "sha256": "d6adcbc57536f00127a48a65026e308bc5ee5745404761c5a4e14a9f3bbb2e1d"
+    },
+    "clean-desk/06-future.png": {
+      "bytes": 2544426,
+      "sha256": "6e2d511efd7d041d4f3fc2e625a10413d53154f7159f34dc9f5097b8050dd1af"
+    },
+    "clean-desk/07-renaissance.png": {
+      "bytes": 3717814,
+      "sha256": "0aaade807212b147a25c3f1e07be9477ae2379959e5767741fcfcf32064191c9"
+    },
+    "clean-desk/08-ink.png": {
+      "bytes": 3533874,
+      "sha256": "62bcc8e1e0a9472daffadb4604cb25e53b21f38d6f6441563b96a4195d2ceabf"
+    },
+    "clean-desk/09-graffiti.png": {
+      "bytes": 3112420,
+      "sha256": "aad41583ea0cfe476a377f6c52fe832af0605d769a0012296bcdca4ad6f7cb0a"
+    },
+    "clean-desk/10-offset.png": {
+      "bytes": 3440671,
+      "sha256": "0bc53543f211c1b7bad44dcf38f7c1182b0eaec17f9542046c8dd16e3517a491"
+    },
+    "clean-desk/manifest.json": {
+      "bytes": 2755,
+      "sha256": "4f151bb982b1578e196db27183e5248b629c2c5042d5c7db578de421d13adbe8"
+    },
+    "clock-3d/README.md": {
+      "bytes": 1890,
+      "sha256": "6dcaf38f7c4b4e92345e86841a907b26646bf5ca30f306bf326f3093f4d36210"
+    },
+    "clock-3d/comic.json": {
+      "bytes": 1075,
+      "sha256": "5d28a69d2cac4e323e75c80597bbf0dc3317847de2e5b3c587d2005909ec33e9"
+    },
+    "clock-3d/comic.png": {
+      "bytes": 291698,
+      "sha256": "7662677afc7d1a7e15c989fd1f352317c4a2634196c9e85152923c7b8e158a05"
+    },
+    "clock-3d/future.json": {
+      "bytes": 1131,
+      "sha256": "2086bec77c50f78ad9db3488fd5a2b7b3fed05eaf26f9bf1345e0655b81f3454"
+    },
+    "clock-3d/future.png": {
+      "bytes": 268142,
+      "sha256": "ad0d88d147593cc3404a463bc714ffef9d5c9b1834585cdbeba94877b4c084af"
+    },
+    "clock-3d/graffiti.json": {
+      "bytes": 1097,
+      "sha256": "8d877634c17bcde3c952e160bce5d1621e961494b7bb7073f6c7b011d944628b"
+    },
+    "clock-3d/graffiti.png": {
+      "bytes": 276422,
+      "sha256": "215d6e199412bfa74987f5381a673b92254549e667d74df7cb0bdb455f726a7e"
+    },
+    "clock-3d/ink.json": {
+      "bytes": 1092,
+      "sha256": "068eba72b2d72086cce30f3998ba03a259dd0ee90c4a72112b315bd3842d5e22"
+    },
+    "clock-3d/ink.png": {
+      "bytes": 219636,
+      "sha256": "5d8df2e565e3cf60847aa88bc29d1f3d9e0cb69af73b8a0e49f6c9aeb0e792ab"
+    },
+    "clock-3d/layout.json": {
+      "bytes": 949,
+      "sha256": "454a8225555121a5a42eb7722c9f24d18ea0ec248b9a002f0bb4cfd02a02d5ea"
+    },
+    "clock-3d/mandala.json": {
+      "bytes": 1101,
+      "sha256": "288d4c6b8e727af880dfb1acfab53b596a205c996ad4bc43b2b7b63ec841d19c"
+    },
+    "clock-3d/mandala.png": {
+      "bytes": 289148,
+      "sha256": "7b5b9f9325fc98ffc7b099318463964ee8fad6fd836472a523714816f2698ff9"
+    },
+    "clock-3d/offset.json": {
+      "bytes": 1113,
+      "sha256": "e00b4d9c2b053f2b28b1917006969ccb9cab556243af940f77e362f2659039af"
+    },
+    "clock-3d/offset.png": {
+      "bytes": 287086,
+      "sha256": "cf9c25d492e1395d1c125aa67020be26bd4eb088089b43104237381a5e7d9a6d"
+    },
+    "clock-3d/pop.json": {
+      "bytes": 1075,
+      "sha256": "bb49f048f506dcf341692dcd5c721bb14ee10d367969adb57e59108dc8db2ad6"
+    },
+    "clock-3d/pop.png": {
+      "bytes": 299993,
+      "sha256": "8de82c97c2539b1a68cba81e6e861a04731597ced50a06c4fd7b9fbb36d96573"
+    },
+    "clock-3d/punk.json": {
+      "bytes": 1096,
+      "sha256": "a7150e0862c864ddf0fdcbe70e941927ebcabc43573b4e0e73381ea1cc79ac0f"
+    },
+    "clock-3d/punk.png": {
+      "bytes": 321630,
+      "sha256": "90e9922b8a87f8d29ce861cf17f8b8ddbb519b4f8aeb4b04ebddeb09da30c9ea"
+    },
+    "clock-3d/renaissance.json": {
+      "bytes": 1094,
+      "sha256": "c1dc359cf8aeeeb564c2887b8d3cd28baf7d778a95b6e48d0ee9965f289bed8e"
+    },
+    "clock-3d/renaissance.png": {
+      "bytes": 296725,
+      "sha256": "24347a388088fbaf84a0d1fc0c46333a7e08921b1a055cac6dcfa2252a49ad22"
+    },
+    "clock-3d/watercolor.json": {
+      "bytes": 1088,
+      "sha256": "3b4d313caa84e9c3d5dd3c4575b293cc1de40d865e89212252e63a7f834343c0"
+    },
+    "clock-3d/watercolor.png": {
+      "bytes": 275501,
+      "sha256": "845d14741915436116f02aebda8cb548822665c4db3085007721e74002908b5c"
+    },
+    "kai-backgrounds/01-watercolor.png": {
+      "bytes": 2478002,
+      "sha256": "0e5c69b9722fc1cc9b239bc05f7444afdb93c4a0ce0baeed45c257fa0b3783b1"
+    },
+    "kai-backgrounds/02-comic.png": {
+      "bytes": 2662835,
+      "sha256": "3d1a6cfd5874f5272bb313074a11544388c64a54bd7c97668f31a0e6cc227493"
+    },
+    "kai-backgrounds/03-punk.png": {
+      "bytes": 3005448,
+      "sha256": "8eb1795943b31dbe2532bd0f6b4dd634c095818ae86019c3b674aa9e40c3e3cb"
+    },
+    "kai-backgrounds/04-mandala.png": {
+      "bytes": 2664258,
+      "sha256": "d975a1ca60cc8f131f3fd6d3acabefd0674ef10f89383648cd639151c5cc0e66"
+    },
+    "kai-backgrounds/05-pop.png": {
+      "bytes": 3010242,
+      "sha256": "9d2b02b5dee2a9d9aaa04fb1c8130b6bce5adcddcbfb63b6d81b9efc0aa0765e"
+    },
+    "kai-backgrounds/06-future.png": {
+      "bytes": 2406964,
+      "sha256": "5a24c32f54f5b9fec03de472c8d978db5fea519d40e25ba40ae2b0f03717f1c6"
+    },
+    "kai-backgrounds/07-renaissance.png": {
+      "bytes": 3137593,
+      "sha256": "7c5cdf02285b293848bae833365594b842f0a3fed7ef67d20ee028a12297923c"
+    },
+    "kai-backgrounds/08-ink.png": {
+      "bytes": 3322971,
+      "sha256": "c37c55400fbb7bd9eece833ede66cc85f20e003c38f568fbad8ec491c5b06f12"
+    },
+    "kai-backgrounds/09-graffiti.png": {
+      "bytes": 2993250,
+      "sha256": "144399f1d38432e4ee5f66f58c2f54775db1ffbc964f9c7a9635149e31d9609f"
+    },
+    "kai-backgrounds/10-offset.png": {
+      "bytes": 2943625,
+      "sha256": "a0339ec3f2ccbbf671f6d339dc92767fe542e56fb7376c7f5f371453f763b7a6"
+    },
+    "kai-backgrounds/PROMPTS-kai-a.md": {
+      "bytes": 5560,
+      "sha256": "9671ddc566007d4a2f64493735dba2dbf089a6edeff5da2b3b16c184445bcc58"
+    },
+    "kai-backgrounds/README.md": {
+      "bytes": 1146,
+      "sha256": "23da82ea50502606dfc85538ae35ec4448a7738a180bac6a47a6678ff639b740"
+    },
+    "magazine-3d/README.md": {
+      "bytes": 4168,
+      "sha256": "2891fae55b7bdbb0bb4254ffb9c8c1f27f0c2db360821dd97480233eaf7014e7"
+    },
+    "magazine-3d/comic.json": {
+      "bytes": 1265,
+      "sha256": "1ed24826614eef79d63f65a91fb7a153d003b0231320464814ca2822f1412864"
+    },
+    "magazine-3d/comic.png": {
+      "bytes": 515070,
+      "sha256": "e6dba8b7eb075254b7339ce4c63abf16a2a91fcd873e30b1673b40fbe251251c"
+    },
+    "magazine-3d/future.json": {
+      "bytes": 1266,
+      "sha256": "1157d5231a66bd541443a76363619cd063106fd123280a08da0127fa6e50fd11"
+    },
+    "magazine-3d/future.png": {
+      "bytes": 518334,
+      "sha256": "8c1996d9bf45f9fd8b9d8a428da94211bacda8c85d3363662a6ff92c7a4fb0f7"
+    },
+    "magazine-3d/graffiti.json": {
+      "bytes": 1266,
+      "sha256": "14321a343bd1e5a844b6907c99379743503f31840efbd8798a589405330d29c4"
+    },
+    "magazine-3d/graffiti.png": {
+      "bytes": 518170,
+      "sha256": "43aaf24be33b48ffa5d97df6d1e82dc983333831d0424f51e3d387c29a84de75"
+    },
+    "magazine-3d/ink.json": {
+      "bytes": 1266,
+      "sha256": "5721c31a03d663bf2eda79102a4926f65e9760ffdc4053ec5e174ed7ff383690"
+    },
+    "magazine-3d/ink.png": {
+      "bytes": 360628,
+      "sha256": "1e0213ea8499ef921fc9e0db2f07c8f3ada2c47017942d9fa7985b0907b7064a"
+    },
+    "magazine-3d/mandala.json": {
+      "bytes": 1266,
+      "sha256": "5721c31a03d663bf2eda79102a4926f65e9760ffdc4053ec5e174ed7ff383690"
+    },
+    "magazine-3d/mandala.png": {
+      "bytes": 513532,
+      "sha256": "e327f64f120a527ec25e43f496dd26dd363f494c4784fb39f8fdbae522775326"
+    },
+    "magazine-3d/offset.json": {
+      "bytes": 1266,
+      "sha256": "5721c31a03d663bf2eda79102a4926f65e9760ffdc4053ec5e174ed7ff383690"
+    },
+    "magazine-3d/offset.png": {
+      "bytes": 512534,
+      "sha256": "ab3b09b7a3b5f45be92fa3356ab2673e53a9f48a4ae03a52b2ce152620b43317"
+    },
+    "magazine-3d/pop.json": {
+      "bytes": 1265,
+      "sha256": "1ed24826614eef79d63f65a91fb7a153d003b0231320464814ca2822f1412864"
+    },
+    "magazine-3d/pop.png": {
+      "bytes": 516273,
+      "sha256": "deb91148dd6dc34648023934d575f93a68e29c7c3bdfb7ab8fd6f40bacb964bd"
+    },
+    "magazine-3d/punk.json": {
+      "bytes": 1266,
+      "sha256": "14321a343bd1e5a844b6907c99379743503f31840efbd8798a589405330d29c4"
+    },
+    "magazine-3d/punk.png": {
+      "bytes": 515685,
+      "sha256": "9020e73ae6be625eecc1d584806829c9f837ca5aab12cd031b59e0725fce5d94"
+    },
+    "magazine-3d/renaissance.json": {
+      "bytes": 1266,
+      "sha256": "5721c31a03d663bf2eda79102a4926f65e9760ffdc4053ec5e174ed7ff383690"
+    },
+    "magazine-3d/renaissance.png": {
+      "bytes": 512777,
+      "sha256": "dd7ca87709f8175d181667556e445c2282c614f1a627c3f317fc2a033c90d949"
+    },
+    "magazine-3d/watercolor.json": {
+      "bytes": 1266,
+      "sha256": "1157d5231a66bd541443a76363619cd063106fd123280a08da0127fa6e50fd11"
+    },
+    "magazine-3d/watercolor.png": {
+      "bytes": 515233,
+      "sha256": "c6df9445153ef787a3a23fb7d63ae37a0fe72389323877e4bb023cf26b01a95d"
+    },
+    "magazine-backgrounds/01-watercolor.png": {
+      "bytes": 2595738,
+      "sha256": "519731108c39b957d3d537213429a615302847ed2cd57eacd6dae6f426a052aa"
+    },
+    "magazine-backgrounds/02-comic.png": {
+      "bytes": 2909500,
+      "sha256": "a96777b632bd1f2d9cf8ff422d07ada13878e685a66ee9dc565d28d842a0c3ad"
+    },
+    "magazine-backgrounds/03-punk.png": {
+      "bytes": 3058358,
+      "sha256": "2af4d1820ef106d967959ec2171839db2417cacdfd370cc0aae36f803e963e2b"
+    },
+    "magazine-backgrounds/04-mandala.png": {
+      "bytes": 2734891,
+      "sha256": "6277082b43fcc94e1ae676e547060bf645dbc2ceecb7336e8d108e39950692ea"
+    },
+    "magazine-backgrounds/05-pop.png": {
+      "bytes": 3129093,
+      "sha256": "a305cd24f6098fdf03cedc39adbfcb40a8c7bc43c141f376de0bb98345f11c74"
+    },
+    "magazine-backgrounds/06-future.png": {
+      "bytes": 2467591,
+      "sha256": "a773fb39fd88bb04454d5871725c66951d290308331665d97ce6dd1b4485ae96"
+    },
+    "magazine-backgrounds/07-renaissance.png": {
+      "bytes": 3385356,
+      "sha256": "829ab8dee4ce0313820d898f2fe8ef2ae92a24cf9fa7c7fe08cd383fb011da45"
+    },
+    "magazine-backgrounds/08-ink.png": {
+      "bytes": 3394928,
+      "sha256": "8b3caa1d78005d33af7bfc60699b8f7ca14be0ea5826b46975d5480cf27f50de"
+    },
+    "magazine-backgrounds/09-graffiti.png": {
+      "bytes": 3032073,
+      "sha256": "d263344a7301874a41bc465eefda39a67099269c880167070ca367fca70a91e0"
+    },
+    "magazine-backgrounds/10-offset.png": {
+      "bytes": 3133998,
+      "sha256": "7132551adc5f19c15baa36751ef6caaf253b34f43451c93cad8a108d9df96bad"
+    },
+    "manifest.json": {
+      "bytes": 1453,
+      "sha256": "2701cd6235face463439f1a7b310468002d070b80a5c5d73c48a10ead24396c1"
+    },
+    "monitor-prop/03-punk.png": {
+      "bytes": 3529134,
+      "sha256": "d4c221ae132c214b60a607074bf8870ac04727830694064f4a1366036ac846f6"
+    },
+    "monitor-prop/04-mandala.png": {
+      "bytes": 3034817,
+      "sha256": "632f4bd8c42d678bf431d4309e5a84ec853cfa5287c6ef59586e8753bf2937c3"
+    },
+    "monitor-prop/08-ink.png": {
+      "bytes": 3859813,
+      "sha256": "cc8282d47588f241d26dc1a5163de0ef411e1c700bb19e4a1aa50c48e5351e84"
+    },
+    "monitor-prop/09-graffiti.png": {
+      "bytes": 3108055,
+      "sha256": "fe347c1cfd6f581b2108f01e1fc7ee836aa3f5b4756e343a4b3c4c4903a20641"
+    },
+    "nikon-camera/README.md": {
+      "bytes": 1661,
+      "sha256": "940ec99e5fc54d357727587afe5daafd91297c112843d48df719c57412013f42"
+    },
+    "nikon-camera/comic.json": {
+      "bytes": 1096,
+      "sha256": "c1fb7c02bc943220bda2d62bff93f8f511a10750c90129fe47220b869f38fc0f"
+    },
+    "nikon-camera/comic.png": {
+      "bytes": 232856,
+      "sha256": "f2dc8096f5bfdbdf9dd0b150893717ab7c74fdca0017429db3f46712f3495395"
+    },
+    "nikon-camera/future.json": {
+      "bytes": 1096,
+      "sha256": "c1fb7c02bc943220bda2d62bff93f8f511a10750c90129fe47220b869f38fc0f"
+    },
+    "nikon-camera/future.png": {
+      "bytes": 237178,
+      "sha256": "5a27c216c35d438d99f282f9ba951a4213e23c6db3c9190867716e0f56f56da2"
+    },
+    "nikon-camera/graffiti.json": {
+      "bytes": 1096,
+      "sha256": "c1fb7c02bc943220bda2d62bff93f8f511a10750c90129fe47220b869f38fc0f"
+    },
+    "nikon-camera/graffiti.png": {
+      "bytes": 236162,
+      "sha256": "2a50e954364411d655c197d230fb431b17d868cf4703e6b6f268123c2616a379"
+    },
+    "nikon-camera/ink.json": {
+      "bytes": 1096,
+      "sha256": "c1fb7c02bc943220bda2d62bff93f8f511a10750c90129fe47220b869f38fc0f"
+    },
+    "nikon-camera/ink.png": {
+      "bytes": 184323,
+      "sha256": "32062771b05476437ce5ab8fa76327859f334514d84df2a0d9a94ff29cb592a1"
+    },
+    "nikon-camera/mandala.json": {
+      "bytes": 1096,
+      "sha256": "c1fb7c02bc943220bda2d62bff93f8f511a10750c90129fe47220b869f38fc0f"
+    },
+    "nikon-camera/mandala.png": {
+      "bytes": 230869,
+      "sha256": "6f646479952728fc09752c44e2c012b97443d9d64318fcd0d4c66934ef8dafc7"
+    },
+    "nikon-camera/offset.json": {
+      "bytes": 1096,
+      "sha256": "c1fb7c02bc943220bda2d62bff93f8f511a10750c90129fe47220b869f38fc0f"
+    },
+    "nikon-camera/offset.png": {
+      "bytes": 230461,
+      "sha256": "41b934bc2b7119dfd20f43be25414fc6a96397ef360ee6f38f29cc8e2616aa28"
+    },
+    "nikon-camera/pop.json": {
+      "bytes": 1096,
+      "sha256": "c1fb7c02bc943220bda2d62bff93f8f511a10750c90129fe47220b869f38fc0f"
+    },
+    "nikon-camera/pop.png": {
+      "bytes": 233425,
+      "sha256": "891a66bbb069293385575a9e08171b047045ff421a1a44af09c6a638c935b3b6"
+    },
+    "nikon-camera/punk.json": {
+      "bytes": 1096,
+      "sha256": "c1fb7c02bc943220bda2d62bff93f8f511a10750c90129fe47220b869f38fc0f"
+    },
+    "nikon-camera/punk.png": {
+      "bytes": 234034,
+      "sha256": "9436ab157fba1d28ff29d8bb8d9d8e0976dbd8c53158d972a29e26811a365bac"
+    },
+    "nikon-camera/renaissance.json": {
+      "bytes": 1096,
+      "sha256": "c1fb7c02bc943220bda2d62bff93f8f511a10750c90129fe47220b869f38fc0f"
+    },
+    "nikon-camera/renaissance.png": {
+      "bytes": 224998,
+      "sha256": "1d84673ba0b05c11fee0f32c47fddf3b028167672aa62824896e5881e3b5c3fa"
+    },
+    "nikon-camera/watercolor.json": {
+      "bytes": 1096,
+      "sha256": "c1fb7c02bc943220bda2d62bff93f8f511a10750c90129fe47220b869f38fc0f"
+    },
+    "nikon-camera/watercolor.png": {
+      "bytes": 229449,
+      "sha256": "ccd5c998cb930b1f165cf5e2b7ae5abf42addae1493b8c11123ad4748dc39419"
+    },
+    "original.png": {
+      "bytes": 2419930,
+      "sha256": "49d550c33b5c7e73cbb8cb393cf55304d4809fc620d2ee0d4b22824cc15cd10c"
+    },
+    "sculpted-prop/02-comic.png": {
+      "bytes": 2728508,
+      "sha256": "f2abf006e1b31c60e567ede9f18cc065249f5d6fb6e48fdf05094571be723f60"
+    },
+    "sculpted-prop/04-mandala.png": {
+      "bytes": 2726246,
+      "sha256": "2124cf8a511d3ffcefc397c8fc53b2f0aa5fc54866731e645472ddaf6897796f"
+    },
+    "sculpted-prop/09-graffiti.png": {
+      "bytes": 3004586,
+      "sha256": "9cdea155242a2950e0c2bd4221f611c78ee387f4f37ffe8b1348c5c76977205d"
+    },
+    "sculpture-3d/README.md": {
+      "bytes": 2771,
+      "sha256": "885c6692efbd975303ab4aaa330114d8209b7034820389a001802c9446201b18"
+    },
+    "sculpture-3d/future.json": {
+      "bytes": 149,
+      "sha256": "34025f0f17f3b8cc67e6ec916962e127e3219b7808672247a6ca52d0c344f8da"
+    },
+    "sculpture-3d/future.png": {
+      "bytes": 453696,
+      "sha256": "ae732ced0b18b2ca00143f6fcaf239607e2715fcf2c1dcf55e5f71656957bfaf"
+    },
+    "sculpture-3d/graffiti.json": {
+      "bytes": 149,
+      "sha256": "34025f0f17f3b8cc67e6ec916962e127e3219b7808672247a6ca52d0c344f8da"
+    },
+    "sculpture-3d/graffiti.png": {
+      "bytes": 454191,
+      "sha256": "19e19f6b13b4e4488df5dfc66973b641e37ba9c0c6f0090cf29d55098f9daa1b"
+    },
+    "sculpture-3d/ink.json": {
+      "bytes": 149,
+      "sha256": "34025f0f17f3b8cc67e6ec916962e127e3219b7808672247a6ca52d0c344f8da"
+    },
+    "sculpture-3d/ink.png": {
+      "bytes": 376911,
+      "sha256": "b1e662e75ba51de08950319dc3e1f0bce01e8c1e48e2eaaee980292868de5809"
+    },
+    "sculpture-3d/offset.json": {
+      "bytes": 149,
+      "sha256": "34025f0f17f3b8cc67e6ec916962e127e3219b7808672247a6ca52d0c344f8da"
+    },
+    "sculpture-3d/offset.png": {
+      "bytes": 446094,
+      "sha256": "51dde166cb20a24779990efdf4fe2823d59d895fad710233e6db9ea2cf26b2f8"
+    },
+    "sculpture-3d/pop.json": {
+      "bytes": 149,
+      "sha256": "34025f0f17f3b8cc67e6ec916962e127e3219b7808672247a6ca52d0c344f8da"
+    },
+    "sculpture-3d/pop.png": {
+      "bytes": 454261,
+      "sha256": "3ca248807baf8be06f6727f37d19d5bdcfb87ea83a24ab9c610468e943ede1af"
+    },
+    "sculpture-3d/punk.json": {
+      "bytes": 149,
+      "sha256": "34025f0f17f3b8cc67e6ec916962e127e3219b7808672247a6ca52d0c344f8da"
+    },
+    "sculpture-3d/punk.png": {
+      "bytes": 451765,
+      "sha256": "6a8a6abc713eaee946ad30b49aee3863ac2172a0994e4ded215e26b2168bb7ca"
+    },
+    "sculpture-3d/renaissance.json": {
+      "bytes": 149,
+      "sha256": "34025f0f17f3b8cc67e6ec916962e127e3219b7808672247a6ca52d0c344f8da"
+    },
+    "sculpture-3d/renaissance.png": {
+      "bytes": 431163,
+      "sha256": "f25b297f557c481d7e5f4219a49accd216104a63ad8e951c9962f443b707bb6f"
+    },
+    "sculpture-3d/watercolor.json": {
+      "bytes": 149,
+      "sha256": "34025f0f17f3b8cc67e6ec916962e127e3219b7808672247a6ca52d0c344f8da"
+    },
+    "sculpture-3d/watercolor.png": {
+      "bytes": 437000,
+      "sha256": "74d7d949f03a9b2ab7bfb2f1f269b31f9920ea541e5172e8ce5e0d3479bf0879"
+    },
+    "sculpture-3d-v2/README.md": {
+      "bytes": 3291,
+      "sha256": "708299237bc90655f807a42cca6df094bb4f2f5e2d03ed2b0358ed8c381d3728"
+    },
+    "sculpture-3d-v2/comic.json": {
+      "bytes": 307,
+      "sha256": "2915a084d469d2a141166316da306750efbdb4b34d80aa8a94f435df0672dd9f"
+    },
+    "sculpture-3d-v2/comic.png": {
+      "bytes": 414642,
+      "sha256": "cf87bf45cf245ef10f8fd814319d243b7292f9024148414d38aca76945e35535"
+    },
+    "sculpture-3d-v2/future.json": {
+      "bytes": 307,
+      "sha256": "2915a084d469d2a141166316da306750efbdb4b34d80aa8a94f435df0672dd9f"
+    },
+    "sculpture-3d-v2/future.png": {
+      "bytes": 417478,
+      "sha256": "db18dde46d234b4a3a599881085602715f93d391bbd968190a5f479c5873dcb3"
+    },
+    "sculpture-3d-v2/graffiti.json": {
+      "bytes": 307,
+      "sha256": "2915a084d469d2a141166316da306750efbdb4b34d80aa8a94f435df0672dd9f"
+    },
+    "sculpture-3d-v2/graffiti.png": {
+      "bytes": 419410,
+      "sha256": "ccd314d9ac0ede7a36bce9308bda010865da176ea0238b13c4bef17d59afa1e3"
+    },
+    "sculpture-3d-v2/ink.json": {
+      "bytes": 307,
+      "sha256": "2915a084d469d2a141166316da306750efbdb4b34d80aa8a94f435df0672dd9f"
+    },
+    "sculpture-3d-v2/ink.png": {
+      "bytes": 350780,
+      "sha256": "94f77ec02e8f0da3c5a9ee787a19e1a36c4e09df9f769dcad17cae8d516e56b5"
+    },
+    "sculpture-3d-v2/mandala.json": {
+      "bytes": 307,
+      "sha256": "2915a084d469d2a141166316da306750efbdb4b34d80aa8a94f435df0672dd9f"
+    },
+    "sculpture-3d-v2/mandala.png": {
+      "bytes": 422319,
+      "sha256": "eab764d7148f3fb5b57eea494f7afd5a2e07e5da4142cc86e6263c2dc0c430fb"
+    },
+    "sculpture-3d-v2/offset.json": {
+      "bytes": 307,
+      "sha256": "2915a084d469d2a141166316da306750efbdb4b34d80aa8a94f435df0672dd9f"
+    },
+    "sculpture-3d-v2/offset.png": {
+      "bytes": 419477,
+      "sha256": "070ae6ec02d618f1d222b8f071b9fc2982ac19ef0d769ab64b003880c0241aaa"
+    },
+    "sculpture-3d-v2/pop.json": {
+      "bytes": 307,
+      "sha256": "2915a084d469d2a141166316da306750efbdb4b34d80aa8a94f435df0672dd9f"
+    },
+    "sculpture-3d-v2/pop.png": {
+      "bytes": 427317,
+      "sha256": "65085cec9f0ccbd99d889aad098014a1e768b76e48988f340385b727a9d6e76a"
+    },
+    "sculpture-3d-v2/punk.json": {
+      "bytes": 307,
+      "sha256": "2915a084d469d2a141166316da306750efbdb4b34d80aa8a94f435df0672dd9f"
+    },
+    "sculpture-3d-v2/punk.png": {
+      "bytes": 420354,
+      "sha256": "65948400b686a2ddde6255d5aa8177559b8e0b4196d1cab5853e5adc792b22aa"
+    },
+    "sculpture-3d-v2/renaissance.json": {
+      "bytes": 307,
+      "sha256": "2915a084d469d2a141166316da306750efbdb4b34d80aa8a94f435df0672dd9f"
+    },
+    "sculpture-3d-v2/renaissance.png": {
+      "bytes": 395929,
+      "sha256": "7c6525688ee77bd9b068c3a433d2bf85e1839cc9e32162411422817813f25c35"
+    },
+    "sculpture-3d-v2/watercolor.json": {
+      "bytes": 307,
+      "sha256": "2915a084d469d2a141166316da306750efbdb4b34d80aa8a94f435df0672dd9f"
+    },
+    "sculpture-3d-v2/watercolor.png": {
+      "bytes": 413595,
+      "sha256": "7045569221349d549748a45f5ae893227d44146740fcee096c7ba08fb2e5dab8"
+    },
+    "sculpture-3d-v3/README.md": {
+      "bytes": 3436,
+      "sha256": "116792a8964abcca6800b29c4c047351b411ba7831c89119e34c5e93197d0f28"
+    },
+    "sculpture-3d-v3/comic.json": {
+      "bytes": 586,
+      "sha256": "611a5cae1625b68fbdef3d1db557366c51e077abdadaeab76f1ea569c1a9f0e5"
+    },
+    "sculpture-3d-v3/comic.png": {
+      "bytes": 412795,
+      "sha256": "74591a006590c702ad8c1e36fd49b372704b63165302d417fc753a91ae856ff7"
+    },
+    "sculpture-3d-v3/future.json": {
+      "bytes": 641,
+      "sha256": "ab73b3deab135ca18182863c5a300debff59b5224c86f6eeeda6bdc56fd36122"
+    },
+    "sculpture-3d-v3/future.png": {
+      "bytes": 405165,
+      "sha256": "8b464f2094cf75c28af0ed4995a2ac799db09601793abba294aaef913991dd1f"
+    },
+    "sculpture-3d-v3/graffiti.json": {
+      "bytes": 605,
+      "sha256": "5eb2586972ee1169dbb5a514a0af8a72b4bcec85779ccc1df632910f39e4068b"
+    },
+    "sculpture-3d-v3/graffiti.png": {
+      "bytes": 442683,
+      "sha256": "46698844b28e931dc13e92582d891a72e4b2fc7a54dba90703eb0ae4de8b54bf"
+    },
+    "sculpture-3d-v3/ink.json": {
+      "bytes": 605,
+      "sha256": "80bb7c4bf0fd3e14327eb06aa6618229f559efe08265568191887cc2b0991c3d"
+    },
+    "sculpture-3d-v3/ink.png": {
+      "bytes": 309762,
+      "sha256": "5a910fd3b267ee3241d3e1f5105893d2aeab359ae7a51e7cf5b2342348a2730d"
+    },
+    "sculpture-3d-v3/mandala.json": {
+      "bytes": 610,
+      "sha256": "52cfc38254060fc26aff49ce46dbc31e50bdb4a25d4bab6f302a2e2a08b17113"
+    },
+    "sculpture-3d-v3/mandala.png": {
+      "bytes": 463221,
+      "sha256": "7d93dec86c27336e8db56635a655dc40c0b664a9bd2508a70dfc7e2923ef29e6"
+    },
+    "sculpture-3d-v3/offset.json": {
+      "bytes": 623,
+      "sha256": "2dc57de49eb3bcd4818b03103523b13d5871d93d98f4d85ee6a9a11249d4de32"
+    },
+    "sculpture-3d-v3/offset.png": {
+      "bytes": 459861,
+      "sha256": "36af2db831b39b1b11bf4aa648f4ec76f005b95903450861bd7e7a295e17f261"
+    },
+    "sculpture-3d-v3/pop.json": {
+      "bytes": 588,
+      "sha256": "359ef5401025175f03a26e00b0e7f146373f7e76c5dcaea581fd21d92876a8c6"
+    },
+    "sculpture-3d-v3/pop.png": {
+      "bytes": 448804,
+      "sha256": "d9bb980d46d11633e392de1d92878928008f0926cb40a48366bf41450c644c50"
+    },
+    "sculpture-3d-v3/punk.json": {
+      "bytes": 608,
+      "sha256": "cac6b9780b69f99761c7cbd08258ac9f1d2639081046dbb08cd9299b5645c193"
+    },
+    "sculpture-3d-v3/punk.png": {
+      "bytes": 539333,
+      "sha256": "f9ca2afa93b273b2e5687035e944fbe46162fdde1726c8ecdc47f80df3b0c398"
+    },
+    "sculpture-3d-v3/renaissance.json": {
+      "bytes": 599,
+      "sha256": "f2fbd9ee5d0badaefa163d321371f3c18ba95bd7b891bc20d83252787cc60924"
+    },
+    "sculpture-3d-v3/renaissance.png": {
+      "bytes": 470169,
+      "sha256": "d8a4b7dcec5d465d3ba5152bcbfdd3522d0183ac059e8eb29e2f1e86b88ab91e"
+    },
+    "sculpture-3d-v3/watercolor.json": {
+      "bytes": 594,
+      "sha256": "dddff30af4856b3b142daddd5cf89313ece2bf6d5e7dc697d781d14ed4d571d1"
+    },
+    "sculpture-3d-v3/watercolor.png": {
+      "bytes": 439489,
+      "sha256": "65f91660510249fe691e4cf81fcdf385c0d24e806ff84eb2959b45136c8aa528"
+    },
+    "sculpture-backgrounds/03-punk.png": {
+      "bytes": 3161429,
+      "sha256": "63504756861e3d19e956944345a86f756492efab180ca6ab8fb25e54cb67a795"
+    },
+    "sculpture-backgrounds/04-mandala.png": {
+      "bytes": 2789283,
+      "sha256": "5df4336ec1cc1bd7763e768e6e769b72eb35370b66e6c47443bcd7410b7db4d6"
+    },
+    "sculpture-backgrounds/08-ink.png": {
+      "bytes": 3474635,
+      "sha256": "1fbd18c503bdde980e91b1e82d9227d6d820f9cc6776d9a43fa741057405a6ae"
+    },
+    "spider-head.svg": {
+      "bytes": 3401,
+      "sha256": "a65390c5fd868943d2f38570370adc4788f452a4f67558235a310effd87dfee0"
+    },
+    "spider-monitor-prop.svg": {
+      "bytes": 4847,
+      "sha256": "5398d4bca7915e112ca62115a9bab3326a0cfc4d24113e66bcc0660620f44a48"
+    },
+    "unified-scene/comic 2.png": {
+      "bytes": 2621937,
+      "sha256": "e646f00de7eef42c37219d59b769e922e0cf4264d918add5d85d9208bdaa5207"
+    },
+    "unified-scene/comic.png": {
+      "bytes": 2666630,
+      "sha256": "848984093835738ea36ce56fac72663ab9bfc27ef68f114c0b3fba3eea59c4ae"
+    },
+    "unified-scene/future 2.png": {
+      "bytes": 3332118,
+      "sha256": "8538f55dfcf43830586de556e83bec04b366c1ab2f66ddfe80615084eeb70fc6"
+    },
+    "unified-scene/future.png": {
+      "bytes": 3352085,
+      "sha256": "4524e1a1e5709d23723adae56877e563ae5f3cf90e99a41ca0e3122c43b38b63"
+    },
+    "unified-scene/graffiti 2.png": {
+      "bytes": 3666914,
+      "sha256": "f0957546a16793910a2514a96d51fa6c74757d4b723269b019b18d278d6f0e2a"
+    },
+    "unified-scene/graffiti.png": {
+      "bytes": 3679871,
+      "sha256": "f98be44988f0b937e19f63e38943d816e10b4aef9757f7bce1f2ec13307d3808"
+    },
+    "unified-scene/ink 2.png": {
+      "bytes": 2058545,
+      "sha256": "3a93d66146b7bfcc70333aacb007ea3efea8e1d119e0e30127ad70f93be34431"
+    },
+    "unified-scene/ink.png": {
+      "bytes": 2065303,
+      "sha256": "77448080c29aa14930c66b8533ed9d7bc7be2ebc0bb6429e925c326350c3f2dd"
+    },
+    "unified-scene/mandala 2.png": {
+      "bytes": 2984253,
+      "sha256": "34b6b74c553aa9478fcbe906976d84107ce72927e7a94e8729ed3a2447fa77b4"
+    },
+    "unified-scene/mandala.png": {
+      "bytes": 3032024,
+      "sha256": "fe00a84ccf3f9c9484c82d053a8c704cc25338d0f255b4490e631a56fcc81730"
+    },
+    "unified-scene/offset 2.png": {
+      "bytes": 2750991,
+      "sha256": "72e6f45d3facb736621ede7890f13fc5b55afc087fd4889fa47a0fffa0635a49"
+    },
+    "unified-scene/offset.png": {
+      "bytes": 2774877,
+      "sha256": "6f4c9ee9b8094196668b391e0ed26b517ca0a0e573ab2528bc53d4d660e21635"
+    },
+    "unified-scene/pop 2.png": {
+      "bytes": 3210205,
+      "sha256": "92b2569d803f37950d03635d002249ac2136386e1d68adf4d9068789032ac604"
+    },
+    "unified-scene/pop.png": {
+      "bytes": 3235634,
+      "sha256": "80cd5f21e9f6b676c519f94f2e55edf397006ad34f55ae239890d3d9c31bfc51"
+    },
+    "unified-scene/punk.png": {
+      "bytes": 3949740,
+      "sha256": "5c98f2fcfdaa5c731f1c954156d11e82add2f9e2443d44e3cd414e363b32b358"
+    },
+    "unified-scene/renaissance 2.png": {
+      "bytes": 2890744,
+      "sha256": "d3e895a210c5661e4dd479e6a93c32cf4451bcf0cb97b8f13593b0821319419c"
+    },
+    "unified-scene/renaissance.png": {
+      "bytes": 2903565,
+      "sha256": "5fc8df9add79c26b01258fd1f5924f37b9e30c89e30c5d6154619f71970d39b3"
+    },
+    "unified-scene/render-manifest 2.json": {
+      "bytes": 2601,
+      "sha256": "f685784e79f818141feeb94af171e0c11961e73f7e05e939cae5e20ca095e86c"
+    },
+    "unified-scene/render-manifest.json": {
+      "bytes": 2598,
+      "sha256": "860da61798d403bd5ce43660b7050bb3efbe708298af87b18b84fbf4b51e9de7"
+    },
+    "unified-scene/watercolor 2.png": {
+      "bytes": 2438482,
+      "sha256": "91f75541c8e8b925c2a77c4fd1a4accae6c34e7d09652c5bfce7e2896fb07ae6"
+    },
+    "unified-scene/watercolor.png": {
+      "bytes": 2480912,
+      "sha256": "7d745890c379ee9f7ea79f0d3a7eb93bdc1a3cf5c59e20a940773710170c8426"
+    }
+  }
+}

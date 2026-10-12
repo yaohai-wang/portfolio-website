@@ -8,73 +8,35 @@ import { deskLayout } from './desk-layout.js';
 import { initDeskChat } from './desk-chat.js';
 import { createDeskInteractions } from './desk-interactions.js';
 import { CHAT_API_BASE } from './desk-chat-config.js';
+import { themeRegistry, themeProvider, subscribe, cycle, setTheme } from './ui/theme-provider.js';
+import { mountThemeSwitcher, installModalSwitchers } from './ui/theme-switcher.js';
+import { initThemeTransition } from './ui/theme-transition.js';
+import { mountDeskSceneThemes } from './desk-scene-themes.js';
+import { initDeskMusic } from './desk-music.js';
+import { initDeskFood } from './desk-food.js';
+import { initDeskDreamHome } from './desk-dream-home.js';
+import { initDeskAbout } from './desk-about.js';
+import { initDeskResearch } from './desk-research.js';
 
-export const universes = [
-  { id:'watercolor', file:'unified-scene/watercolor.png', name:'印象派水彩', short:'水彩', medium:'WATERCOLOR', line:'流动的光，温柔的颜色', color:'#edb5d7' },
-  { id:'comic', file:'unified-scene/comic.png', name:'美式漫画', short:'美漫', medium:'COMIC BOOK', line:'把日常，画成故事的下一格', color:'#ef626c' },
-  { id:'punk', file:'unified-scene/punk.png', name:'朋克拼贴', short:'朋克', medium:'PUNK COLLAGE', line:'撕开规则，拼出自己的秩序', color:'#ee6ce3' },
-  { id:'mandala', file:'unified-scene/mandala.png', name:'曼陀罗', short:'曼陀罗', medium:'MANDALA', line:'在繁复的线条里，找到宁静', color:'#e6c85a' },
-  { id:'pop', file:'unified-scene/pop.png', name:'波普艺术', short:'波普', medium:'POP ART', line:'让每一个平凡的瞬间，大声一点', color:'#efeb59' },
-  { id:'future', file:'unified-scene/future.png', name:'新未来主义', short:'未来', medium:'NEO FUTURE', line:'此刻，接入另一个明天', color:'#62e8ee' },
-  { id:'renaissance', file:'unified-scene/renaissance.png', name:'文艺复兴手稿', short:'手稿', medium:'RENAISSANCE', line:'每一笔，都是一次新的发现', color:'#dab98d' },
-  { id:'ink', file:'unified-scene/ink.png', name:'黑白装饰画', short:'黑白', medium:'BLACK & WHITE', line:'褪去颜色，留下线条的呼吸', color:'#deded7' },
-  { id:'graffiti', file:'unified-scene/graffiti.png', name:'街头涂鸦', short:'涂鸦', medium:'GRAFFITI', line:'把城市的自由，带回桌面', color:'#88dfa0' },
-  { id:'offset', file:'unified-scene/offset.png', name:'胶版印刷', short:'胶印', medium:'OFFSET PRINT', line:'恰好的错位，意外的美感', color:'#efa177' },
-];
-
-const base = './assets/desk-universes/';
+// Five complete-scene renders share one model, projection and camera.
+// The theme provider drives the artwork pair and UI without remounting modules.
 const app = document.querySelector('#desk-app');
-let scene = document.querySelector('#scene-image');
-let currentLayer = document.querySelector('#current-layer');
 const head = document.querySelector('#spider-switch');
 const nav = document.querySelector('#style-nav');
 const help = document.querySelector('#help-panel');
 const objectTip = document.querySelector('#object-tip');
 const status = document.querySelector('#load-status');
 const boom = createDeskBoom({app,trigger:head,soundButton:document.querySelector('#boom-sound')});
-const cache = new Map();
-let current = 0;
-let request = 0;
-let desired = 0;
-let preloadStarted = false;
-const number = index => String(index + 1).padStart(2, '0');
-const path = index => base + universes[index].file;
-// The approved exterior artwork is immutable. Only its visibility through the
-// shared camera's window opening is masked; never regenerate it with the room.
-const windowPath = index => `${base}kai-backgrounds/${number(index)}-${universes[index].id}.png`;
-
-function configureLayer(layer, index) {
-  // One complete Blender render includes every physical object and its shadow.
-  layer.dataset.style = universes[index].id;
-  layer.querySelector('.approved-window-view').src = windowPath(index);
-}
-
-function loadAsset(src) {
-  if (cache.has(src)) return cache.get(src);
-  const promise = new Promise((resolve, reject) => {
-    const img = new Image();
-    const fail = error => { cache.delete(src); reject(error); };
-    img.onload = () => img.decode().then(() => resolve(img), fail);
-    img.onerror = () => fail(new Error('Image unavailable'));
-    img.src = src;
-  });
-  cache.set(src, promise);
-  return promise;
-}
-
-function load(index) {
-  const u = universes[index];
-  const assets = [loadAsset(path(index)), loadAsset(windowPath(index)),
-    loadAsset(`${base}approved-window-alpha-v2.png`)];
-  // CSS screen/dialog textures must be ready alongside the physical objects.
-  assets.push(loadAsset(`./assets/desk-materials/${u.id}.svg`));
-  return Promise.all(assets);
-}
-
-async function decodeLayer(layer) {
-  const images = [...layer.querySelectorAll('img')].filter(img => !img.hidden);
-  await Promise.all(images.map(img => img.decode()));
-}
+const box = deskLayout.spiderBounds;
+const hotspot = [box.left+box.width/2,box.top+box.height/2,box.width,box.height];
+['x','y','width','height'].forEach((key,i) => head.style.setProperty(`--prop-${key}`,`${hotspot[i]}%`));
+mountDeskSceneThemes({
+  layer:document.querySelector('#current-layer'),
+  sceneImage:document.querySelector('#scene-image'),
+  windowImage:document.querySelector('#window-image'),
+  status,message:document.querySelector('#scene-status-message'),
+  retryButton:document.querySelector('#scene-retry'),provider:themeProvider,
+});
 
 const camera = createDeskCamera({
   viewport:document.querySelector('#artboard'),
@@ -84,27 +46,18 @@ const camera = createDeskCamera({
   onChange:() => { objectTip.hidden = true; boom.clear(); },
 });
 const panels = createDeskInteractions({ app, artboard: document.querySelector('#artboard'), camera, tooltip: objectTip });
-panels.bindObject(head, '蜘蛛侠 · 切换画风');
-
-function updateInterface(index, replaceHash = true) {
-  const u = universes[index];
-  app.dataset.style = u.id;
-  boom.setStyle(u.id);
-  document.querySelectorAll('.dn-dialog,.dw-dialog,.dp-dialog,.dc-dialog').forEach(dialog=>{dialog.dataset.style=u.id;});
-  // One model, one physical placement and one hit target across all ten styles.
-  const box = deskLayout.spiderBounds;
-  const hotspot = [box.left+box.width/2,box.top+box.height/2,box.width,box.height];
-  ['x','y','width','height'].forEach((key,i) => head.style.setProperty(`--prop-${key}`,`${hotspot[i]}%`));
-  document.documentElement.style.setProperty('--accent', u.color);
-  document.querySelector('#style-count').innerHTML = `${number(index)} <i>/ 10</i>`;
-  document.querySelector('#style-title').textContent = u.name;
-  document.querySelector('#style-subtitle').textContent = `${u.medium} · ${u.line}`;
-  head.setAttribute('aria-label', `点击显示器上的蜘蛛侠摆件，切换到${universes[(index + 1) % universes.length].name}画风`);
-  for (const button of document.querySelectorAll('[data-universe]')) button.setAttribute('aria-pressed', String(Number(button.dataset.universe) === index));
-  scene.alt = `${u.name}画风的耀海桌面，主显示器可打开对话，顶部蜘蛛侠摆件可切换画风；点击右侧竖屏阅读新闻，点击小闹钟查看东京时间与天气，桌面平放着《新建築》杂志，点击左侧尼康相机打开相册。`;
-  document.title = `${u.name} · 桌面平行宇宙 · Kai`;
-  if (replaceHash) history.replaceState(null, '', `#${u.id}`);
-}
+panels.bindObject(head, '蜘蛛侠 · 切换整体风格');
+mountThemeSwitcher(nav);
+installModalSwitchers();
+initThemeTransition();
+subscribe(theme => {
+  const index = themeRegistry.ids.indexOf(theme.themeId);
+  document.querySelector('#style-count').textContent = theme.universeId;
+  document.querySelector('#style-title').textContent = theme.displayName;
+  document.querySelector('#style-subtitle').textContent = theme.themeName;
+  head.setAttribute('aria-label', `点击蜘蛛侠，将整体风格切换到 ${themeRegistry.themes[(index + 1) % 5].displayName}`);
+  boom.setTheme(theme.themeId);
+}, {immediate:true});
 
 function screenProjection(quad, width, height) {
   return {source:quad.map(([x,y])=>[x*deskLayout.sourceWidth/100,y*deskLayout.sourceHeight/100]),
@@ -131,72 +84,51 @@ const photoQuad=[[photoBox.left,photoBox.top],[photoBox.right,photoBox.top],[pho
 const photoAlbum=initDeskPhotos({trigger:photoTrigger,panels,focusQuad:photoQuad});
 document.querySelector('#open-news').addEventListener('click',newsReader.open);
 document.querySelector('#open-photos').addEventListener('click',photoAlbum.open);
+const musicTrigger = document.querySelector('#music-headphones');
+const musicBox = deskLayout.hotspots.headphones;
+for (const key of ['left','top','width','height']) musicTrigger.style[key] = `${musicBox[key]}%`;
+const musicQuad = [[musicBox.left,musicBox.top],[musicBox.right,musicBox.top],[musicBox.right,musicBox.bottom],[musicBox.left,musicBox.bottom]];
+const music = initDeskMusic({trigger:musicTrigger,panels,focusQuad:musicQuad});
+document.querySelector('#open-music').addEventListener('click',music.open);
 
-async function select(index, {hash = true} = {}) {
-  index = (index + universes.length) % universes.length;
-  desired = index;
-  const serial = ++request;
-  const statusDelay = setTimeout(() => {
-    if (serial !== request) return;
-    status.textContent = `正在进入${universes[index].name}宇宙…`;
-    status.hidden = false;
-  }, 220);
-  try {
-    await load(index);
-    if (serial !== request) return;
-    // Each request owns a detached buffer, so rapid clicks cannot overwrite
-    // another request's images while they are decoding.
-    const preparedLayer = currentLayer.cloneNode(true);
-    preparedLayer.querySelector('.scene-image').src = path(index);
-    configureLayer(preparedLayer,index);
-    await decodeLayer(preparedLayer);
-    if (serial !== request) return;
-    await new Promise(resolve => requestAnimationFrame(resolve));
-    if (serial !== request) return;
-    // Commit all art, live displays, dialogs and navigation before one paint.
-    // Keep the live modules mounted: changing style must not refetch their data.
-    currentLayer.replaceWith(preparedLayer);
-    currentLayer = preparedLayer;
-    scene = currentLayer.querySelector('.scene-image');
-    current = index;
-    updateInterface(index, hash);
-    clearTimeout(statusDelay);
-    status.hidden = true;
-    // Warm the next universe first; then the remaining images one at a time.
-    load((index + 1) % universes.length).catch(() => {});
-    if (!preloadStarted) {
-      preloadStarted = true;
-      void (async () => { for (let i=0;i<universes.length;i++) await load(i).catch(() => {}); })();
-    }
-  } catch (error) {
-    if (serial !== request) return;
-    desired = current;
-    status.textContent = '这张画面暂时未能加载，请再次点击画风重试。';
-    status.hidden = false;
-  } finally { clearTimeout(statusDelay); }
+const foodTrigger = document.querySelector('#food-ramen');
+const drinkTrigger = document.querySelector('#food-drink');
+const foodBox = deskLayout.props.ramen.bounds;
+const drinkBox = deskLayout.props['pepsi-can'].bounds;
+for (const [trigger, bounds] of [[foodTrigger, foodBox], [drinkTrigger, drinkBox]]) {
+  for (const key of ['left','top','width','height']) trigger.style[key] = `${bounds[key]}%`;
 }
+const mealBox = { left: Math.min(foodBox.left, drinkBox.left), top: Math.min(foodBox.top, drinkBox.top),
+  right: Math.max(foodBox.right, drinkBox.right), bottom: Math.max(foodBox.bottom, drinkBox.bottom) };
+const foodQuad = [[mealBox.left,mealBox.top],[mealBox.right,mealBox.top],[mealBox.right,mealBox.bottom],[mealBox.left,mealBox.bottom]];
+const food = initDeskFood({trigger:foodTrigger,drinkTrigger,panels,focusQuad:foodQuad});
+document.querySelector('#open-food').addEventListener('click',food.open);
 
-universes.forEach((u,index) => {
-  const tab = document.createElement('button');
-  tab.className = 'style-tab';
-  tab.type = 'button';
-  tab.dataset.universe = index;
-  tab.dataset.name = u.name;
-  tab.style.setProperty('--swatch',u.color);
-  tab.setAttribute('aria-label', `切换到${u.name}画风`);
-  tab.setAttribute('aria-pressed',String(index === current));
-  tab.innerHTML = '<span class="tab-swatch" aria-hidden="true"></span>';
-  tab.addEventListener('click',() => select(index));
-  tab.addEventListener('pointerenter',() => { void load(index).catch(() => {}); });
-  tab.addEventListener('focus',() => { void load(index).catch(() => {}); });
-  nav.append(tab);
+const homeTrigger = document.querySelector('#dream-home-toy');
+const homeBox = deskLayout.hotspots['architecture-toy'];
+for (const key of ['left','top','width','height']) homeTrigger.style[key] = `${homeBox[key]}%`;
+const homeQuad = [[homeBox.left,homeBox.top],[homeBox.right,homeBox.top],[homeBox.right,homeBox.bottom],[homeBox.left,homeBox.bottom]];
+const dreamHome = initDeskDreamHome({trigger:homeTrigger,panels,focusQuad:homeQuad});
+document.querySelector('#open-dream-home').addEventListener('click',dreamHome.open);
 
-});
+const aboutTrigger = document.querySelector('#about-board');
+const aboutBox = deskLayout.hotspots['portfolio-board'];
+for (const key of ['left','top','width','height']) aboutTrigger.style[key] = `${aboutBox[key]}%`;
+const aboutQuad = [[aboutBox.left,aboutBox.top],[aboutBox.right,aboutBox.top],[aboutBox.right,aboutBox.bottom],[aboutBox.left,aboutBox.bottom]];
+const about = initDeskAbout({trigger:aboutTrigger,panels,focusQuad:aboutQuad});
+document.querySelector('#open-about').addEventListener('click',about.open);
+
+const researchTrigger = document.querySelector('#research-magazine');
+const researchBox = deskLayout.hotspots.magazine;
+for (const key of ['left','top','width','height']) researchTrigger.style[key] = `${researchBox[key]}%`;
+const researchQuad = [[researchBox.left,researchBox.top],[researchBox.right,researchBox.top],[researchBox.right,researchBox.bottom],[researchBox.left,researchBox.bottom]];
+const research = initDeskResearch({trigger:researchTrigger,panels,focusQuad:researchQuad});
+document.querySelector('#open-research').addEventListener('click',research.open);
 
 head.addEventListener('click', () => {
   objectTip.hidden = true;
+  cycle();
   boom.play();
-  void select(desired + 1);
 });
 document.querySelector('#reset-view').addEventListener('click',() => { panels.close(); camera.reset(); });
 document.querySelector('#help-toggle').addEventListener('click', () => help.showModal());
@@ -208,22 +140,15 @@ help.addEventListener('click', event => {
 });
 document.addEventListener('keydown', event => {
   if (document.querySelector('dialog[open]') || event.target.closest('[data-scene-interactive]') || event.altKey || event.ctrlKey || event.metaKey || /INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return;
-  if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+  if (/^[1-5]$/.test(event.key)) {
     event.preventDefault();
-    void select(desired + (event.key === 'ArrowRight' ? 1 : -1));
-  } else if (/^[0-9]$/.test(event.key)) {
-    event.preventDefault();
-    void select(event.key === '0' ? 9 : Number(event.key)-1);
+    setTheme(themeRegistry.ids[Number(event.key)-1]);
   } else if (event.code === 'Space' && !event.target.closest('button,a')) {
     event.preventDefault();
-    void select(desired+1);
+    cycle();
   } else if (event.key.toLowerCase() === 'r' || event.key === 'Escape') {
     camera.reset();
   }
 });
-window.addEventListener('hashchange',() => {
-  const index = universes.findIndex(u => `#${u.id}` === location.hash);
-  if (index !== -1 && index !== desired) void select(index,{hash:false});
-});
-const initial = universes.findIndex(u => `#${u.id}` === location.hash);
-void select(initial === -1 ? 0 : initial);
+// Legacy artwork hashes remain harmless bookmarks; theme persistence is owned by
+// selectedUniverse and deliberately does not rewrite business/navigation URLs.

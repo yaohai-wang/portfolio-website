@@ -8,23 +8,13 @@ const star = (tips, inner, phase = -.12) => {
   });
   return `M${points.join('L')}Z`;
 };
-const petal = () => 'M' + Array.from({length:160}, (_, i) => {
-  const a = i / 160 * Math.PI * 2;
-  const r = .9 + .09 * Math.cos(a * 12);
-  return `${380 + Math.cos(a) * 351 * r},${210 + Math.sin(a) * 176 * r}`;
-}).join('L') + 'Z';
-
+// Only the five UI themes own this decorative overlay.
 const plates = {
-  watercolor:'M57 178C13 121 89 91 153 103C150 45 242 48 296 74C331 16 411 44 448 80C504 39 569 62 583 99C671 64 720 107 690 154C769 196 728 250 692 258C736 315 653 342 599 319C558 380 486 348 451 339C398 391 318 352 295 335C231 378 169 342 161 316C85 348 23 300 60 255C10 233 15 195 57 178Z',
   comic:star(15,.76),
-  punk:'M24 113L115 99 93 65 244 87 303 32 369 69 461 48 484 88 674 62 647 113 744 152 705 206 741 301 627 288 660 354 513 332 468 386 397 343 269 373 250 337 84 349 113 294 15 260 49 209Z',
-  mandala:petal(),
-  pop:star(19,.79,.06),
-  future:'M29 128L137 118 198 47 280 78 327 19 385 71 558 47 520 107 731 129 671 195 742 242 627 261 568 359 487 322 436 396 372 337 189 359 230 302 21 284 83 221Z',
-  renaissance:'M30 207C31 91 203 48 378 49C559 45 728 107 731 208C731 317 554 369 376 371C193 370 29 315 30 207Z',
-  ink:star(17,.72,.01),
-  graffiti:'M46 148C12 91 106 68 167 96C210 33 277 66 306 85C357 28 427 52 448 79C511 39 584 65 590 106C680 69 734 109 702 153C755 173 750 232 710 252C748 307 673 342 612 320C561 367 491 348 457 330C392 380 317 356 294 333C220 372 155 337 151 316C74 350 19 299 51 254C4 222 11 171 46 148Z',
-  offset:star(12,.78,.05),
+  cyberpunk:'M29 128L137 118 198 47 280 78 327 19 385 71 558 47 520 107 731 129 671 195 742 242 627 261 568 359 487 322 436 396 372 337 189 359 230 302 21 284 83 221Z',
+  pixel:'M44 92H120V52H640V92H716V328H640V368H120V328H44Z',
+  blueprint:'M40 70H720V350H40Z',
+  retro:'M44 64H716V332H470L420 378V332H44Z',
 };
 
 /** A decorative overlay; live scene and screen modules remain untouched. */
@@ -67,16 +57,17 @@ export function createDeskBoom({app, trigger, soundButton}) {
   </svg>`;
   app.append(effect);
   let timer;
-  let currentStyle;
+  let currentTheme;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-  function setStyle(style) {
-    if (currentStyle === style) return;
-    currentStyle = style;
+  function setTheme(style) {
+    if (currentTheme === style) return;
+    currentTheme = style;
     for (const plate of effect.querySelectorAll('.boom-plate,.boom-plate-shadow,.boom-plate-texture')) {
       plate.setAttribute('d', plates[style] || plates.comic);
     }
-    effect.querySelector('.boom-material-image').setAttribute('href',`./assets/desk-materials/${style}.svg`);
+    const texture = Object.hasOwn(plates, style) ? style : 'comic';
+    effect.querySelector('.boom-material-image').setAttribute('href',`./assets/ui-boom/${texture}.svg`);
   }
   function clear() {
     clearTimeout(timer);
@@ -85,7 +76,7 @@ export function createDeskBoom({app, trigger, soundButton}) {
   }
   function play() {
     clear();
-    setStyle(app.dataset.style);
+    setTheme(document.documentElement.dataset.uiTheme || 'comic');
     const bounds = trigger.getBoundingClientRect(), parent = app.getBoundingClientRect();
     const width = Math.min(580, Math.max(340, parent.width * .46), parent.width - 24);
     const height = width * 420 / 760;
@@ -115,6 +106,6 @@ export function createDeskBoom({app, trigger, soundButton}) {
   }
   soundButton.addEventListener('click',toggleSound);
   reflectSound();
-  setStyle(app.dataset.style);
-  return {play,clear,setStyle,dispose(){clear();sound.dispose();soundButton.removeEventListener('click',toggleSound);effect.remove();}};
+  setTheme(document.documentElement.dataset.uiTheme || 'comic');
+  return {play,clear,setTheme,dispose(){clear();sound.dispose();soundButton.removeEventListener('click',toggleSound);effect.remove();}};
 }

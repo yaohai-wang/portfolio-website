@@ -1,0 +1,118 @@
+/* Approved personal dossier, adapted to the shared desk panel and theme provider. */
+#about-board{position:absolute;z-index:2;background:transparent;border:0;padding:0;border-radius:2%;cursor:pointer}
+html[data-ui-theme] #kai-intro.desk-about-dialog{
+  --ki-bg:var(--ui-bg);--ki-paper:var(--ui-surface);--ki-ink:var(--ui-text);
+  --ki-muted:var(--ui-muted);--ki-line:var(--ui-border-color);--ki-accent:var(--ui-primary);
+  --ki-on:var(--ui-surface);--ki-tint:var(--ui-accent);--ki-title:var(--ui-text);
+  --ki-shadow:var(--ui-shadow-panel);--ki-bw:var(--ui-border-width);--ki-body-size:16px;--ki-gap:30px;
+  inset:var(--about-panel-top,88px) 0 calc(var(--ui-switcher-reserve) + 16px);
+  width:min(1020px,calc(100vw - 64px));height:auto;max-height:none;max-width:none;
+  margin-inline:auto;padding:0;overflow:hidden;color:var(--ki-ink);background-color:var(--ki-paper);
+  font-family:var(--ui-font-body);font-weight:400;
+}
+html[data-ui-theme] #kai-intro[open]{display:flex;flex-direction:column}
+#kai-intro .ki-scroll{overflow:auto;min-height:0;flex:1;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--ki-line) transparent}
+#kai-intro .desk-panel-bar{position:relative;background:var(--ki-tint);color:var(--ki-title);min-height:58px}
+#kai-intro .desk-panel-label{color:inherit;font-size:12px}
+#kai-intro .desk-panel-back{color:var(--ui-text);background:var(--ui-surface-raised)}
+#kai-intro .ki-sidebar{position:sticky;top:0;align-self:start;background:var(--ki-paper)}
+#kai-intro a{color:var(--ki-accent);text-underline-offset:4px}
+html[data-ui-theme=cyberpunk] #kai-intro.desk-about-dialog{--ki-on:var(--ui-bg);--ki-tint:var(--ui-surface-raised)}
+html[data-ui-theme=blueprint] #kai-intro.desk-about-dialog{--ki-on:var(--ui-bg);--ki-tint:var(--ui-surface-raised)}
+html[data-ui-theme=retro] #kai-intro.desk-about-dialog{--ki-on:var(--ui-surface-raised);--ki-tint:var(--ui-surface-raised)}
+html[data-ui-theme=retro] #kai-intro .desk-panel-bar{background:var(--ui-primary);color:var(--ui-surface-raised)}
+html[data-ui-theme=cyberpunk] #kai-intro .desk-panel-bar{border-top:3px solid var(--ui-secondary)}
+html[data-ui-theme=blueprint] #kai-intro .desk-panel-bar{border-bottom:3px double var(--ki-line)}
+@media(max-width:680px){html[data-ui-theme] #kai-intro.desk-about-dialog{width:calc(100vw - 24px)}#kai-intro .ki-sidebar{z-index:3}#kai-intro .desk-panel-label{font-size:10px;letter-spacing:.025em}}
+@media(max-width:899px){html[data-ui-theme] body.music-mini-visible #kai-intro.desk-about-dialog{bottom:calc(var(--ui-switcher-reserve) + 96px)}}
+
+
+#kai-intro *{box-sizing:border-box}
+#kai-intro button{font:inherit;color:inherit}
+#kai-intro button,#kai-intro a{-webkit-tap-highlight-color:transparent}
+#kai-intro [hidden]{display:none!important}
+#kai-intro .ki-hero{position:relative;padding:27px 31px 26px;border-bottom:var(--ki-bw) solid var(--ki-line);overflow:hidden}
+#kai-intro .ki-hero:after{content:"";position:absolute;width:190px;inset:0 0 0 auto;background-image:radial-gradient(var(--ki-ink) .8px,transparent .8px);background-size:7px 7px;opacity:.08;pointer-events:none}
+#kai-intro .ki-eyebrow{font:11px ui-monospace,monospace;letter-spacing:2px;margin:0 0 10px;color:var(--ki-muted)}
+#kai-intro .ki-name{font-size:54px;line-height:1.1;letter-spacing:-2px;font-weight:900;margin:0;position:relative;z-index:1}
+#kai-intro .ki-name span{font:700 24px ui-monospace,monospace;letter-spacing:-1px;margin-left:18px;display:inline-block}
+#kai-intro .ki-sub{display:flex;flex-wrap:wrap;gap:10px 17px;align-items:center;margin-top:17px;font-size:14px}
+#kai-intro .ki-direction{background:var(--ki-ink);color:var(--ki-paper);padding:7px 11px;font-size:12px;transform:rotate(-2deg)}
+#kai-intro .ki-main{display:grid;grid-template-columns:225px minmax(0,1fr)}
+#kai-intro .ki-sidebar{padding:24px 19px;border-right:1px solid var(--ki-line)}
+#kai-intro .ki-caption{font:10px ui-monospace,monospace;letter-spacing:1.5px;color:var(--ki-muted);margin-bottom:13px}
+#kai-intro .ki-nav{display:grid;gap:4px}
+#kai-intro .ki-nav button{text-align:left;display:flex;align-items:center;gap:13px;background:transparent;border:1px solid transparent;padding:10px 9px;min-height:44px;font-size:13px;box-shadow:none}
+#kai-intro .ki-nav button span{font:11px ui-monospace,monospace;color:var(--ki-muted)}
+#kai-intro .ki-nav button[aria-pressed=true]{background:var(--ki-tint);border-color:var(--ki-line);color:var(--ki-title);font-weight:700;box-shadow:2px 2px 0 var(--ki-line)}
+#kai-intro .ki-nav button[aria-pressed=true] span{color:inherit}
+#kai-intro .ki-nav button:hover{border-color:var(--ki-line)}
+#kai-intro .ki-identity{border-top:1px solid var(--ki-line);margin-top:24px;padding-top:20px;font-size:12px;line-height:1.8;color:var(--ki-muted)}
+#kai-intro .ki-identity strong{display:block;color:var(--ki-ink);font-weight:700;font-size:13px}
+#kai-intro .ki-identity a{color:var(--ki-accent);text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+#kai-intro .ki-read{padding:var(--ki-gap);min-width:0;display:flex;flex-direction:column;min-height:440px}
+#kai-intro .ki-read-meta{display:flex;justify-content:space-between;gap:12px;font:11px ui-monospace,monospace;color:var(--ki-muted);letter-spacing:1px;margin-bottom:18px}
+#kai-intro h2{font-size:27px;line-height:1.35;margin:0 0 22px;letter-spacing:-.7px;font-weight:800}
+#kai-intro .ki-copy{font-size:var(--ki-body-size);line-height:1.95;max-width:650px}
+#kai-intro .ki-copy p{margin:0 0 16px}
+#kai-intro .ki-copy p:last-child{margin-bottom:0}
+#kai-intro .ki-copy strong{font-weight:700}
+#kai-intro .ki-chapter-footer{display:flex;justify-content:space-between;gap:16px;align-items:center;border-top:1px solid color-mix(in srgb,var(--ki-line) 30%,transparent);margin-top:auto;padding-top:17px}
+#kai-intro .ki-counter{font:11px ui-monospace,monospace;color:var(--ki-muted)}
+#kai-intro .ki-pager{display:flex;gap:7px;margin-top:24px;margin-bottom:16px;justify-content:flex-end}
+#kai-intro .ki-pager button{font-size:12px;min-height:44px;padding:10px 14px;background:var(--ki-paper);border:1px solid var(--ki-line)}
+#kai-intro .ki-pager button:last-child{background:var(--ki-accent);color:var(--ki-on);border-color:var(--ki-accent)}
+#kai-intro .ki-pager button:disabled{opacity:.35}
+#kai-intro .ki-motto{display:grid;grid-template-columns:1fr auto;gap:20px;padding:23px 31px;border-top:var(--ki-bw) solid var(--ki-line);background:var(--ki-tint);color:var(--ki-title)}
+#kai-intro .ki-motto .ki-caption{color:inherit;opacity:.75;margin-bottom:9px}
+#kai-intro .ki-motto b{display:block;font-size:20px;line-height:1.3;letter-spacing:-.6px;font-weight:900}
+#kai-intro .ki-motto p{font-size:12px;margin:9px 0 0;line-height:1.8}
+#kai-intro .ki-stamp{font:900 29px/.95 Impact,"Arial Black",sans-serif;align-self:center;transform:rotate(-7deg);border:2px solid currentColor;padding:10px;color:var(--ki-accent)}
+#kai-intro .ki-list{display:grid;gap:0;margin:0}
+#kai-intro .ki-list>div{display:grid;grid-template-columns:95px 1fr;gap:15px;padding:11px 0;border-bottom:1px solid color-mix(in srgb,var(--ki-line) 22%,transparent)}
+#kai-intro .ki-list dt{font-size:12px;color:var(--ki-muted)}
+#kai-intro .ki-list dd{font-size:14px;margin:0}
+#kai-intro .ki-entry{padding:0 0 19px 18px;margin-bottom:18px;border-left:2px solid var(--ki-accent)}
+#kai-intro .ki-entry h3{font-size:16px;margin:0 0 5px;font-weight:700;line-height:1.5}
+#kai-intro .ki-entry p{font-size:14px;line-height:1.8;color:var(--ki-muted);margin:0}
+#kai-intro .ki-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+#kai-intro .ki-tag{padding:5px 9px;border:1px solid color-mix(in srgb,var(--ki-line) 40%,transparent);font:12px/1.5 ui-monospace,monospace}
+
+html[data-ui-theme=cyberpunk] #kai-intro .ki-name{color:#50e8f3;text-shadow:2px 0 #682d78}
+
+html[data-ui-theme=pixel] #kai-intro .ki-hero:after{background-image:linear-gradient(90deg,var(--ki-ink) 1px,transparent 1px),linear-gradient(var(--ki-ink) 1px,transparent 1px);background-size:12px 12px}
+html[data-ui-theme=pixel] #kai-intro .ki-direction,html[data-ui-theme=pixel] #kai-intro .ki-stamp{transform:none}
+html[data-ui-theme=pixel] #kai-intro .ki-name{font-family:ui-monospace,monospace;letter-spacing:0;text-shadow:3px 3px #64c78d}
+
+html[data-ui-theme=blueprint] #kai-intro .ki-name{font-family:ui-monospace,monospace;font-weight:500}
+html[data-ui-theme=blueprint] #kai-intro .ki-hero:after{opacity:0}
+html[data-ui-theme=blueprint] #kai-intro .ki-nav button[aria-pressed=true]{border-left:4px solid var(--ki-accent);box-shadow:none}
+
+html[data-ui-theme=retro] #kai-intro .ki-hero:after{background:repeating-linear-gradient(0deg,transparent,transparent 3px,var(--ki-ink) 4px);opacity:.05}
+html[data-ui-theme=retro] #kai-intro .ki-name{font-family:ui-monospace,monospace;font-size:46px}
+html[data-ui-theme=retro] #kai-intro .ki-nav button[aria-pressed=true]{background:#58498f;color:#fff;border:2px inset #ecece3;box-shadow:none}
+html[data-ui-theme=retro] #kai-intro .ki-stamp,html[data-ui-theme=retro] #kai-intro .ki-direction{transform:none}
+
+@media(max-width:680px){#kai-intro{padding:14px}
+#kai-intro .ki-main{grid-template-columns:1fr}
+#kai-intro .ki-sidebar{border-right:0;border-bottom:1px solid var(--ki-line);padding:15px}
+#kai-intro .ki-sidebar>.ki-caption,#kai-intro .ki-identity{display:none}
+#kai-intro .ki-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#kai-intro .ki-nav button{flex-direction:column;align-items:flex-start;gap:3px;padding:7px;font-size:12px}
+#kai-intro .ki-hero{padding:25px 21px}
+#kai-intro .ki-name,html[data-ui-theme=retro] #kai-intro .ki-name{font-size:39px}
+#kai-intro .ki-name span{font-size:18px;margin-left:0;display:block;margin-top:11px}
+#kai-intro .ki-read{padding:23px 20px;min-height:410px}
+#kai-intro .ki-motto{padding:23px 20px;grid-template-columns:1fr}
+#kai-intro .ki-stamp{display:none}
+#kai-intro .ki-motto b{font-size:18px}
+#kai-intro .ki-list>div{grid-template-columns:75px 1fr;gap:10px}
+}
+
+#kai-intro{font-weight:400}
+#kai-intro .ki-mobile-chapter{display:none}
+#kai-intro .ki-mobile-chapter select{width:100%;min-height:44px;padding:10px;background:var(--ki-paper);color:var(--ki-ink);border:1px solid var(--ki-line);font:16px Arial,"PingFang SC",sans-serif}
+#kai-intro .ki-mobile-chapter label{display:block;font:11px ui-monospace,monospace;color:var(--ki-muted);margin-bottom:8px}
+@media(max-width:680px){#kai-intro .ki-nav{display:none}
+#kai-intro .ki-mobile-chapter{display:block}
+}

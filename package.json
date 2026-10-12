@@ -11,6 +11,7 @@
     "build": "node scripts/check.mjs",
     "build:pages": "node scripts/build-pages.mjs",
     "news:update": "node scripts/update-desk-news.mjs",
+    "music:update": "node scripts/update-desk-music.mjs",
     "weather:update": "node scripts/update-desk-weather.mjs"
   }
 }

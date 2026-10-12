@@ -46,12 +46,18 @@ function rgbaPNG(bytes) {
 }
 
 test('window artwork has opaque exterior and transparent desk/shelf coverage without luminance support', async () => {
-  const mask = rgbaPNG(await readFile(new URL('../dist/assets/desk-universes/approved-window-alpha-v2.png', import.meta.url)));
-  assert.deepEqual([mask.width, mask.height], [1920, 1200]);
+  const mask = rgbaPNG(await readFile(new URL('../dist/assets/desk-current/window-alpha.png', import.meta.url)));
+  assert.deepEqual([mask.width, mask.height], [1600, 1000]);
   const at = (x, y) => [...mask.pixels.subarray((y * mask.width + x) * 4, (y * mask.width + x) * 4 + 4)];
   assert.deepEqual(at(50, 300), [255, 255, 255, 255], 'keep original window view');
-  for (const [x, y] of [[1000,500], [950,900], [1320,180]]) {
-    assert.deepEqual(at(x, y), [255, 255, 255, 0], 'do not overlay the monitor, clock or cleared shelf');
+  // Sample the visible centers in the approved current 1600 x 1000 scene,
+  // including the board and phone that replaced the old laptop arrangement.
+  for (const [name, x, y] of [
+    ['main monitor',831,417], ['weather clock',567,753], ['shelf',1100,200],
+    ['portfolio board',244,630], ['health phone',521,574], ['news display',1142,401],
+    ['camera',1084,672],
+  ]) {
+    assert.deepEqual(at(x, y), [255, 255, 255, 0], `do not overlay the ${name}`);
   }
   let antialiased = false;
   for (let i = 3; i < mask.pixels.length; i += 4) {

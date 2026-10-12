@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp, readFile, rm} from 'node:fs/promises';
+import {access, mkdtemp, readFile, rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {resolveDeployment, assertPublishable, buildPages} from '../scripts/build-pages.mjs';
@@ -24,6 +24,27 @@ test('publish guard rejects environment files, private keys and oversized assets
   assert.doesNotThrow(() => assertPublishable('desk-chat-config.js', Buffer.from('export const CHAT_API_BASE="https://api.example.com";')));
 });
 
+test('publish guard rejects retired desk artwork and stale references', () => {
+  for (const file of ['assets/desk-universes/comic.png', 'assets/desk-materials/comic.svg', 'archive/legacy-desk-universes/comic.png', 'legacy-desk-universes-generated/comic.png']) {
+    assert.throws(() => assertPublishable(file, Buffer.from('retired')), /Retired desk artwork/);
+  }
+  assert.throws(() => assertPublishable('old-scene.css', Buffer.from('.window{background:url("./assets/desk-universes/kai-backgrounds/01-watercolor.png")}')), /references retired desk artwork/);
+  assert.throws(() => assertPublishable('old-boom.js', Buffer.from('const texture = "./assets/desk-materials/comic.svg";')), /references retired desk artwork/);
+  assert.doesNotThrow(() => assertPublishable('desk-universes.html', Buffer.from('<img src="./assets/desk-current/scene.png">')));
+});
+
+test('only the five approved original research PDFs are publishable', async () => {
+  for (let i = 1; i <= 5; i++) {
+    const file = `research-design-assets/paper-${i}.pdf`;
+    const original = await readFile(new URL(`../dist/${file}`, import.meta.url));
+    assert.doesNotThrow(() => assertPublishable(file, original));
+    assert.throws(() => assertPublishable(file, Buffer.concat([original, Buffer.from('changed')])));
+    assert.throws(() => assertPublishable(`references/paper-${i}.pdf`, original));
+  }
+  assert.throws(() => assertPublishable('research-design-assets/paper-6.pdf', Buffer.from('%PDF-1.7')));
+  assert.throws(() => assertPublishable('resume.pdf', Buffer.from('%PDF-1.7')));
+});
+
 test('Pages package opens the desk, retains the character page and changes only public config', async () => {
   const base = await mkdtemp(path.join(tmpdir(), 'portfolio-pages-test-'));
   try {
@@ -37,5 +58,10 @@ test('Pages package opens the desk, retains the character page and changes only 
     assert.match(await readFile(path.join(output, 'desk-chat-config.js'), 'utf8'), /kai-portfolio-api-dev\./);
     assert.match(await readFile(path.join(output, '_headers'), 'utf8'), /X-Robots-Tag: noindex, nofollow/);
     assert.ok(await readFile(path.join(output, '404.html')));
+    await assert.rejects(access(path.join(output, 'assets/desk-universes')), {code: 'ENOENT'});
+    await assert.rejects(access(path.join(output, 'assets/desk-materials')), {code: 'ENOENT'});
+    await assert.rejects(access(path.join(output, 'archive')), {code: 'ENOENT'});
+    const windowArt = 'assets/desk-current/watercolor-window-original.png';
+    assert.deepEqual(await readFile(path.join(output, windowArt)), await readFile(new URL(`../dist/${windowArt}`, import.meta.url)));
   } finally { await rm(base, {recursive: true, force: true}); }
 });

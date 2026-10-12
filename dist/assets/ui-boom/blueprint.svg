@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="420" viewBox="0 0 460 420">
+  <defs><pattern id="hatching" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M1 0v7M0 3h7" stroke="#795b38" stroke-width=".5" opacity=".23"/></pattern><filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".2 .35" numOctaves="3" seed="11"/><feColorMatrix type="matrix" values="0 0 0 0 .5 0 0 0 0 .31 0 0 0 0 .13 0 0 0 .17 0"/></filter></defs>
+  <path d="M0 0h155L0 108ZM330 0h130v99ZM0 315l148 105H0Zm330 105 130-116v116Z" fill="url(#hatching)"/>
+  <g fill="none" stroke="#7e5b37" opacity=".18"><path d="M13 20q223-7 434 1M18 17v387m5-389-2 389M440 17l2 388M15 399q199 7 430 2" stroke-width=".65"/><path d="M379 31a35 35 0 1 0 60 37m-57-35 54 38m-48-48 35 62M38 370l49-37 21 69M20 77l79-59" stroke-width=".8"/><path d="m45 163 26-2m243 67 47 2m-182 81 15-3m48-157 23 2" stroke-width=".5"/></g>
+  <rect width="460" height="420" filter="url(#paper)" opacity=".55"/>
+</svg>

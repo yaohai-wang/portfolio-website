@@ -7,7 +7,7 @@
 .scene-frame{position:absolute;left:50%;top:50%;width:100vw;height:62.5vw;transform:translate(-50%,-50%);transform-origin:0 0;will-change:transform}
 .scene-layer{position:absolute;inset:0;pointer-events:none}
 .scene-image{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
-.approved-window-view{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-mask-image:url('./assets/desk-universes/approved-window-alpha-v2.png');-webkit-mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-image:url('./assets/desk-universes/approved-window-alpha-v2.png');mask-mode:alpha;mask-size:100% 100%;mask-repeat:no-repeat}
+.approved-window-view{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-mask-image:url('./assets/desk-current/window-alpha.png');-webkit-mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-image:url('./assets/desk-current/window-alpha.png');mask-mode:alpha;mask-size:100% 100%;mask-repeat:no-repeat}
 .spider-switch{position:absolute;left:var(--prop-x,50.53%);top:var(--prop-y,26.15%);width:var(--prop-width,4.7%);height:var(--prop-height,8.6%);min-width:44px;min-height:48px;transform:translate(-50%,-50%);padding:0;background:transparent;z-index:3;border-radius:42% 42% 26% 26%;cursor:pointer}
 .spider-switch:focus-visible{outline:1px dashed #fff;outline-offset:3px}
 .masthead{position:absolute;top:0;left:0;right:0;padding:22px 32px 45px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(#08090b78,transparent);pointer-events:none;z-index:4}
@@ -27,18 +27,18 @@
 @media(max-width:600px){.masthead{padding:calc(env(safe-area-inset-top) + 18px) 19px 38px}.wordmark{font-size:26px}.quiet-button{font-size:10px;padding:8px 12px}.help-button{width:31px;height:31px;padding:0}.controls{padding:35px 19px max(15px,env(safe-area-inset-bottom));gap:4px 10px}.style-count{font-size:22px}.style-caption h1{font-size:11px}.style-caption{gap:8px}.switch-hint{font-size:9px;max-width:150px}.style-tab{width:29px;height:36px}.load-status{top:77px;max-width:88vw;font-size:10px;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-
 .desk-news-mount{position:absolute;left:0;top:0;width:300px;height:540px;transform-origin:0 0;z-index:2;isolation:isolate;overflow:hidden;cursor:default}
 .camera-gallery{position:absolute;left:10.2%;top:72.5987%;width:6.45258%;height:9.31812%;background:transparent;border:0;padding:0;border-radius:22%;z-index:3;cursor:pointer}
 .camera-gallery:focus-visible{outline:1px dashed white;outline-offset:3px}
-#desk-app[data-style="future"] .dn-screen{--dn-paper:#e8dce9;--dn-ink:#251c38;--dn-muted:#766286;--dn-accent:#89547f;box-shadow:inset 8px 0 24px #48cbea33,inset -6px 0 20px #fd679f25}
-#desk-app[data-style="watercolor"] .dn-screen{--dn-paper:#f6e9ee;--dn-ink:#4e3755;--dn-accent:#93758e}
-#desk-app[data-style="punk"] .dn-screen{--dn-paper:#e8dfce;--dn-ink:#291c38;--dn-accent:#b53981}
-#desk-app[data-style="mandala"] .dn-screen{--dn-paper:#f8edc9;--dn-ink:#394c3e;--dn-accent:#887d25}
-#desk-app[data-style="pop"] .dn-screen{--dn-paper:#f6efc6;--dn-ink:#182c68;--dn-accent:#b94642}
-#desk-app[data-style="renaissance"] .dn-screen{--dn-paper:#e6d1a8;--dn-ink:#4d341e;--dn-muted:#856b49;--dn-accent:#70522d}
-#desk-app[data-style="ink"] .dn-screen{--dn-paper:#efefed;--dn-ink:#181818;--dn-muted:#6d6d6d;--dn-accent:#444;box-shadow:inset 0 0 23px #bdbdbd80}
-#desk-app[data-style="graffiti"] .dn-screen{--dn-paper:#e2dee9;--dn-ink:#2c2450;--dn-accent:#456e86}
-#desk-app[data-style="offset"] .dn-screen{--dn-paper:#f8dfb6;--dn-ink:#253b44;--dn-accent:#a56643}
 @media(max-width:600px){.view-tools{gap:4px}.view-tools .quiet-button{padding:8px 9px}.view-tools .help-button{padding:0}.masthead{gap:8px}}
 @media(max-width:600px){#reset-view{font-size:0}#reset-view::after{content:'全景';font-size:10px}.view-tools{gap:3px}.view-tools .quiet-button{padding-inline:7px}}
+
+/* All five complete renders use the same geometry and camera-derived window mask. */
+.current-window{-webkit-mask-image:url('./assets/desk-current/window-alpha.png');mask-image:url('./assets/desk-current/window-alpha.png')}
+.scene-layer[hidden]{display:none!important}
+.scene-layer>img{image-rendering:auto}
+.scene-layer[data-scene-theme="pixel"]>img{image-rendering:pixelated}
+#load-status{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;max-width:calc(100vw - 32px);white-space:normal;z-index:50}
+#load-status[hidden],#scene-retry[hidden]{display:none}
+#scene-retry{min-width:64px;min-height:44px;flex:none}
+@media(max-width:600px){#load-status{top:122px;font-size:13px}}

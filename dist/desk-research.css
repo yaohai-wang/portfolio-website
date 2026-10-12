@@ -1,0 +1,8 @@
+/* Existing five-theme research folio restored from the approved whole-desk trial. */
+#research-magazine{position:absolute;z-index:3;background:transparent;border:0;padding:0;cursor:pointer}
+html[data-ui-theme] .research-dialog.desk-panel{width:min(760px,54vw);top:var(--research-panel-top,88px);bottom:calc(var(--ui-switcher-reserve) + 16px);height:auto;max-height:none;overflow:hidden}
+html[data-ui-theme] .research-dialog[open]{display:flex;flex-direction:column}
+.research-dialog .desk-panel-bar{flex:none}
+.research-frame{display:block;flex:1;min-height:0;width:100%;border:0;background:var(--ui-surface)}
+@media(max-width:899px){html[data-ui-theme] .research-dialog.desk-panel{width:auto;left:8px;right:8px;top:var(--research-panel-top,140px)}#desk-app[data-panel-open=research] .artboard{bottom:calc(54dvh + 90px)}}
+@media(max-width:899px){html[data-ui-theme] body.music-mini-visible .research-dialog.desk-panel{bottom:calc(var(--ui-switcher-reserve) + 96px)}}
