@@ -3,7 +3,7 @@ import {dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash, randomUUID} from 'node:crypto';
 
-import {REFRESH_INTERVAL_SECONDS, NEWS_CATEGORIES, createNewsParsers, fetchFeedText} from './news-core.mjs';
+import {REFRESH_INTERVAL_SECONDS, NEWS_CATEGORIES, createNewsParsers, fetchFeedText, isChinaAiHeadline, newsRetentionMs} from './news-core.mjs';
 export {REFRESH_INTERVAL_SECONDS, NEWS_CATEGORIES, fetchFeedText};
 export const {decodeText, safeNewsUrl, parseFeed, parseWeibo, parseWeiboAggregation, selectNews, isAiHeadline} = createNewsParsers({itemId: value => createHash('sha256').update(value).digest('hex').slice(0, 16)});
 const MAX_FEED_BYTES = 2 * 1024 * 1024;
@@ -47,14 +47,20 @@ export function createNewsService({categories = NEWS_CATEGORIES, fetcher = fetch
   async function refresh() {
     const now = clock(), checkedAt = new Date(now).toISOString();
     const next = await Promise.all(categories.map(async category => {
-      const old = snapshot?.categories.find(item => item.id === category.id);
+      const candidate = snapshot?.categories.find(item => item.id === category.id);
+      const old = candidate && now - Date.parse(candidate.updatedAt) < newsRetentionMs(category) ? candidate : null;
       const responses = await Promise.allSettled(category.feeds.map(async source => {
         const text = await fetchFeedText(source.url, {fetcher});
-        return category.mode === 'weibo' ? parseWeibo(text) : parseFeed(text, source.name);
+        const parsed = category.mode === 'weibo' ? parseWeibo(text) : parseFeed(text, source.name);
+        return source.chinaOnly ? parsed.filter(item => isChinaAiHeadline(item.title)) : parsed;
       }));
       const candidates = responses.filter(r => r.status === 'fulfilled').flatMap(r => r.value);
       const relevant = category.topic === 'ai' ? candidates.filter(item => isAiHeadline(item.title)) : candidates;
       let items = selectNews(relevant, {now, maxAgeHours: category.maxAgeHours, ranked: category.mode === 'weibo'});
+      const sources = category.feeds.map((source, index) => ({name: source.name,
+        status: responses[index].status === 'fulfilled' ? 'ok' : 'failed',
+        ...(responses[index].status === 'rejected' ? {error: responses[index].reason?.message || '读取失败'} : {}),
+      }));
       let aggregation;
       // Only ask a public aggregate when the direct board fails or has too few entries.
       // Keep one provider's order intact rather than combining incompatible rankings.
@@ -63,12 +69,13 @@ export function createNewsService({categories = NEWS_CATEGORIES, fetcher = fetch
           try {
             const text = await fetchFeedText(source.url, {fetcher});
             const alternate = selectNews(parseWeiboAggregation(text, source, checkedAt), {ranked: true, now});
+            sources.push({name:source.name, status:alternate.length ? 'ok' : 'empty'});
             if (alternate.length > items.length) { items = alternate; aggregation = source; }
             if (items.length === 10) break;
-          } catch { /* Retain direct data or the last good snapshot if the public aggregate also fails. */ }
+          } catch (error) { sources.push({name:source.name, status:'failed', error:error.message}); }
         }
       }
-      const base = {id: category.id, label: category.label, sourceUrl: category.sourceUrl, checkedAt, expectedCount: 10};
+      const base = {id: category.id, label: category.label, sourceUrl: category.sourceUrl, checkedAt, expectedCount: 10, sources};
       if (items.length) {
         const result = {...base, updatedAt: checkedAt, status: 'live', items};
         if (items.length < 10) result.note = `当前来源在最近 ${category.maxAgeHours} 小时内提供 ${items.length} 条${category.topic === 'ai' ? '明确与 AI 相关的新闻' : ''}，未以旧闻或无关内容补足。`;
@@ -104,7 +111,10 @@ export function createNewsService({categories = NEWS_CATEGORIES, fetcher = fetch
     await readSnapshot();
     if (pending) return structuredClone(await pending);
     const age = snapshot ? clock() - Date.parse(snapshot.generatedAt) : Infinity;
-    if (!force && snapshot && age >= 0 && age < REFRESH_INTERVAL_SECONDS * 1000) return structuredClone(snapshot);
+    const fresh = snapshot?.categories.every(category => category.status === 'live'
+      ? clock() - Date.parse(category.updatedAt) < Math.min(REFRESH_INTERVAL_SECONDS * 1000, newsRetentionMs(category))
+      : age < 60000);
+    if (!force && snapshot && fresh && age >= 0 && age < REFRESH_INTERVAL_SECONDS * 1000) return structuredClone(snapshot);
     pending = refresh();
     try { return structuredClone(await pending); } finally { pending = null; }
   };

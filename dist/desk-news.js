@@ -63,7 +63,8 @@ export function initDeskNews({ mount, panels, focusQuad, apiBase = '' }) {
   if (!mount || !panels) throw new Error('News requires a mount and panel controller');
   const apiOrigin = serviceOrigin(apiBase);
   let data = null, active = 'world-ai', pending = false, snapshot = false, networkError = false;
-  let destroyed = false, opened = false, controller = null, lastFetched = 0, requestId = 0, interval = null;
+  let destroyed = false, opened = false, controller = null, requestId = 0, interval = null, retryTimer = null;
+  let retryAfter = 0;
   const visible = () => opened && !destroyed && !document.hidden;
   const currentRequest = id => visible() && id === requestId;
   // The empty hotspot leaves the original Blender screen artwork visible.
@@ -86,7 +87,7 @@ export function initDeskNews({ mount, panels, focusQuad, apiBase = '' }) {
   readerMeta.append(update, refreshButton);
   const notice = element('p', 'dn-notice'); notice.hidden = true;
   const readerItems = element('ol', 'dn-reader-items');
-  const foot = element('footer', 'dn-reader-foot', '阅读时每 6 小时更新 · 可随时手动刷新 · 标题点击后打开来源');
+  const foot = element('footer', 'dn-reader-foot', '每次打开立即检查最新资讯 · 旧榜单过期后自动更新 · 标题点击后打开来源');
   dialog.append(readerHeader, readerTabs, readerMeta, notice, readerItems, foot);
   document.body.append(dialog);
 
@@ -102,7 +103,13 @@ export function initDeskNews({ mount, panels, focusQuad, apiBase = '' }) {
     });
     return nav;
   }
-  function current() { return data?.categories.find(category => category.id === active); }
+  function usable(category) {
+    if (!category) return category;
+    const maxAge = category.id === 'weibo' ? 7200000 : 604800000;
+    return category.items.length && Date.now() - Date.parse(category.updatedAt) >= maxAge
+      ? {...category, items: [], status: 'unavailable', note: '保存的内容已过期，等待来源恢复后再显示。'} : category;
+  }
+  function current() { return usable(data?.categories.find(category => category.id === active)); }
   function empty(target, message) {
     const li = element('li', 'dn-empty');
     li.append(element('span', 'dn-empty-mark', '↗'), element('p', '', message));
@@ -143,6 +150,7 @@ export function initDeskNews({ mount, panels, focusQuad, apiBase = '' }) {
     const label = snapshot ? '缓存快照' : isStale ? '上次成功更新' : unavailable ? '源暂不可用' : '已更新';
     update.textContent = pending ? '正在检查最新消息…' : updated ? `${label} ${dateText(updated, true)}` : '暂未取得新闻数据';
     const messages = [];
+    if (retryAfter) messages.push(`刚刚已检查过新闻，${retryAfter} 秒后自动再次检查。`);
     if (snapshot) messages.push('当前显示已保存的新闻快照，未连接到实时新闻服务。');
     else if (networkError) messages.push('本次更新未成功，保留上次取得的新闻。');
     if (category?.status === 'stale') messages.push('该来源暂时无法更新，以下内容可能不是最新。');
@@ -160,22 +168,30 @@ export function initDeskNews({ mount, panels, focusQuad, apiBase = '' }) {
     try {
       const response = await fetch(url, { cache: 'no-store', signal: requestController.signal, headers: { Accept: 'application/json' } });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      return normalize(await response.json());
+      const payload = normalize(await response.json());
+      const seconds = Number(response.headers.get('Retry-After'));
+      return { payload, retryAfter: Number.isFinite(seconds) && seconds > 0 ? Math.min(60, Math.ceil(seconds)) : 0 };
     } finally { clearTimeout(timeout); if (controller === requestController) controller = null; }
   }
   async function refresh({force=false}={}) {
     if (pending || !visible()) return;
+    clearTimeout(retryTimer); retryTimer = null; retryAfter = 0;
     pending = true; const id = ++requestId; render();
     try {
-      const next = await fetchJSON(`${apiOrigin}/api/desk-news${force?'?refresh=1':''}`, id);
+      const result = await fetchJSON(`${apiOrigin}/api/desk-news${force?'?refresh=1':''}`, id);
       if (!currentRequest(id)) return;
+      const next = result.payload;
       // A failed upstream category must not replace a successfully fetched list with an empty one.
       next.categories = next.categories.map(category => {
-        const previous = data?.categories.find(item => item.id === category.id);
+        const previous = usable(data?.categories.find(item => item.id === category.id));
         return !category.items.length && category.status !== 'live' && previous?.items.length
           ? { ...previous, status: 'stale' } : category;
       });
-      data = next; lastFetched = Date.now(); snapshot = false; networkError = false;
+      data = next; snapshot = false; networkError = false; retryAfter = result.retryAfter;
+      if (retryAfter) retryTimer = setTimeout(() => {
+        retryTimer = null;
+        if (currentRequest(id)) void refresh({force:true});
+      }, (retryAfter + 1) * 1000);
     } catch {
       if (!currentRequest(id)) return;
       networkError = true;
@@ -183,21 +199,27 @@ export function initDeskNews({ mount, panels, focusQuad, apiBase = '' }) {
         try {
           const saved = await fetchJSON('./data/desk-news.json', id);
           if (!currentRequest(id)) return;
-          data = saved; snapshot = true;
+          data = saved.payload; snapshot = true;
         } catch { /* The visible reader reports that no source is available. */ }
       }
     } finally { if (id === requestId) { pending = false; if (visible()) render(); } }
   }
   function stop() {
     clearInterval(interval); interval = null;
+    clearTimeout(retryTimer); retryTimer = null; retryAfter = 0;
     requestId++; controller?.abort(); controller = null; pending = false;
   }
   function resume() {
     if (!visible()) return;
     render();
-    if (!interval) interval = setInterval(() => void refresh(), 21600000);
-    const stale = snapshot || networkError || data?.categories.some(category => category.status !== 'live');
-    if (!data || stale || Date.now() - lastFetched >= 21600000) void refresh();
+    if (!interval) interval = setInterval(() => {
+      const stale = snapshot || networkError || data?.categories.some(category => category.status !== 'live'
+        || Date.now() - Date.parse(category.updatedAt) >= (category.id === 'weibo' ? 7200000 : 21600000));
+      if (stale && !retryTimer) void refresh();
+    }, 60000);
+    // Opening the reader (or returning to its browser tab) always checks upstream.
+    // The API still coalesces requests and bounds repeated clicks to one per minute.
+    void refresh({force:true});
   }
   const panel = panels.bindPanel({ id: 'news', label: '新闻', dialog, trigger: readButton, quad: focusQuad,
     onOpen() { opened = true; resume(); },

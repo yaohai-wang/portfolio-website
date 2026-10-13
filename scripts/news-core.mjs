@@ -11,9 +11,13 @@ const google = (q, language = 'en-US', country = 'US', edition = 'US:en') => {
 
 export const NEWS_CATEGORIES = [
   {id: 'world-ai', label: '世界 AI', topic: 'ai', maxAgeHours: 72, sourceUrl: 'https://news.google.com/search?q=artificial%20intelligence', feeds: [
+    {name: 'TechCrunch', url: 'https://techcrunch.com/category/artificial-intelligence/feed/'},
+    {name: 'The Verge', url: 'https://www.theverge.com/rss/ai-artificial-intelligence/index.xml'},
     {name: 'Google News', url: google('("artificial intelligence" OR "AI" OR OpenAI OR Anthropic) (site:reuters.com OR site:apnews.com OR site:theverge.com OR site:techcrunch.com OR site:bbc.com OR site:ft.com OR site:arstechnica.com) when:2d')},
   ]},
   {id: 'china-ai', label: '中国 AI', topic: 'ai', maxAgeHours: 72, sourceUrl: 'https://news.google.com/search?q=中国%20人工智能', feeds: [
+    {name: '量子位', url: 'https://www.qbitai.com/feed', chinaOnly: true},
+    {name: 'IT之家', url: 'https://www.ithome.com/rss/', chinaOnly: true},
     {name: 'Google 新闻', url: google('(人工智能 OR 大模型 OR DeepSeek OR 智谱 OR 通义 OR 豆包 OR 文心) 中国 when:2d', 'zh-CN', 'CN', 'CN:zh-Hans')},
   ]},
   {id: 'architecture', label: '建筑', maxAgeHours: 168, sourceUrl: 'https://www.archdaily.com/', feeds: [
@@ -23,14 +27,23 @@ export const NEWS_CATEGORIES = [
   {id: 'weibo', label: '微博热点', mode: 'weibo', maxAgeHours: 2, sourceUrl: 'https://s.weibo.com/top/summary?cate=realtimehot', feeds: [
     {name: '微博热搜', url: 'https://weibo.com/ajax/side/hotSearch'},
   ], fallbacks: [
-    {name: '微博热搜 · 60s 聚合', url: 'https://60s.viki.moe/v2/weibo', kind: '60s', attributionUrl: 'https://github.com/vikiboss/60s'},
+    // Public instances listed by the upstream maintainer; the demo host challenges server requests.
+    {name: '微博热搜 · 60s / Crystelf', url: 'https://60s.crystelf.top/v2/weibo', kind: '60s', attributionUrl: 'https://docs.60s-api.viki.moe/7306811m0'},
+    {name: '微博热搜 · 60s / 烟雨', url: 'https://api.elysiayanyu.top/v2/weibo', kind: '60s', attributionUrl: 'https://docs.60s-api.viki.moe/7306811m0'},
   ]},
   {id: 'japan', label: '日本', maxAgeHours: 72, sourceUrl: 'https://news.web.nhk/newsweb/', feeds: [
+    {name: '朝日新聞', url: 'https://www.asahi.com/rss/asahi/newsheadlines.rdf'},
     {name: 'NHK · 社会', url: 'https://news.web.nhk/n-data/conf/na/rss/cat1.xml'},
     {name: 'NHK · 政治', url: 'https://news.web.nhk/n-data/conf/na/rss/cat4.xml'},
     {name: 'NHK · 経済', url: 'https://news.web.nhk/n-data/conf/na/rss/cat5.xml'},
   ]},
 ];
+
+// A Chinese-language technology feed is not necessarily about China's AI industry.
+export function isChinaAiHeadline(title) {
+  return /中国|国内|国产|北京|上海|深圳|杭州|华为|阿里|腾讯|百度|字节|小米|科大讯飞|商汤|旷视|智谱|通义|千问|豆包|文心|混元|阶跃|月之暗面|百川|MiniMax|DeepSeek|Qwen|Kimi|GLM|盘古|昇腾|寒武纪|摩尔线程|沐曦|壁仞/iu.test(title);
+}
+export const newsRetentionMs = category => (category.mode === 'weibo' || category.id === 'weibo' ? 2 * HOUR : 7 * 24 * HOUR);
 
 // Node supplies its existing SHA-256 IDs; Workers use the canonical URL as a stable ID.
 export function createNewsParsers({itemId = value => value, maxFeedItems = Infinity, maxWeiboItems = Infinity} = {}) {

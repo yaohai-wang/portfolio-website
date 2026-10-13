@@ -16,7 +16,7 @@ const weather = now => ({
   daily: {time: [tokyoDate(now)], temperature_2m_max: [25], temperature_2m_min: [17]},
   hourly: {time: [rawTokyoTime(now + 3600000)], temperature_2m: [24]},
 });
-const rss = (url, now) => `<rss><channel><item><title>AI update ${new URL(url).pathname}</title><link>https://example.org/${encodeURIComponent(url)}</link><pubDate>${new Date(now).toUTCString()}</pubDate></item></channel></rss>`;
+const rss = (url, now) => `<rss><channel><item><title>中国 AI update ${new URL(url).pathname}</title><link>https://example.org/${encodeURIComponent(url)}</link><pubDate>${new Date(now).toUTCString()}</pubDate></item></channel></rss>`;
 function fakeCache(clock) {
   const entries = new Map();
   return {
@@ -40,7 +40,7 @@ function fixture() {
     if (fail(url)) throw new Error('offline');
     if (url === OPEN_METEO_URL) return Response.json(weather(now));
     if (url.includes('weibo.com/ajax')) return Response.json({data: {realtime: Array.from({length: 10}, (_, i) => ({word: `话题${i}`}))}});
-    if (url.includes('60s.viki.moe')) return Response.json({code: 200, data: Array.from({length: 10}, (_, i) => ({title: `聚合话题${i}`, link: `https://s.weibo.com/weibo?q=${i}`}))});
+    if (NEWS_CATEGORIES.find(category => category.id === 'weibo').fallbacks.some(source => source.url === url)) return Response.json({code: 200, data: Array.from({length: 10}, (_, i) => ({title: `聚合话题${i}`, link: `https://s.weibo.com/weibo?q=${i}`}))});
     return new Response(rss(url, now));
   };
   const clock = () => now, cache = fakeCache(clock);
@@ -62,19 +62,22 @@ test('public routes preserve CORS allowlist, reject writes, and never invoke AI 
   assert.equal((await response.json()).status, 'live');
 });
 
-test('news cache coalesces cold requests and survives isolate replacement for six hours', async () => {
+test('news cache coalesces cold requests; Weibo expires at two hours while articles remain fresh for six', async () => {
   const f = fixture(), get = f.handler();
   const [first, concurrent] = await Promise.all([get(request('news')), get(request('news'))]);
   const data = await first.json(), count = f.calls.length;
   assert.equal(data.categories.length, 5); assert.ok(data.categories.every(category => category.status === 'live'));
-  assert.equal(first.headers.get('Cache-Control'), 'public, max-age=21600');
+  assert.equal(first.headers.get('Cache-Control'), 'public, max-age=7200');
   assert.equal(concurrent.headers.get('X-Desk-Cache'), 'COALESCED');
   assert.equal(count, NEWS_CATEGORIES.flatMap(category => category.feeds).length);
-  f.setNow(initial + 21600000 - 1);
+  f.setNow(initial + 7200000 - 1);
   const hit = await f.handler()(request('news'));
   assert.equal(hit.headers.get('X-Desk-Cache'), 'HIT'); assert.equal(f.calls.length, count);
+  f.setNow(initial + 7200000);
+  await f.handler()(request('news')); assert.equal(f.calls.length, count + 1);
+  assert.ok(f.calls.at(-1).includes('weibo.com/ajax'));
   f.setNow(initial + 21600000);
-  await f.handler()(request('news')); assert.equal(f.calls.length, count * 2);
+  await f.handler()(request('news')); assert.equal(f.calls.length, count * 2 + 1);
 });
 
 test('manual refresh is bounded once per minute even across isolates and arbitrary query strings', async () => {
@@ -87,6 +90,21 @@ test('manual refresh is bounded once per minute even across isolates and arbitra
   f.setNow(initial + 60000);
   await f.handler()(request('news', '?refresh=1')); assert.equal(f.calls.length, count * 2);
   assert.ok([...f.cache.entries.keys()].every(url => !url.includes('?')));
+});
+
+test('reopening news bypasses the six-hour cache and exposes refresh cooldown to the website', async () => {
+  const f = fixture(), worker = createWorker({dataHandler: f.handler()});
+  const env = {ALLOWED_ORIGINS: 'https://portfolio.example'};
+  const open = () => worker.fetch(request('news', '?refresh=1', {headers: {Origin: 'https://portfolio.example'}}), env);
+  const first = await (await open()).json(), count = f.calls.length;
+  f.setNow(initial + 60000);
+  const refreshed = await (await open()).json();
+  assert.equal(f.calls.length, count * 2);
+  assert.ok(refreshed.categories.every(category => category.updatedAt === new Date(initial + 60000).toISOString()));
+  assert.notEqual(refreshed.generatedAt, first.generatedAt);
+  const cooldown = await open();
+  assert.equal(cooldown.headers.get('Retry-After'), '60');
+  assert.match(cooldown.headers.get('Access-Control-Expose-Headers'), /Retry-After/);
 });
 
 test('failed news category retains its original items and success timestamp, then retries alone after 60s', async () => {
@@ -111,11 +129,46 @@ test('Weibo aggregate retains attribution, and first-run total failures invent n
   const f = fixture(); f.setFailure(url => url.includes('weibo.com/ajax'));
   const data = await (await f.handler()(request('news'))).json();
   const weibo = data.categories.find(category => category.id === 'weibo');
-  assert.equal(weibo.aggregated, true); assert.equal(weibo.dataSourceUrl, 'https://github.com/vikiboss/60s');
+  assert.equal(weibo.aggregated, true); assert.equal(weibo.dataSourceUrl, 'https://docs.60s-api.viki.moe/7306811m0');
   assert.ok(weibo.items.every(item => item.observedAt && !item.publishedAt));
   const offline = fixture(); offline.setFailure(() => true);
   const empty = await (await offline.handler()(request('news'))).json();
   assert.ok(empty.categories.every(category => category.status === 'unavailable' && category.updatedAt === null && category.items.length === 0));
+});
+
+test('independent AI, Japan and Weibo sources survive failures of the original providers', async () => {
+  const f = fixture();
+  f.setFailure(url => /news\.google\.com|news\.web\.nhk|weibo\.com\/ajax|60s\.crystelf/.test(url));
+  const data = await (await f.handler()(request('news', '?refresh=1'))).json();
+  assert.ok(data.categories.every(category => category.status === 'live' && category.items.length));
+  assert.ok(data.categories.find(category => category.id === 'world-ai').sources.some(source => source.name === 'Google News' && source.status === 'failed'));
+  assert.match(data.categories.find(category => category.id === 'weibo').dataSource, /烟雨/);
+  assert.ok(data.categories.find(category => category.id === 'japan').items.every(item => item.source === '朝日新聞'));
+});
+
+test('Worker bounds pending upstream reads and releases every slot on source errors', async () => {
+  const f = fixture(); let active = 0, peak = 0;
+  const fetcher = async url => {
+    active++; peak = Math.max(peak, active);
+    await new Promise(resolve => setTimeout(resolve, 5));
+    active--;
+    if (url.includes('google.com')) throw new Error('source failed');
+    return f.fetcher(url);
+  };
+  const get = createDeskDataHandler({fetcher,clock:f.clock,cache:f.cache});
+  const result = await (await get(request('news'))).json();
+  assert.ok(peak <= 4); assert.equal(active, 0);
+  assert.ok(result.categories.every(category => category.status === 'live'));
+});
+
+test('expired Weibo seed cannot return yesterday’s ranking after all live sources fail', async () => {
+  const f = fixture(), seed = await (await f.handler()(request('news'))).json();
+  const time = initial + 7200000;
+  const get = createDeskDataHandler({newsSeed:seed, clock:()=>time, cache:fakeCache(()=>time), fetcher:async()=>{throw new Error('offline');}});
+  const data = await (await get(request('news'))).json();
+  const weibo = data.categories.find(category => category.id === 'weibo');
+  assert.equal(weibo.status, 'unavailable'); assert.deepEqual(weibo.items, []);
+  assert.ok(data.categories.filter(category => category.id !== 'weibo').every(category => category.status === 'stale'));
 });
 
 test('weather caches thirty minutes, preserves stale values and retries failures after 60s', async () => {
@@ -189,7 +242,7 @@ test('verified bundled seed remains stale with original timestamps after a real 
     data: {...seed, categories: seed.categories.map(category => ({...category, status: 'unavailable', updatedAt: null, items: []}))}}, {headers: {'Cache-Control': 'public,max-age=60'}}));
   const get = createDeskDataHandler({clock: () => instant, cache, newsSeed: seed, fetcher: async () => {calls++; throw new Error('upstream unavailable');}});
   const result = await get(request('news')), data = await result.json();
-  assert.equal(result.headers.get('X-Desk-Cache'), 'REFRESH'); assert.equal(calls, 9);
+  assert.equal(result.headers.get('X-Desk-Cache'), 'REFRESH'); assert.equal(calls, NEWS_CATEGORIES.flatMap(category => [...category.feeds, ...(category.fallbacks || [])]).length);
   data.categories.forEach((category, index) => {
     assert.equal(category.status, 'stale'); assert.equal(category.updatedAt, seed.categories[index].updatedAt);
     assert.deepEqual(category.items, seed.categories[index].items);
@@ -209,7 +262,9 @@ test('seed rejects unsafe or future snapshots, and seven-day-old cached articles
   const get = createDeskDataHandler({clock: () => now, cache: fakeCache(() => now), newsSeed: seed, fetcher: async () => {throw new Error('offline');}});
   const before = await get(request('news'));
   assert.equal(before.headers.get('Cache-Control'), 'public, max-age=1');
-  assert.ok((await before.json()).categories.every(category => category.status === 'stale'));
+  const beforeData = await before.json();
+  assert.ok(beforeData.categories.filter(category => category.id !== 'weibo').every(category => category.status === 'stale'));
+  assert.equal(beforeData.categories.find(category => category.id === 'weibo').status, 'unavailable');
   now += 1000;
   const after = await (await get(request('news'))).json();
   assert.ok(after.categories.every(category => category.status === 'unavailable' && category.updatedAt === null && category.items.length === 0));

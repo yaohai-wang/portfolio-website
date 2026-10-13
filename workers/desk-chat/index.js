@@ -36,6 +36,7 @@ export function createWorker({dataHandler=handleDeskDataRequest}={}) { return {
       try {
         const response=await dataHandler(request),headers=new Headers(response.headers);
         for(const [key,value]of Object.entries(cors))if(key!=='Cache-Control'||!headers.has(key))headers.set(key,value);
+        headers.set('Access-Control-Expose-Headers','Retry-After, X-Desk-Cache');
         return new Response(response.body,{status:response.status,headers});
       }catch{return reply({error:'data_unavailable'},503,cors);}
     }
