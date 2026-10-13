@@ -1,10 +1,27 @@
-import {NEWS_CATEGORIES, REFRESH_INTERVAL_SECONDS, createNewsParsers, fetchFeedText} from '../../scripts/news-core.mjs';
+import {NEWS_CATEGORIES, REFRESH_INTERVAL_SECONDS, createNewsParsers, fetchFeedText, isChinaAiHeadline, newsRetentionMs} from '../../scripts/news-core.mjs';
 import {TOKYO, SOURCE, UNITS, MODEL_NOTE, WEATHER_REFRESH_INTERVAL_SECONDS, tokyoDate, normalizeWeather, fetchTokyoWeather} from '../../scripts/weather-core.mjs';
 import bundledNewsSeed from '../../dist/data/desk-news.json' with {type: 'json'};
 
 // Bound per-source parsing work for the Free plan; retain feed order before ranking.
 const {parseFeed, parseWeibo, parseWeiboAggregation, selectNews, isAiHeadline, safeNewsUrl} = createNewsParsers({maxFeedItems: 60, maxWeiboItems: 100});
 const MAX_WORKER_FEED_BYTES = 1024 * 1024;
+// Workers permit six connections waiting for headers. Leave room for redirects,
+// weather and cache reads; hold each slot until the response body is consumed.
+let activeFeeds = 0;
+const waitingFeeds = [];
+async function readFeed(url, fetcher, deadline) {
+  if (activeFeeds >= 4) await new Promise(resolve => waitingFeeds.push(resolve));
+  else activeFeeds++;
+  try {
+    const remaining = deadline - Date.now();
+    if (remaining <= 0) throw new Error('本次新闻更新已超时');
+    return await fetchFeedText(url, {fetcher, timeoutMs:Math.min(6000, remaining), maxBytes:MAX_WORKER_FEED_BYTES});
+  }
+  finally {
+    if (waitingFeeds.length) waitingFeeds.shift()();
+    else activeFeeds--;
+  }
+}
 export const DATA_PATHS = new Set(['/api/desk-news', '/api/desk-weather']);
 export const FAILED_RETRY_SECONDS = 60;
 export const MANUAL_REFRESH_SECONDS = 60;
@@ -24,7 +41,7 @@ export function validateNewsSeed(snapshot, now = Date.now()) {
     if (!Array.isArray(category.items) || category.items.length > 10
       || category.items.some(item => !item || typeof item.title !== 'string' || !item.title.trim() || item.title.length > 500
         || typeof item.source !== 'string' || !item.source.trim() || !safeNewsUrl(item.url))) return null;
-    const usable = category.items.length > 0 && Number.isFinite(updated) && updated <= now + 600000 && now - updated < RETAIN_SECONDS * 1000;
+    const usable = category.items.length > 0 && Number.isFinite(updated) && updated <= now + 600000 && now - updated < newsRetentionMs(definition);
     categories.push({...structuredClone(category), label: definition.label, sourceUrl: definition.sourceUrl,
       status: usable ? 'stale' : 'unavailable', updatedAt: usable ? category.updatedAt : null, items: usable ? structuredClone(category.items) : []});
   }
@@ -33,29 +50,36 @@ export function validateNewsSeed(snapshot, now = Date.now()) {
 
 async function refreshNews(previous, {now, fetcher, force}) {
   const checkedAt = new Date(now).toISOString();
+  const deadline = Date.now() + 24000;
   const categories = await Promise.all(NEWS_CATEGORIES.map(async category => {
     const candidate = previous?.categories.find(item => item.id === category.id);
-    const old = candidate && now - Date.parse(candidate.updatedAt) < RETAIN_SECONDS * 1000 ? candidate : null;
+    const old = candidate && now - Date.parse(candidate.updatedAt) < newsRetentionMs(category) ? candidate : null;
     // A failing category retries sooner without re-requesting successful sources.
     if (!force && old?.status === 'live' && now - Date.parse(old.updatedAt) < REFRESH_INTERVAL_SECONDS * 1000) return old;
     const responses = await Promise.allSettled(category.feeds.map(async source => {
-      const text = await fetchFeedText(source.url, {fetcher, maxBytes: MAX_WORKER_FEED_BYTES});
-      return category.mode === 'weibo' ? parseWeibo(text) : parseFeed(text, source.name);
+      const text = await readFeed(source.url, fetcher, deadline);
+      const parsed = category.mode === 'weibo' ? parseWeibo(text) : parseFeed(text, source.name);
+      return source.chinaOnly ? parsed.filter(item => isChinaAiHeadline(item.title)) : parsed;
     }));
     const candidates = responses.filter(result => result.status === 'fulfilled').flatMap(result => result.value);
     const relevant = category.topic === 'ai' ? candidates.filter(item => isAiHeadline(item.title)) : candidates;
     let items = selectNews(relevant, {now, maxAgeHours: category.maxAgeHours, ranked: category.mode === 'weibo'});
+    const sources = category.feeds.map((source, index) => ({name: source.name,
+      status: responses[index].status === 'fulfilled' ? 'ok' : 'failed',
+      ...(responses[index].status === 'rejected' ? {error: responses[index].reason?.message || '读取失败'} : {}),
+    }));
     let aggregation;
     if (category.mode === 'weibo' && items.length < 10) {
       for (const source of category.fallbacks ?? []) {
         try {
-          const alternate = selectNews(parseWeiboAggregation(await fetchFeedText(source.url, {fetcher, maxBytes: MAX_WORKER_FEED_BYTES}), source, checkedAt), {ranked: true, now});
+          const alternate = selectNews(parseWeiboAggregation(await readFeed(source.url, fetcher, deadline), source, checkedAt), {ranked: true, now});
+          sources.push({name:source.name, status:alternate.length ? 'ok' : 'empty'});
           if (alternate.length > items.length) { items = alternate; aggregation = source; }
           if (items.length === 10) break;
-        } catch { /* Keep the direct board or previous verified category. */ }
+        } catch (error) { sources.push({name:source.name, status:'failed', error:error.message}); }
       }
     }
-    const base = {id: category.id, label: category.label, sourceUrl: category.sourceUrl, checkedAt, expectedCount: 10};
+    const base = {id: category.id, label: category.label, sourceUrl: category.sourceUrl, checkedAt, expectedCount: 10, sources};
     if (items.length) {
       const result = {...base, updatedAt: checkedAt, status: 'live', items};
       if (items.length < 10) result.note = `当前读取的来源内容中，最近 ${category.maxAgeHours} 小时内有 ${items.length} 条${category.topic === 'ai' ? '明确与 AI 相关的新闻' : '新闻'}，未以旧闻或无关内容补足。`;
@@ -101,8 +125,8 @@ function validEnvelope(value, kind, now) {
 
 function nextRefresh(data, kind, now) {
   if (kind === 'news') return Math.min(...data.categories.map(category => category.status === 'live'
-    ? Date.parse(category.updatedAt) + REFRESH_INTERVAL_SECONDS * 1000
-    : Math.min(now + FAILED_RETRY_SECONDS * 1000, category.items.length ? Date.parse(category.updatedAt) + RETAIN_SECONDS * 1000 : Infinity)));
+    ? Date.parse(category.updatedAt) + Math.min(REFRESH_INTERVAL_SECONDS * 1000, newsRetentionMs(category))
+    : Math.min(now + FAILED_RETRY_SECONDS * 1000, category.items.length ? Date.parse(category.updatedAt) + newsRetentionMs(category) : Infinity)));
   if (data.status !== 'live') return now + FAILED_RETRY_SECONDS * 1000;
   const nextMidnight = Date.parse(`${tokyoDate(now)}T00:00:00+09:00`) + 86400000;
   return Math.min(now + WEATHER_REFRESH_INTERVAL_SECONDS * 1000, nextMidnight);
@@ -112,8 +136,8 @@ function nextRefresh(data, kind, now) {
 export function createDeskDataHandler({fetcher = fetch, clock = Date.now, cache: suppliedCache, newsSeed = bundledNewsSeed} = {}) {
   const memory = new Map(), pending = new Map();
   function cache() { return suppliedCache ?? globalThis.caches?.default; }
-  // News v2 intentionally cold-starts deployments that previously cached empty categories.
-  function key(origin, kind, lane) { return new Request(`${origin}/__desk-data-${kind === 'news' ? 'v2' : 'v1'}/${kind}/${lane}`); }
+  // Source changes and shorter Weibo retention must not reuse old six-hour envelopes.
+  function key(origin, kind, lane) { return new Request(`${origin}/__desk-data-${kind === 'news' ? 'v3' : 'v1'}/${kind}/${lane}`); }
   async function readCached(origin, kind) {
     const candidates = [memory.get(`${origin}/${kind}`)];
     if (cache()) {

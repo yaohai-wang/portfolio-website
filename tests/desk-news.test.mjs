@@ -4,10 +4,19 @@ import {mkdtemp, readFile, writeFile, rename, stat, utimes, rm} from 'node:fs/pr
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {parseFeed, parseWeibo, parseWeiboAggregation, selectNews, safeNewsUrl, fetchFeedText, createNewsService, isAiHeadline, REFRESH_INTERVAL_SECONDS} from '../scripts/news-service.mjs';
+import {isChinaAiHeadline} from '../scripts/news-core.mjs';
 
 const now = Date.parse('2026-10-11T06:00:00Z');
 const rss = (title = 'AI news', link = 'https://example.org/story', date = 'Sun, 11 Oct 2026 05:00:00 GMT') => `<?xml version="1.0"?><rss><channel><item><title><![CDATA[${title}]]></title><link>${link}</link><pubDate>${date}</pubDate><source>News &amp; Research</source></item></channel></rss>`;
 const config = [{id: 'world-ai', label: '世界 AI', maxAgeHours: 72, sourceUrl: 'https://example.org', feeds: [{name: 'Example', url: 'https://example.org/feed'}]}];
+
+test('Chinese fallback feeds require both an AI headline and a domestic subject', async () => {
+  assert.equal(isChinaAiHeadline('OpenAI 发布新产品'), false);
+  const category = {...config[0], id:'china-ai', topic:'ai', feeds:[{name:'国内科技源',url:'https://example.org/feed',chinaOnly:true}]};
+  const xml = `<rss><channel>${['DeepSeek 发布 AI 模型','OpenAI 发布 AI 模型','华为发布新耳机'].map((title,i)=>`<item><title>${title}</title><link>https://example.org/${i}</link><pubDate>${new Date(now).toUTCString()}</pubDate></item>`).join('')}</channel></rss>`;
+  const get = createNewsService({categories:[category],snapshotPath:null,clock:()=>now,fetcher:async()=>new Response(xml)});
+  assert.deepEqual((await get()).categories[0].items.map(item=>item.title), ['DeepSeek 发布 AI 模型']);
+});
 
 test('RSS preserves multilingual text and publication times, decodes source and strips HTML', () => {
   const items = parseFeed(rss('AI &amp; 建筑 &#x65B0;&#38395; <b>today</b> - News &amp; Research'));
@@ -72,12 +81,16 @@ test('Weibo uses the verified public aggregate after direct failure, preserves 1
   assert.equal(good.categories[0].aggregated, true);
   assert.equal(good.categories[0].items.length, 10);
   assert.deepEqual(good.categories[0].items.map(item => item.rank), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-  failAll = true; time += REFRESH_INTERVAL_SECONDS * 1000 + 1;
-  const stale = await get();
+  failAll = true; time += 60001;
+  const stale = await get({force:true});
   assert.equal(stale.categories[0].status, 'stale');
   assert.equal(stale.categories[0].updatedAt, good.categories[0].updatedAt);
   assert.equal(stale.categories[0].dataSource, aggregationSource.name);
   assert.deepEqual(stale.categories[0].items, good.categories[0].items);
+  time = now + 2 * 3600000;
+  const expired = await get();
+  assert.equal(expired.categories[0].status, 'unavailable');
+  assert.deepEqual(expired.categories[0].items, []);
 });
 
 test('Weibo never requests aggregation when the direct source already supplies ten entries', async () => {

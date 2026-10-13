@@ -51,10 +51,12 @@ const server=http.createServer(async(req,res)=>{
       res.end(req.method==='HEAD'?undefined:JSON.stringify(data));return;
     }
     if(url.pathname==='/api/desk-news'){
-      const force=url.searchParams.get('refresh')==='1'&&Date.now()-lastManualRefresh>30000;
+      const requested=url.searchParams.get('refresh')==='1';
+      const cooldown=requested?Math.max(0,Math.ceil((lastManualRefresh+60000-Date.now())/1000)):0;
+      const force=requested&&cooldown===0;
       if(force)lastManualRefresh=Date.now();
       const data=await getDeskNews({force});
-      res.writeHead(200,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
+      res.writeHead(200,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...(cooldown?{'Retry-After':String(cooldown)}:{})});
       res.end(req.method==='HEAD'?undefined:JSON.stringify(data));return;
     }
     const pathname=decodeURIComponent(url.pathname);

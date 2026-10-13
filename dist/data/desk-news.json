@@ -1,85 +1,99 @@
 {
-  "generatedAt": "2026-10-12T02:03:40.202Z",
+  "generatedAt": "2026-10-13T02:03:50.101Z",
   "refreshIntervalSeconds": 21600,
   "categories": [
     {
       "id": "world-ai",
       "label": "世界 AI",
       "sourceUrl": "https://news.google.com/search?q=artificial%20intelligence",
-      "checkedAt": "2026-10-12T02:03:40.202Z",
+      "checkedAt": "2026-10-13T02:03:50.101Z",
       "expectedCount": 10,
-      "updatedAt": "2026-10-12T02:03:40.202Z",
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "status": "ok"
+        },
+        {
+          "name": "The Verge",
+          "status": "ok"
+        },
+        {
+          "name": "Google News",
+          "status": "ok"
+        }
+      ],
+      "updatedAt": "2026-10-13T02:03:50.101Z",
       "status": "live",
       "items": [
         {
-          "id": "a1d7ec283a6e568e",
-          "title": "US reverses course on Britain's testing of AI models, Telegraph says",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPRDJvZUFPb2dwVWRONzFpd2RZLVJuLWJSeE1QRHNrYjhTX3l5eGxRaFowem4zUy1heUFEdFBEWHFvaFliWG5lREtrUV9Ob0l0dVpQWDRLLVhQWHFFR3JMbFA2dHE3S1M4NWVjZm51NldZOEFPanJBcHpnZjUzd2ZGQWVmRmFzZkE1WTVPSUIwaEJia2VaNmhuRXZMclFZRzlJcE1XVW9YaFZQVmtzTVR0a3hsZw?oc=5",
+          "id": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQOUJzWDBxTFE4NlN1aVdfYW5aMU9kS1BXTXdsOGd4WHRnR1BYcHZ0ZVlKSkRhMi1rWDYzSHExOW93R3Y5ejZqVnVCRzVSczJRZ1RtMG90WU5XSHJsaHJYSmdDdDZIdlFUbzd3a0FXTTBQQmJESHNJbl9fUGhQMndHUTlDSkhYZklNUmdjcGJJSHo1bkV3SEZjNjItcVBnX2ttY3NpOEhINmFCZFU?oc=5",
+          "title": "COMMENTARY: Wall Street’s AI bet is now too big to hit",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQOUJzWDBxTFE4NlN1aVdfYW5aMU9kS1BXTXdsOGd4WHRnR1BYcHZ0ZVlKSkRhMi1rWDYzSHExOW93R3Y5ejZqVnVCRzVSczJRZ1RtMG90WU5XSHJsaHJYSmdDdDZIdlFUbzd3a0FXTTBQQmJESHNJbl9fUGhQMndHUTlDSkhYZklNUmdjcGJJSHo1bkV3SEZjNjItcVBnX2ttY3NpOEhINmFCZFU?oc=5",
           "source": "Reuters",
-          "publishedAt": "2026-10-11T23:48:00.000Z"
+          "publishedAt": "2026-10-12T23:30:24.000Z"
         },
         {
-          "id": "2eb40b93ab981f7d",
-          "title": "AI is less regulated than milk, says Microsoft president",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBWblVtb0hnbURUVU1uMXNTMmFyUmxwUGNETm1ZUmpGRVJmcVdUVVlzT2N4LUFzbVRkLVVtR1VvWURJc3NYRkhoY0Q4UDRGTm9sZWxhUVJvMThuWTQ?oc=5",
-          "source": "BBC",
-          "publishedAt": "2026-10-11T23:07:35.000Z"
-        },
-        {
-          "id": "c766262ef598ae7c",
-          "title": "Amazon in talks to buy AI startup Decart for around $7 billion, WSJ reports",
-          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOSTR0SUxydGYzRDJmaGtaWkRTYkkybS1GWlRkZFFnMjVXRFlZX0hHMUtVdFdIN0ZyQk0wMk1LNFhaUml3Y3FlRUV6SWFxVk9UUFg3MTUzelJtZU8tdjVpREpVS0owdkt2aVJhMUVObjg1TlRTREtZQzBINHJTTFloWDNBQTFCVl9yOE9HNXhBazJWMElncnlIZWNPdG5IY25ObFg0SGswNks5MkF0ODM4bEVRWkhjS3ZqcXVuWlVnamU0dw?oc=5",
+          "id": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOMmRmTUZIcS1ONUNFNXdMc1diXzFXWVROYS1neVN1WllUWXhlVnhENGNmeU0yZ3hCR1U0NXRkUkNjb3BIdzRMWVlTZ1JmQ2x2U3ZKajZNMTBCMDZOalVraDB2UVJROTlVa2E4R0JtcDlaM0w0aWNUMElzTDhmZEpHUUd0cXBLcHpvMFZTZ1FFUVlZTDZNOFhySTZTUVpxeUVwaVVLUEhyQ2xPcWlMWjdCQy12cUN6b0pyUThoSw?oc=5",
+          "title": "NYT, Economist among publishers joining coalition to curb unpaid AI use",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOMmRmTUZIcS1ONUNFNXdMc1diXzFXWVROYS1neVN1WllUWXhlVnhENGNmeU0yZ3hCR1U0NXRkUkNjb3BIdzRMWVlTZ1JmQ2x2U3ZKajZNMTBCMDZOalVraDB2UVJROTlVa2E4R0JtcDlaM0w0aWNUMElzTDhmZEpHUUd0cXBLcHpvMFZTZ1FFUVlZTDZNOFhySTZTUVpxeUVwaVVLUEhyQ2xPcWlMWjdCQy12cUN6b0pyUThoSw?oc=5",
           "source": "Reuters",
-          "publishedAt": "2026-10-11T21:46:14.000Z"
+          "publishedAt": "2026-10-12T23:07:43.000Z"
         },
         {
-          "id": "396702493ca7154b",
-          "title": "Silicon Valley is falling in line with Trump’s attempt to rename AI",
-          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPSFI5aTdXbnUyZ19zc2RLZ1ZZZi1pcVhYRlJSR0tXZU9RaUZSYVRxM0JnY0E1YU5hYXFYS1NLRTRpNmRITFE3N1IzZVZSeFRJbHpxWkU5Tng1TDR6ZjVudm5MMGpQa1ZVbzJobUFhUXRwaENJVmpyR21PYjc3Tl9tc2llWlA4OENESTdHOU52c1lQOEJSMG5GLWFnZGc3TFRFR21iWDRqbHV6YjcxcVBFbi1xWEFVRThxRExTSmY1RUdUX1c5?oc=5",
+          "id": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPczRKbmpHVzZSclpSdGNJQjJCWDZWZlVZaGMzNlJzMDd5T1lOUE5GOXh0VzNGYWVpQkhLUlFPY0haemFWbnNvNDZBS3diWFJxa19jdllPbEMwVU0teDItOGdWYy1zcV9JT2Z6bzdLS3ZYMTBsdnZ1Q1h6dk5iaGZHLXRlSDlEd0FicTQ2b0pKbEtmemd5RThzVXNTZzNSQmJ6Qmc2a0dYdjJkZUtlRW5JN3BtZFFEa3lDYllJWDVB?oc=5",
+          "title": "Kroger plans to eliminate 3,000 corporate roles, memo shows, as it expands AI use",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPczRKbmpHVzZSclpSdGNJQjJCWDZWZlVZaGMzNlJzMDd5T1lOUE5GOXh0VzNGYWVpQkhLUlFPY0haemFWbnNvNDZBS3diWFJxa19jdllPbEMwVU0teDItOGdWYy1zcV9JT2Z6bzdLS3ZYMTBsdnZ1Q1h6dk5iaGZHLXRlSDlEd0FicTQ2b0pKbEtmemd5RThzVXNTZzNSQmJ6Qmc2a0dYdjJkZUtlRW5JN3BtZFFEa3lDYllJWDVB?oc=5",
+          "source": "Reuters",
+          "publishedAt": "2026-10-12T22:41:49.000Z"
+        },
+        {
+          "id": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOb3ZDOS1wQVVMV1hiTHBLM0hqc0p0QzdGRmpESUZxRFpnakNqOWVwTlJGbnRJc2F0WnZoMFl6WXN0eG1feUJSUGQ4VUdPYXJRU3JzMmZ1ZWdnSWdhOXN0Q2l3ZEd4NWhBdDFJc3Fsd0h4NEVpdmVvTHVOUGh0NDdGMjM5bF9NcUdCdEJOY0EwNjBUeWhRZkx5bGVUdVhpQzVEUnc?oc=5",
+          "title": "Epic Games reportedly pivoting to \"AI first\" game development model",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOb3ZDOS1wQVVMV1hiTHBLM0hqc0p0QzdGRmpESUZxRFpnakNqOWVwTlJGbnRJc2F0WnZoMFl6WXN0eG1feUJSUGQ4VUdPYXJRU3JzMmZ1ZWdnSWdhOXN0Q2l3ZEd4NWhBdDFJc3Fsd0h4NEVpdmVvTHVOUGh0NDdGMjM5bF9NcUdCdEJOY0EwNjBUeWhRZkx5bGVUdVhpQzVEUnc?oc=5",
+          "source": "Ars Technica",
+          "publishedAt": "2026-10-12T20:59:50.000Z"
+        },
+        {
+          "id": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPWHVSM1ltUmRIUHVldm04ZU5JX2hLc0lhYjZVaDMzMDlkVkxXNUM3OTFFVU1kdlM1R3BneGN5cXp3Ui1Yc211TFF0VUU3ZlpRWjhBRy0yOGJjdlZxR3FmdmFHdFNMRDM3Rnh3WjJMd0d1MHNINEdvdWpBVEc5TTJNMjk1Xy1JNEY2b1g5RkYzWXYtakQ0SmNnMHdoUlRnbjFMSWVBUm9QaVBXbkFNUVgwSDVLdURleTBwMHc?oc=5",
+          "title": "Microsoft plans huge deployment of its own AI chips, with an eye on saving costs",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPWHVSM1ltUmRIUHVldm04ZU5JX2hLc0lhYjZVaDMzMDlkVkxXNUM3OTFFVU1kdlM1R3BneGN5cXp3Ui1Yc211TFF0VUU3ZlpRWjhBRy0yOGJjdlZxR3FmdmFHdFNMRDM3Rnh3WjJMd0d1MHNINEdvdWpBVEc5TTJNMjk1Xy1JNEY2b1g5RkYzWXYtakQ0SmNnMHdoUlRnbjFMSWVBUm9QaVBXbkFNUVgwSDVLdURleTBwMHc?oc=5",
+          "source": "Reuters",
+          "publishedAt": "2026-10-12T20:22:23.000Z"
+        },
+        {
+          "id": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQd3NjZGpMYnpWV3ZoWUNuOEFsWnROQzNvT3Y0dnRzdWhMLWZKS2NqY09USExBZWZlRFZmWndkM0sxRDlFOTBZQW1yNk5ZSk9jVURtbldzUFU2SFoydGRLaUp5cEZodnFBZHYyRmxsOTJoRnBHUnNQekdEQ1JmRUFlUk9HTy1QTmVWYkZ0ZlF5R2VYYTZhUU1VaEM0cGgxM1p1R3JTd255NDZEQ3Y1b29IQ1RfTW5RU0U?oc=5",
+          "title": "US AI testing agency officials to move to White House, The Information reports",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQd3NjZGpMYnpWV3ZoWUNuOEFsWnROQzNvT3Y0dnRzdWhMLWZKS2NqY09USExBZWZlRFZmWndkM0sxRDlFOTBZQW1yNk5ZSk9jVURtbldzUFU2SFoydGRLaUp5cEZodnFBZHYyRmxsOTJoRnBHUnNQekdEQ1JmRUFlUk9HTy1QTmVWYkZ0ZlF5R2VYYTZhUU1VaEM0cGgxM1p1R3JTd255NDZEQ3Y1b29IQ1RfTW5RU0U?oc=5",
+          "source": "Reuters",
+          "publishedAt": "2026-10-12T20:09:55.000Z"
+        },
+        {
+          "id": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOYWVqemVLdThXMGhqbFNrdkZ1NDUtWjNkdEVfenp5RUp6RXNwNjhlV0JRS3BJcEl0eHl3ZVZBY09HSl80RVV2RHhueXZzTUZQUUlpWnlDVFFTNkZGa1BqQlBxQUl3WlNudDlwNVNFYjVJNFZ1ajRNUUMxODlrWmhTV3Nha3dGQnhSUzNtamNicDR3ekVHRmpRRnZEbDJhV1pHb1Y2TUdac0VtTUE?oc=5",
+          "title": "Meta releases Muse Wonder AI models to challenge Anthropic and OpenAI",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOYWVqemVLdThXMGhqbFNrdkZ1NDUtWjNkdEVfenp5RUp6RXNwNjhlV0JRS3BJcEl0eHl3ZVZBY09HSl80RVV2RHhueXZzTUZQUUlpWnlDVFFTNkZGa1BqQlBxQUl3WlNudDlwNVNFYjVJNFZ1ajRNUUMxODlrWmhTV3Nha3dGQnhSUzNtamNicDR3ekVHRmpRRnZEbDJhV1pHb1Y2TUdac0VtTUE?oc=5",
+          "source": "Reuters",
+          "publishedAt": "2026-10-12T18:32:15.000Z"
+        },
+        {
+          "id": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPSER5ZlJwUTROcmZEaU9pY3l3TVh6ZHpCUFcwTElGR0g2dnBicDItUDdrVTBmZnhKTVdiZGYzUmZrUG1GdEstVi1HNmlQN2Q0RHRtWkNhZFlJb3VuNHVwWUNPQk5QYUsySGdGXzJUQlltTDVhNmF2YU5XUjJuQ0g4QzBSYjdyMnhtSlVFYzM5OGJLbkZuX2Zkd19zVThHMFdMVGtZTk5mV0JsN0VPSFg1OXp3OXczdw?oc=5",
+          "title": "Anthropic’s Claude AI submitted false murder tip to Philadelphia police",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPSER5ZlJwUTROcmZEaU9pY3l3TVh6ZHpCUFcwTElGR0g2dnBicDItUDdrVTBmZnhKTVdiZGYzUmZrUG1GdEstVi1HNmlQN2Q0RHRtWkNhZFlJb3VuNHVwWUNPQk5QYUsySGdGXzJUQlltTDVhNmF2YU5XUjJuQ0g4QzBSYjdyMnhtSlVFYzM5OGJLbkZuX2Zkd19zVThHMFdMVGtZTk5mV0JsN0VPSFg1OXp3OXczdw?oc=5",
+          "source": "Ars Technica",
+          "publishedAt": "2026-10-12T18:21:36.000Z"
+        },
+        {
+          "id": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQMmEtcTdxem5KMG95LXRKM2VIcGF2X3FjLTdCVmNYQzhMODdzQ2plTW5EQ1F4SHZ6RThpUDllZWVpWVVpdmxCODZyMVEybm1oZ3pNX2pOb0VrTzllbXhDTkp0Q1ZmLUhJQklNR0hOUy1mRWlrdGV4cUxkUWthZUVUQkVUZzc?oc=5",
+          "title": "Mark Zuckerberg says Meta has reached AI ‘frontier’",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQMmEtcTdxem5KMG95LXRKM2VIcGF2X3FjLTdCVmNYQzhMODdzQ2plTW5EQ1F4SHZ6RThpUDllZWVpWVVpdmxCODZyMVEybm1oZ3pNX2pOb0VrTzllbXhDTkp0Q1ZmLUhJQklNR0hOUy1mRWlrdGV4cUxkUWthZUVUQkVUZzc?oc=5",
+          "source": "Financial Times",
+          "publishedAt": "2026-10-12T17:00:02.000Z"
+        },
+        {
+          "id": "https://www.theverge.com/ai-artificial-intelligence/1009479/meta-muse-wonder-full-ai-model",
+          "title": "Meta has some Wonder Full new AI models",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1009479/meta-muse-wonder-full-ai-model",
           "source": "The Verge",
-          "publishedAt": "2026-10-11T18:33:56.000Z"
-        },
-        {
-          "id": "74124b529fc04a7a",
-          "title": "Can the AI industry persuade data center opponents by getting rid of NDAs?",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOTmFmVmNpMlFKbmE1cXJrNk5mNmJJcTJ4SVA2UWVWN2hsaGprbFhNcnBvX3prSDgtSTJwZ09hcWVjMXI0dXZUell0aVlmOVBmWGF3WkJkNkxpNF9hTE1ET2gtcEFXeFR4T1JFN1poRHB4bTdEaVBmUnJ3UklBVEZPR3RXSXlvbEd6TFdWaXpYQUxwTlJ5SW5kd1YtNmpFR1F3RzRTUldDVjl4RnE1?oc=5",
-          "source": "TechCrunch",
-          "publishedAt": "2026-10-11T16:52:33.000Z"
-        },
-        {
-          "id": "fd8d489beb11b46a",
-          "title": "Learning to use local AI is exciting, overwhelming, and frustrating",
-          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOVGhTN1BidDkxMEpvNWk1eU42QUREa3pWVXNfRElxZFR1a2g2ZTFibmFVVWJ2WjFTeEhjTmw0Q1hBa01QbE9EUUg4YkZqRVMzTWpXdGhZblZ4MGEzWl83R3VFWF9Ic2ZROVZ6OWNyMUl3aE5kSXNwbGpIRDFNVjltV2MxM1VkNlk0M3cxWTl1UjI5ZnZ2cGU1S2YwakZKNjd5c1FENzRfc0pHWTg2Y2xBd29wcXNlVjdBSDFTUHdoLWN6SlFkUDdKMw?oc=5",
-          "source": "The Verge",
-          "publishedAt": "2026-10-11T11:00:00.000Z"
-        },
-        {
-          "id": "bcea2c73234a3ff7",
-          "title": "Academic publishing is a study in fighting AI slop",
-          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNa1loUkFLcXZIc0lqZlJJWXFQTVRFa1NBdTBGT1poa3l3YS1CU1dTVExkeE5uX0haN3pPUmJlTDNHVkdMMXo0U3RJOVpjUjQ0SjdycThuUnE5S3BBZkxWTE43TDg2a2dFVkE0R3FIbHVNRUhSeDlMRlkxU1N2eXJwWU83MDg?oc=5",
-          "source": "Financial Times",
-          "publishedAt": "2026-10-11T04:04:24.000Z"
-        },
-        {
-          "id": "e5f705685192e78d",
-          "title": "The problem with your AI therapist",
-          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQRHpmWXBXUGZEam1JbGNZTUdtSXpKZ3oyQTM4cjFVel9JZ1h5NkJwbFNWVE9CbXMydmtvcm9iTFFWZ2EwYXVMX1pCTmNma2o1alF3TllVVlNKU0djQWptNVMzWHVOZUxBNUVYOS1JNGFETFNTb0NsZS1Nc0N6MmtsTjEzXzc?oc=5",
-          "source": "Financial Times",
-          "publishedAt": "2026-10-11T04:02:35.000Z"
-        },
-        {
-          "id": "7ada01b50acfaf32",
-          "title": "What if AI prefers CVs written by AI?",
-          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQRFVSRlU0U0tyREYxMmVNUXFlSnMyQ0hQUnVqWkdUOG9oVFkxekdjM1JFamFmSVBjQWRXbF94Ym5tUXRFczdneXQxeHFla2xzSUVpaWhSdEhhdjVzZFROaXdoYnQ4NXJOYUlkUVM2M3RMM0pVLWFjZWhOMlN4QXBjQ0RXMFQ?oc=5",
-          "source": "Financial Times",
-          "publishedAt": "2026-10-11T04:01:45.000Z"
-        },
-        {
-          "id": "a2cf4f0067d925f8",
-          "title": "In Silicon Valley, AI founders cheer Trump’s calls for the industry to police itself on safety",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPX291RmlBcG5lT01mbXhCeFVFUGRkaVppc1FBcjEzU1J4NlVsdng1ZnZTaS04VmFIV2xRNDhzRGY2MVJhMTMzUm50bDRBYVpFSnlNMjE1R2o1Z2cxU1lxeWhiSWhIbjlrbDhQblZ6dmFLVFRhYzlVWDIyY1JoOFhaQXBqaC1xbWdKSy1kWVBGYw?oc=5",
-          "source": "AP News",
-          "publishedAt": "2026-10-11T03:03:00.000Z"
+          "publishedAt": "2026-10-12T17:00:00.000Z"
         }
       ]
     },
@@ -87,80 +101,94 @@
       "id": "china-ai",
       "label": "中国 AI",
       "sourceUrl": "https://news.google.com/search?q=中国%20人工智能",
-      "checkedAt": "2026-10-12T02:03:40.202Z",
+      "checkedAt": "2026-10-13T02:03:50.101Z",
       "expectedCount": 10,
-      "updatedAt": "2026-10-12T02:03:40.202Z",
+      "sources": [
+        {
+          "name": "量子位",
+          "status": "ok"
+        },
+        {
+          "name": "IT之家",
+          "status": "ok"
+        },
+        {
+          "name": "Google 新闻",
+          "status": "ok"
+        }
+      ],
+      "updatedAt": "2026-10-13T02:03:50.101Z",
       "status": "live",
       "items": [
         {
-          "id": "cab3f929ccbead34",
-          "title": "CCIR 2026专题论坛｜大模型赋能机器人感知与操作论坛议程揭晓！",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQV1gyR2JmMWRnRjNJeERYTXhxSTBZLXQ0U2Vwb0gtVFpDZVBOUzJXc2tTdURLODlDSkZvZ0tsZUdNakJtZzJ3OGw4ZGE2bWlVNjliQk9KUUxHQ1RYV2l6dkpobDlrVGk1S3NTeU1ldmh2clJVT0VzYWNjVXpLbUdmSnJiRDd3Vmp0?oc=5",
+          "id": "https://www.ithome.com/1/012/176.htm",
+          "title": "华为徐松余：麒麟 9050 系列开启未来 10 年新征程，实现业界首个 30B MoE 大模型入端",
+          "url": "https://www.ithome.com/1/012/176.htm",
+          "source": "IT之家",
+          "publishedAt": "2026-10-13T01:59:42.000Z"
+        },
+        {
+          "id": "https://www.ithome.com/1/012/172.htm",
+          "title": "消息称 DeepSeek 将完成 1000 亿元融资，投前估值仍为约 5000 亿元",
+          "url": "https://www.ithome.com/1/012/172.htm",
+          "source": "IT之家",
+          "publishedAt": "2026-10-13T01:47:22.000Z"
+        },
+        {
+          "id": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9jd0NCZ080cW5VZG1fOGlId3pXUkRkZHJqWm1WeVM3M21adEk1aFdfMkdPX2QtR2hENk00cGtUTG8yeC1RLTBONVZ3enFicERTSkcwTTNaX0RVZ3MwRDRKT1hGcG1QSE96amxhN0dIV0s?oc=5",
+          "title": "军情五处鼓吹中国AI剽窃论遭群嘲 无实证支撑",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9jd0NCZ080cW5VZG1fOGlId3pXUkRkZHJqWm1WeVM3M21adEk1aFdfMkdPX2QtR2hENk00cGtUTG8yeC1RLTBONVZ3enFicERTSkcwTTNaX0RVZ3MwRDRKT1hGcG1QSE96amxhN0dIV0s?oc=5",
+          "source": "中华军事",
+          "publishedAt": "2026-10-13T01:45:49.000Z"
+        },
+        {
+          "id": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE12Zko4cWJSZWVRUTJsQjYzOXVaS1lGVURSZlNQRDRjZ1F0VjIzVmlyaWNlZ08wSFVZb1pZd3U3eEp1MFgwak5oNnZDdzR5bUViaXp1SjIzOWZfN0ZRTjdZTmpOdzlWX0xt?oc=5",
+          "title": "学者谈人工智能普惠发展：全球南方不能只做原材料供应者",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE12Zko4cWJSZWVRUTJsQjYzOXVaS1lGVURSZlNQRDRjZ1F0VjIzVmlyaWNlZ08wSFVZb1pZd3U3eEp1MFgwak5oNnZDdzR5bUViaXp1SjIzOWZfN0ZRTjdZTmpOdzlWX0xt?oc=5",
+          "source": "中国新闻网",
+          "publishedAt": "2026-10-13T01:43:05.000Z"
+        },
+        {
+          "id": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQWHVabmMteTlsVmRpd1I0Ym5aVHF0dzZhdi1zdnlGMjgtMGZ5UkZNY0FGN2dLRHItT0VHbEc3ODBXeGotR2o5bU1QcFRtdVJHUkg3S3ppRFZKZWZoazB3OUhsM3lLNXlBMWJ0Q1hfbTAtdVFmcEVKbVdYSVZvZEc3WFpNTllBakps?oc=5",
+          "title": "活力中国调研行丨走进中国—东盟国家人工智能应用合作中心",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQWHVabmMteTlsVmRpd1I0Ym5aVHF0dzZhdi1zdnlGMjgtMGZ5UkZNY0FGN2dLRHItT0VHbEc3ODBXeGotR2o5bU1QcFRtdVJHUkg3S3ppRFZKZWZoazB3OUhsM3lLNXlBMWJ0Q1hfbTAtdVFmcEVKbVdYSVZvZEc3WFpNTllBakps?oc=5",
           "source": "搜狐",
-          "publishedAt": "2026-10-12T00:00:00.000Z"
+          "publishedAt": "2026-10-13T01:16:12.000Z"
         },
         {
-          "id": "d923f88616bd9662",
-          "title": "人工智能重塑现代战争指挥保障体系",
-          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBuYldCVVV0Ql9BeVNEekhLeUZLWHJ5ek00OXM5c2JyRDE0WWc3OHo1dzJaZTZBMmlBbnlIQWE2a09GOVVxdC1GZnljU3RwRVlRdHc?oc=5",
-          "source": "军网",
-          "publishedAt": "2026-10-11T23:45:02.000Z"
+          "id": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1CNFROZC1lT1V5bnlhcVlnVERmTXFsWm4zUUVWRTh4aGZLVlgtbjNVTmFQa2tsbENoYng0S0NvNXhXQ04yN3hydXlvbG91RDdhWnlZSURkSjZieG8?oc=5",
+          "title": "中国AI在全球Token使用量中占据前五名，DeepSeek领跑",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1CNFROZC1lT1V5bnlhcVlnVERmTXFsWm4zUUVWRTh4aGZLVlgtbjNVTmFQa2tsbENoYng0S0NvNXhXQ04yN3hydXlvbG91RDdhWnlZSURkSjZieG8?oc=5",
+          "source": "亚洲日报",
+          "publishedAt": "2026-10-13T01:00:00.000Z"
         },
         {
-          "id": "850f44ccafd03dbe",
-          "title": "文化中国行·科技赋能典型案例丨三层服务体系、海量数据底座、七大AI智能体……大模型“晋问AI”带您了解三晋文化",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBjTW4xeU92NnU0TjZuZ2dHbWhfNzBTcXRqaUZ0dk1vMG5LNHlnTUM5bkFiSjVfRENLZG5fVFAycUMzVmVlYzVnaHVuY1d1bHdPQURfMjN3clU4QkFwbnpsU1dCQ05ndEFMYVFSalJoSEQ?oc=5",
-          "source": "中国科技网",
-          "publishedAt": "2026-10-11T23:38:22.000Z"
+          "id": "https://www.ithome.com/1/012/156.htm",
+          "title": "北京警方通报：男子用 AI 制作虚假截图、标注贩毒人员车辆为某品牌，被采取刑事强制措施",
+          "url": "https://www.ithome.com/1/012/156.htm",
+          "source": "IT之家",
+          "publishedAt": "2026-10-13T00:58:11.000Z"
         },
         {
-          "id": "7155314a7826b1b3",
-          "title": "中国AI产品消费热潮涌动：智能眼镜成新宠",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPdGNyQlZjMXozaGhUejVXY1N0cGVTbHI4TUx5dzMzSkt2ZUU2Z2M1UTl3R3Y0Q2dMQVFoV0VfdWZ4VjNoLUFLaHdSa0JMZy1HZHZVUWZwcmNOaHhjYThoXzlidEh6MTdQZGw1SXRUN05pMlVyM19NYTZQNTdtYnRWcWg0eFR3QzVn?oc=5",
-          "source": "搜狐",
-          "publishedAt": "2026-10-11T17:18:00.000Z"
+          "id": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBZUUt4b0NNSFk3cjBFXy1OVlg5Vko5M2w1YlFySnNnd3B6ZXR1ODVPVVNFM2FtN21aTm9CRlRYVjMybkhVbXk1Qk9OM1BUN0I5YWI2OHU5NEd4QQ?oc=5",
+          "title": "外交事务：中国机器人可能决定人工智能竞赛的胜负",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBZUUt4b0NNSFk3cjBFXy1OVlg5Vko5M2w1YlFySnNnd3B6ZXR1ODVPVVNFM2FtN21aTm9CRlRYVjMybkhVbXk1Qk9OM1BUN0I5YWI2OHU5NEd4QQ?oc=5",
+          "source": "加美财经",
+          "publishedAt": "2026-10-13T00:57:59.000Z"
         },
         {
-          "id": "4fb0a5ba24a7cb45",
-          "title": "越南和中国加强在铁路、贸易和人工智能领域的合作。",
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNQ2xDMUd0MFIyZW5LSHozcklwRDN4d0p3NWNVeG9yYk9lTW92QWp2Z3hNWWhiTDhMNVI3bG1TWWRfMlZIMTBCNVVpVGE0M1hYckpTS29WbGNrVU14eVR0amRUYjVZMDJIbWppZ3UxREV5SUE0eE9XbHZkbS1pdTFrQ3VSYW1STDlyT09OQUFVLS0wcFE?oc=5",
-          "source": "Vietnam.vn",
-          "publishedAt": "2026-10-11T15:58:46.000Z"
+          "id": "https://www.ithome.com/1/012/149.htm",
+          "title": "3 个月、超 5000 亿词元：AI 重建 2009 年《现代战争 2》源代码，83% 与原版逐字节匹配",
+          "url": "https://www.ithome.com/1/012/149.htm",
+          "source": "IT之家",
+          "publishedAt": "2026-10-13T00:48:06.000Z"
         },
         {
-          "id": "64f532fd21230bcf",
-          "title": "美国若想享受到AI的好处，离不开中国供应商",
-          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9uZnYzSEFwT0xHRF9OVl9oSjlkejM0Um5mMmZwdjVoekJiZDExcHNrQ1dhc0I5ZlloRXdpM25sWjJieWI1V0dIcXAyOWoyV0FGaWVZZmRWNDRheXJLb0NPN2Frb2E4V1FJWEhoZVJCRDUxSVk?oc=5",
-          "source": "观察者网",
-          "publishedAt": "2026-10-11T14:54:00.000Z"
-        },
-        {
-          "id": "f316e82585e9a0a4",
-          "title": "警惕人工智能时代数字殖民新形态",
-          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFAzMGhmWVM1WkVYOWttS0ZyREJfdHVVdTNlN3JFR09EOUVEZmw0QUN3bGV5eVlIb0FsMk5hcHlLbEp6akhvbllOMmdFcThGdjNYYloyVC1TcUJzOVNuMzJpUzhUN1drcEMxMGxqX3lFbFkxekhsT0RBd3I5dXliUQ?oc=5",
-          "source": "新浪网",
-          "publishedAt": "2026-10-11T13:03:00.000Z"
-        },
-        {
-          "id": "423934b72f697466",
-          "title": "涉轉運輝達AI晶片伺服器至中國 美超微包商認罪",
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFA5WVcwMlBSd05uY3BZekVweURwT0dOaFotNi1NQkVrMk05WDVxXzVMWWZEQVd1UlJxbTJrNjd0MDEzYkoxSWVrcVlETThiaE9FbU9FZjd2eXJJZWh3T0NxamlB0gFnQVVfeXFMTklXN0VYeDFleVBNVUNWbVNMZ2FFVWVHS0lOd0pMZV9meUx2NnhPcnp6dGU3TFp6ZlpxR05XOWpyd3Y0LWtlMTh0OHpFVXoyV19xN0lhbGFnVW03RXp1TUtIZWdjNEJsWQ?oc=5",
-          "source": "大紀元",
-          "publishedAt": "2026-10-11T12:44:00.000Z"
-        },
-        {
-          "id": "6bf2b8bf2545f029",
-          "title": "美媒：中国AI无处不在 面临过度依赖挑战",
-          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE93cS1ZSGVONTdKdzJaRjVTX21JNGhxazRNMm8tdjVxSTBnNzdVdjBOSlMzZmJqTDc4UkZ0c2duNWRJMXBaUjVLeV9TLXFmZFQ0M1A3cXI1ZS1xaGd0dlMtcE1Obnl3cU40T1dNTFJOMHZhaVdKTFFJUQ?oc=5",
-          "source": "马来西亚东方日报",
-          "publishedAt": "2026-10-11T12:25:00.000Z"
-        },
-        {
-          "id": "0ef94489e5ba56fd",
-          "title": "政府推动巴厘龟乐岛经济特区 成为人工智能开发中心",
-          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE96SlF5bDk2NDl3WlEwNEVVMWJwWTFNX3MzX2xIbEh2S194WjhmOFZKckVlNk51dktxZ1hNTXhhck5XVS1Od1oyelcxdnJ3SkQ5MkcxQnZHUkx2Mzl5NDhLMVdQUUhQeUxEZVR6Y1B6eExJRXM4T2JV?oc=5",
-          "source": "Shangbao Indonesia",
-          "publishedAt": "2026-10-11T12:22:00.000Z"
+          "id": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1idkFJSkREZ05FUzFFYWpFQ2djdVBoZ0RWUUplOWpWbEtScFRuQjhjbWF2MndDYXgwZ2h2UVdQYi1xRjRucFBsVTNvZjRYV3c5NEdiNA?oc=5",
+          "title": "卡内基报告称2025年中国首次成为全球顶尖AI人才头号工作地，但仍净流出1729人",
+          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1idkFJSkREZ05FUzFFYWpFQ2djdVBoZ0RWUUplOWpWbEtScFRuQjhjbWF2MndDYXgwZ2h2UVdQYi1xRjRucFBsVTNvZjRYV3c5NEdiNA?oc=5",
+          "source": "虎嗅网",
+          "publishedAt": "2026-10-13T00:15:52.000Z"
         }
       ]
     },
@@ -168,80 +196,90 @@
       "id": "architecture",
       "label": "建筑",
       "sourceUrl": "https://www.archdaily.com/",
-      "checkedAt": "2026-10-12T02:03:40.202Z",
+      "checkedAt": "2026-10-13T02:03:50.101Z",
       "expectedCount": 10,
-      "updatedAt": "2026-10-12T02:03:40.202Z",
+      "sources": [
+        {
+          "name": "ArchDaily",
+          "status": "ok"
+        },
+        {
+          "name": "Dezeen",
+          "status": "ok"
+        }
+      ],
+      "updatedAt": "2026-10-13T02:03:50.101Z",
       "status": "live",
       "items": [
         {
-          "id": "9f1cac9026954dce",
-          "title": "Wise Consultation Office / RVMN",
-          "url": "https://www.archdaily.com/1186225/wise-consultation-office-rvmn",
+          "id": "https://www.archdaily.com/1186707/hostafrancs-house-parramon-plus-tahull-arquitectes",
+          "title": "Hostafrancs House / Parramon + Tahull Arquitectes",
+          "url": "https://www.archdaily.com/1186707/hostafrancs-house-parramon-plus-tahull-arquitectes",
           "source": "ArchDaily",
-          "publishedAt": "2026-10-11T17:00:00.000Z"
+          "publishedAt": "2026-10-12T19:00:00.000Z"
         },
         {
-          "id": "3c09fdf214987305",
-          "title": "Pinewood Houses / NOMO STUDIO",
-          "url": "https://www.archdaily.com/1186486/pinewood-houses-nomo-studio",
+          "id": "https://www.archdaily.com/1032927/lima-house-bloco-arquitetos",
+          "title": "Lima House / BLOCO Arquitetos",
+          "url": "https://www.archdaily.com/1032927/lima-house-bloco-arquitetos",
           "source": "ArchDaily",
-          "publishedAt": "2026-10-11T16:00:00.000Z"
+          "publishedAt": "2026-10-12T17:00:00.000Z"
         },
         {
-          "id": "0a0e72655e1bf350",
-          "title": "Ība House / Daniel Fromer",
-          "url": "https://www.archdaily.com/1032640/iba-house-daniel-fromer",
+          "id": "https://www.archdaily.com/1186659/hosho-house-israelpacheco-arquitectos",
+          "title": "Hōsho House / israelpacheco arquitectos",
+          "url": "https://www.archdaily.com/1186659/hosho-house-israelpacheco-arquitectos",
           "source": "ArchDaily",
-          "publishedAt": "2026-10-11T15:00:00.000Z"
+          "publishedAt": "2026-10-12T15:00:00.000Z"
         },
         {
-          "id": "05ca22ab324bfa33",
-          "title": "L'AIGUILLEUSE - Renovation of a former railway signal box into a kiosk-bar / Studio Téré",
-          "url": "https://www.archdaily.com/1186469/laiguilleuse-renovation-of-a-former-railway-signal-box-into-a-kiosk-bar-studio-tere",
+          "id": "https://www.archdaily.com/1033039/linho-house-tetro-arquitetura",
+          "title": "Linho House / TETRO Arquitetura",
+          "url": "https://www.archdaily.com/1033039/linho-house-tetro-arquitetura",
           "source": "ArchDaily",
-          "publishedAt": "2026-10-11T11:00:00.000Z"
+          "publishedAt": "2026-10-12T13:00:00.000Z"
         },
         {
-          "id": "cc6fe5560748b3b1",
-          "title": "\"Monolithic\" concrete house informed by rock-cut monastic homes",
-          "url": "https://www.dezeen.com/2026/10/11/monastic-field-roomoor-india/",
+          "id": "https://www.dezeen.com/2026/10/12/grimshaw-visitor-centre-twelve-apostles-australia/",
+          "title": "Grimshaw completes rammed-earth visitor centre for Twelve Apostles in Australia",
+          "url": "https://www.dezeen.com/2026/10/12/grimshaw-visitor-centre-twelve-apostles-australia/",
           "source": "Dezeen",
-          "publishedAt": "2026-10-11T10:00:19.000Z"
+          "publishedAt": "2026-10-12T10:30:37.000Z"
         },
         {
-          "id": "a9e9a8fbfaa80ecb",
-          "title": "Chaume Sublimé / COAT",
-          "url": "https://www.archdaily.com/1186468/chaume-sublime-coat",
+          "id": "https://www.archdaily.com/1186466/civil-protection-centre-in-oris-roland-baldi-architects",
+          "title": "Civil Protection Centre / Roland Baldi Architects",
+          "url": "https://www.archdaily.com/1186466/civil-protection-centre-in-oris-roland-baldi-architects",
           "source": "ArchDaily",
-          "publishedAt": "2026-10-11T10:00:00.000Z"
+          "publishedAt": "2026-10-12T10:00:00.000Z"
         },
         {
-          "id": "157972d378d05250",
-          "title": "Ten pandemic-era dining sheds that show \"wildly different tastes\" of New Yorkers",
-          "url": "https://www.dezeen.com/2026/10/11/new-york-pandemic-era-dining-sheds-penny-hardy-book/",
+          "id": "https://www.dezeen.com/2026/10/12/tirana-fountain-tower-big-albania/",
+          "title": "BIG designs cloud-like Tirana Fountain Plaza raised above public park",
+          "url": "https://www.dezeen.com/2026/10/12/tirana-fountain-tower-big-albania/",
           "source": "Dezeen",
-          "publishedAt": "2026-10-11T09:00:56.000Z"
+          "publishedAt": "2026-10-12T09:30:56.000Z"
         },
         {
-          "id": "6dec5fc51ed6fadf",
-          "title": "Designing the In-Between: From Tactical Interventions to Urban Policy in Barcelona",
-          "url": "https://www.archdaily.com/1186200/designing-the-in-between-from-tactical-interventions-to-urban-policy-in-barcelona",
+          "id": "https://www.archdaily.com/1186591/the-cultural-life-of-colors-in-latin-american-interiors",
+          "title": "The Cultural Life of Colors in Latin American Interiors",
+          "url": "https://www.archdaily.com/1186591/the-cultural-life-of-colors-in-latin-american-interiors",
           "source": "ArchDaily",
-          "publishedAt": "2026-10-11T07:30:00.000Z"
+          "publishedAt": "2026-10-12T07:30:00.000Z"
         },
         {
-          "id": "d5fa73f7825dab4d",
-          "title": "Home Herengracht / Studio Modijefsky",
-          "url": "https://www.archdaily.com/1186299/home-herengracht-studio-modijefsky",
+          "id": "https://www.archdaily.com/1186423/toyota-city-museum-shigeru-ban-architects",
+          "title": "Toyota City Museum / Shigeru Ban Architects",
+          "url": "https://www.archdaily.com/1186423/toyota-city-museum-shigeru-ban-architects",
           "source": "ArchDaily",
-          "publishedAt": "2026-10-11T06:00:00.000Z"
+          "publishedAt": "2026-10-12T07:00:00.000Z"
         },
         {
-          "id": "96bb72ccd2a460d4",
-          "title": "Facha Architekti adds \"deliberately distinct\" red extension to former-pigsty home",
-          "url": "https://www.dezeen.com/2026/10/11/facha-architekti-red-extension-czech-pigsty-home/",
-          "source": "Dezeen",
-          "publishedAt": "2026-10-11T05:00:30.000Z"
+          "id": "https://www.archdaily.com/1038454/a-place-remembers-what-has-happened-tsuyoshi-tane-on-memory-as-a-design-driver-in-louisiana-channel-interview",
+          "title": "\"A Place Remembers What Has Happened:\" Tsuyoshi Tane on Memory as a Design Driver in Louisiana Channel Interview",
+          "url": "https://www.archdaily.com/1038454/a-place-remembers-what-has-happened-tsuyoshi-tane-on-memory-as-a-design-driver-in-louisiana-channel-interview",
+          "source": "ArchDaily",
+          "publishedAt": "2026-10-12T06:30:00.000Z"
         }
       ]
     },
@@ -249,104 +287,115 @@
       "id": "weibo",
       "label": "微博热点",
       "sourceUrl": "https://s.weibo.com/top/summary?cate=realtimehot",
-      "checkedAt": "2026-10-12T02:03:40.202Z",
+      "checkedAt": "2026-10-13T02:03:50.101Z",
       "expectedCount": 10,
-      "updatedAt": "2026-10-12T02:03:40.202Z",
+      "sources": [
+        {
+          "name": "微博热搜",
+          "status": "failed",
+          "error": "新闻源 HTTP 403"
+        },
+        {
+          "name": "微博热搜 · 60s / Crystelf",
+          "status": "ok"
+        }
+      ],
+      "updatedAt": "2026-10-13T02:03:50.101Z",
       "status": "live",
       "items": [
         {
-          "id": "f89ae12d220274ef",
-          "title": "霸王茶姬买一送一",
-          "url": "https://s.weibo.com/weibo?q=%E9%9C%B8%E7%8E%8B%E8%8C%B6%E5%A7%AC%E4%B9%B0%E4%B8%80%E9%80%81%E4%B8%80",
-          "source": "微博热搜 · 60s 聚合",
+          "id": "https://s.weibo.com/weibo?q=%E5%B0%8A%E7%95%8CV800%E5%85%AC%E5%B8%83%E5%88%B6%E5%8A%A8%E8%B8%8F%E6%9D%BF%E7%AC%AC%E4%B8%89%E6%96%B9%E6%A3%80%E6%B5%8B%E7%BB%93%E6%9E%9C",
+          "title": "尊界V800公布制动踏板第三方检测结果",
+          "url": "https://s.weibo.com/weibo?q=%E5%B0%8A%E7%95%8CV800%E5%85%AC%E5%B8%83%E5%88%B6%E5%8A%A8%E8%B8%8F%E6%9D%BF%E7%AC%AC%E4%B8%89%E6%96%B9%E6%A3%80%E6%B5%8B%E7%BB%93%E6%9E%9C",
+          "source": "微博热搜 · 60s / Crystelf",
           "rank": 1,
-          "observedAt": "2026-10-12T02:03:40.202Z",
-          "heat": 2020692
+          "observedAt": "2026-10-13T02:03:50.101Z",
+          "heat": 1871143
         },
         {
-          "id": "96823430fd95f9aa",
-          "title": "记者暗访有偿陪伴服务",
-          "url": "https://s.weibo.com/weibo?q=%E8%AE%B0%E8%80%85%E6%9A%97%E8%AE%BF%E6%9C%89%E5%81%BF%E9%99%AA%E4%BC%B4%E6%9C%8D%E5%8A%A1",
-          "source": "微博热搜 · 60s 聚合",
+          "id": "https://s.weibo.com/weibo?q=C%E7%BD%97%E5%92%8C%E9%A9%AC%E5%AE%81%E4%BA%A4%E6%B6%89",
+          "title": "C罗和马宁交涉",
+          "url": "https://s.weibo.com/weibo?q=C%E7%BD%97%E5%92%8C%E9%A9%AC%E5%AE%81%E4%BA%A4%E6%B6%89",
+          "source": "微博热搜 · 60s / Crystelf",
           "rank": 2,
-          "observedAt": "2026-10-12T02:03:40.202Z",
-          "heat": 957644
+          "observedAt": "2026-10-13T02:03:50.101Z",
+          "heat": 967455
         },
         {
-          "id": "a927f1490f30d091",
-          "title": "本周这些数据值得关注",
-          "url": "https://s.weibo.com/weibo?q=%E6%9C%AC%E5%91%A8%E8%BF%99%E4%BA%9B%E6%95%B0%E6%8D%AE%E5%80%BC%E5%BE%97%E5%85%B3%E6%B3%A8",
-          "source": "微博热搜 · 60s 聚合",
+          "id": "https://s.weibo.com/weibo?q=%E7%BA%A2%E6%98%9F%E7%85%A7%E8%80%80%E4%B8%AD%E5%9B%BD",
+          "title": "红星照耀中国",
+          "url": "https://s.weibo.com/weibo?q=%E7%BA%A2%E6%98%9F%E7%85%A7%E8%80%80%E4%B8%AD%E5%9B%BD",
+          "source": "微博热搜 · 60s / Crystelf",
           "rank": 3,
-          "observedAt": "2026-10-12T02:03:40.202Z",
-          "heat": 728432
+          "observedAt": "2026-10-13T02:03:50.101Z",
+          "heat": 757840
         },
         {
-          "id": "a0e54385cbed8e57",
-          "title": "14岁女孩肚大如怀孕",
-          "url": "https://s.weibo.com/weibo?q=14%E5%B2%81%E5%A5%B3%E5%AD%A9%E8%82%9A%E5%A4%A7%E5%A6%82%E6%80%80%E5%AD%95",
-          "source": "微博热搜 · 60s 聚合",
+          "id": "https://s.weibo.com/weibo?q=%E8%8E%AB%E5%85%B0%E7%89%B9%E5%9B%9E%E5%BA%94%E6%9D%A8%E7%80%9A%E6%A3%AE13%E5%88%864%E6%9D%BF4%E5%8A%A9",
+          "title": "莫兰特回应杨瀚森13分4板4助",
+          "url": "https://s.weibo.com/weibo?q=%E8%8E%AB%E5%85%B0%E7%89%B9%E5%9B%9E%E5%BA%94%E6%9D%A8%E7%80%9A%E6%A3%AE13%E5%88%864%E6%9D%BF4%E5%8A%A9",
+          "source": "微博热搜 · 60s / Crystelf",
           "rank": 4,
-          "observedAt": "2026-10-12T02:03:40.202Z",
-          "heat": 707912
+          "observedAt": "2026-10-13T02:03:50.101Z",
+          "heat": 533148
         },
         {
-          "id": "21673ffc633196cf",
-          "title": "郑钦文教练祝贺她开演唱会",
-          "url": "https://s.weibo.com/weibo?q=%E9%83%91%E9%92%A6%E6%96%87%E6%95%99%E7%BB%83%E7%A5%9D%E8%B4%BA%E5%A5%B9%E5%BC%80%E6%BC%94%E5%94%B1%E4%BC%9A",
-          "source": "微博热搜 · 60s 聚合",
+          "id": "https://s.weibo.com/weibo?q=%E5%A4%AE%E8%A7%86%E6%89%B9%E8%97%8F%E6%89%8B%E6%9C%BA%E7%A5%9E%E5%99%A8%E5%A4%AA%E6%97%A0%E5%BA%95%E7%BA%BF",
+          "title": "央视批藏手机神器太无底线",
+          "url": "https://s.weibo.com/weibo?q=%E5%A4%AE%E8%A7%86%E6%89%B9%E8%97%8F%E6%89%8B%E6%9C%BA%E7%A5%9E%E5%99%A8%E5%A4%AA%E6%97%A0%E5%BA%95%E7%BA%BF",
+          "source": "微博热搜 · 60s / Crystelf",
           "rank": 5,
-          "observedAt": "2026-10-12T02:03:40.202Z",
-          "heat": 530106
+          "observedAt": "2026-10-13T02:03:50.101Z",
+          "heat": 460651
         },
         {
-          "id": "3eda3c28b0b8e573",
-          "title": "央视曝投资1.2亿项目仅建5个棚",
-          "url": "https://s.weibo.com/weibo?q=%E5%A4%AE%E8%A7%86%E6%9B%9D%E6%8A%95%E8%B5%841.2%E4%BA%BF%E9%A1%B9%E7%9B%AE%E4%BB%85%E5%BB%BA5%E4%B8%AA%E6%A3%9A",
-          "source": "微博热搜 · 60s 聚合",
+          "id": "https://s.weibo.com/weibo?q=%E7%BB%9D%E5%91%BD%E6%AF%92%E5%B8%88%E8%80%81%E7%99%BD%E5%84%BF%E5%AD%90%E6%BC%94%E5%91%98%E5%8E%BB%E4%B8%96",
+          "title": "绝命毒师老白儿子演员去世",
+          "url": "https://s.weibo.com/weibo?q=%E7%BB%9D%E5%91%BD%E6%AF%92%E5%B8%88%E8%80%81%E7%99%BD%E5%84%BF%E5%AD%90%E6%BC%94%E5%91%98%E5%8E%BB%E4%B8%96",
+          "source": "微博热搜 · 60s / Crystelf",
           "rank": 6,
-          "observedAt": "2026-10-12T02:03:40.202Z",
-          "heat": 446168
+          "observedAt": "2026-10-13T02:03:50.101Z",
+          "heat": 415379
         },
         {
-          "id": "b8dbb3d8db5567eb",
-          "title": "李娜 郑钦文",
-          "url": "https://s.weibo.com/weibo?q=%E6%9D%8E%E5%A8%9C%20%E9%83%91%E9%92%A6%E6%96%87",
-          "source": "微博热搜 · 60s 聚合",
+          "id": "https://s.weibo.com/weibo?q=%E5%86%85%E8%92%99%E5%8F%A4%E5%91%BC%E4%BC%A6%E8%B4%9D%E5%B0%94%E5%8F%91%E5%B8%83%E9%BC%A0%E7%96%AB%E9%A3%8E%E9%99%A9%E6%8F%90%E7%A4%BA",
+          "title": "内蒙古呼伦贝尔发布鼠疫风险提示",
+          "url": "https://s.weibo.com/weibo?q=%E5%86%85%E8%92%99%E5%8F%A4%E5%91%BC%E4%BC%A6%E8%B4%9D%E5%B0%94%E5%8F%91%E5%B8%83%E9%BC%A0%E7%96%AB%E9%A3%8E%E9%99%A9%E6%8F%90%E7%A4%BA",
+          "source": "微博热搜 · 60s / Crystelf",
           "rank": 7,
-          "observedAt": "2026-10-12T02:03:40.202Z",
-          "heat": 407180
+          "observedAt": "2026-10-13T02:03:50.101Z",
+          "heat": 411822
         },
         {
-          "id": "d9b39059a4ba3c06",
-          "title": "腾讯史上破2w7的综艺",
-          "url": "https://s.weibo.com/weibo?q=%E8%85%BE%E8%AE%AF%E5%8F%B2%E4%B8%8A%E7%A0%B42w7%E7%9A%84%E7%BB%BC%E8%89%BA",
-          "source": "微博热搜 · 60s 聚合",
+          "id": "https://s.weibo.com/weibo?q=%E5%A5%B3%E5%84%BF%E9%80%81%E8%BD%A6%E7%88%B8%E7%88%B8%E7%AC%AC%E4%B8%80%E5%8F%8D%E5%BA%94%E8%AE%A9%E4%BA%BA%E9%BC%BB%E9%85%B8",
+          "title": "女儿送车爸爸第一反应让人鼻酸",
+          "url": "https://s.weibo.com/weibo?q=%E5%A5%B3%E5%84%BF%E9%80%81%E8%BD%A6%E7%88%B8%E7%88%B8%E7%AC%AC%E4%B8%80%E5%8F%8D%E5%BA%94%E8%AE%A9%E4%BA%BA%E9%BC%BB%E9%85%B8",
+          "source": "微博热搜 · 60s / Crystelf",
           "rank": 8,
-          "observedAt": "2026-10-12T02:03:40.202Z",
-          "heat": 324671
+          "observedAt": "2026-10-13T02:03:50.101Z",
+          "heat": 411224
         },
         {
-          "id": "a9b1c68c1245477b",
-          "title": "郑钦文晒图庆祝夺冠",
-          "url": "https://s.weibo.com/weibo?q=%E9%83%91%E9%92%A6%E6%96%87%E6%99%92%E5%9B%BE%E5%BA%86%E7%A5%9D%E5%A4%BA%E5%86%A0",
-          "source": "微博热搜 · 60s 聚合",
+          "id": "https://s.weibo.com/weibo?q=A%E8%82%A1%20%E5%85%89%E6%A8%A1%E5%9D%97",
+          "title": "A股 光模块",
+          "url": "https://s.weibo.com/weibo?q=A%E8%82%A1%20%E5%85%89%E6%A8%A1%E5%9D%97",
+          "source": "微博热搜 · 60s / Crystelf",
           "rank": 9,
-          "observedAt": "2026-10-12T02:03:40.202Z",
-          "heat": 295776
+          "observedAt": "2026-10-13T02:03:50.101Z",
+          "heat": 409272
         },
         {
-          "id": "3e247676dfc9ddd5",
-          "title": "伊朗公布油轮触雷爆炸画面",
-          "url": "https://s.weibo.com/weibo?q=%E4%BC%8A%E6%9C%97%E5%85%AC%E5%B8%83%E6%B2%B9%E8%BD%AE%E8%A7%A6%E9%9B%B7%E7%88%86%E7%82%B8%E7%94%BB%E9%9D%A2",
-          "source": "微博热搜 · 60s 聚合",
+          "id": "https://s.weibo.com/weibo?q=%E5%A4%AB%E5%A6%BB%E7%82%B9%E4%B8%80%E6%9D%AF58%E5%85%83%E5%92%96%E5%95%A1%E5%8F%AA%E8%83%BD%E4%B8%80%E4%BA%BA%E8%90%BD%E5%BA%A7",
+          "title": "夫妻点一杯58元咖啡只能一人落座",
+          "url": "https://s.weibo.com/weibo?q=%E5%A4%AB%E5%A6%BB%E7%82%B9%E4%B8%80%E6%9D%AF58%E5%85%83%E5%92%96%E5%95%A1%E5%8F%AA%E8%83%BD%E4%B8%80%E4%BA%BA%E8%90%BD%E5%BA%A7",
+          "source": "微博热搜 · 60s / Crystelf",
           "rank": 10,
-          "observedAt": "2026-10-12T02:03:40.202Z",
-          "heat": 283053
+          "observedAt": "2026-10-13T02:03:50.101Z",
+          "heat": 407443
         }
       ],
-      "dataSource": "微博热搜 · 60s 聚合",
-      "dataSourceUrl": "https://github.com/vikiboss/60s",
+      "dataSource": "微博热搜 · 60s / Crystelf",
+      "dataSourceUrl": "https://docs.60s-api.viki.moe/7306811m0",
       "aggregated": true,
       "note": "榜单由 60s 公开聚合提供，保留微博原话题链接；上游未提供发布时间，显示本次抓取时间。"
     },
@@ -354,80 +403,98 @@
       "id": "japan",
       "label": "日本",
       "sourceUrl": "https://news.web.nhk/newsweb/",
-      "checkedAt": "2026-10-12T02:03:40.202Z",
+      "checkedAt": "2026-10-13T02:03:50.101Z",
       "expectedCount": 10,
-      "updatedAt": "2026-10-12T02:03:40.202Z",
+      "sources": [
+        {
+          "name": "朝日新聞",
+          "status": "ok"
+        },
+        {
+          "name": "NHK · 社会",
+          "status": "ok"
+        },
+        {
+          "name": "NHK · 政治",
+          "status": "ok"
+        },
+        {
+          "name": "NHK · 経済",
+          "status": "ok"
+        }
+      ],
+      "updatedAt": "2026-10-13T02:03:50.101Z",
       "status": "live",
       "items": [
         {
-          "id": "33c6ddff808149f1",
-          "title": "北朝鮮 相次ぎ“弾道ミサイル”発射 いずれもEEZ外に落下か",
-          "url": "https://news.web.nhk/newsweb/na/nd-20261012de58077",
-          "source": "NHK · 社会",
-          "publishedAt": "2026-10-12T01:42:21.000Z"
-        },
-        {
-          "id": "0c52f0184628b3b0",
-          "title": "ノーベル経済学賞 きょう発表",
-          "url": "https://news.web.nhk/newsweb/na/nd-20261009de57272",
-          "source": "NHK · 経済",
-          "publishedAt": "2026-10-12T00:59:25.000Z"
-        },
-        {
-          "id": "e920b28411a33a6e",
-          "title": "【動画】Pickup NEWS（10月12日）",
-          "url": "https://news.web.nhk/newsweb/na/nd-20261011de58008",
-          "source": "NHK · 社会",
-          "publishedAt": "2026-10-11T21:29:21.000Z"
-        },
-        {
-          "id": "d2a84c100ed9146c",
-          "title": "「ブラッサム」モデル宇野千代の特別展 直筆原稿など展示",
-          "url": "https://news.web.nhk/newsweb/na/nd-20261011de58036",
-          "source": "NHK · 社会",
-          "publishedAt": "2026-10-11T19:44:00.000Z"
-        },
-        {
-          "id": "b0be62674bba4bee",
-          "title": "愛知 豊田 住宅の玄関先でクマに襲われ男性大けが",
-          "url": "https://news.web.nhk/newsweb/na/nd-20261011de58011",
-          "source": "NHK · 社会",
-          "publishedAt": "2026-10-11T12:58:23.000Z"
-        },
-        {
-          "id": "e16c7f16b6163404",
-          "title": "細野防災相 印旛沼など台風被害現場視察 “復旧復興を後押し”",
-          "url": "https://news.web.nhk/newsweb/na/nd-20261011de58005",
+          "id": "https://news.web.nhk/newsweb/na/nd-20261013de58366",
+          "title": "関文科相 禁止の議員会館内で政治資金パーティー開催認め陳謝",
+          "url": "https://news.web.nhk/newsweb/na/nd-20261013de58366",
           "source": "NHK · 政治",
-          "publishedAt": "2026-10-11T11:27:25.000Z"
+          "publishedAt": "2026-10-13T01:52:51.000Z"
         },
         {
-          "id": "21898550fe62e22c",
-          "title": "ベトナムのドクさん 鹿児島で水俣病の被害者らと意見交換",
-          "url": "https://news.web.nhk/newsweb/na/nd-20261011de58003",
-          "source": "NHK · 社会",
-          "publishedAt": "2026-10-11T11:19:06.000Z"
+          "id": "http://www.asahi.com/articles/ASVB82SGXVB8ULFA027M.html?ref=rss",
+          "title": "CEATECとモビリティショー開幕 幕張メッセで「併催」の狙いは",
+          "url": "http://www.asahi.com/articles/ASVB82SGXVB8ULFA027M.html?ref=rss",
+          "source": "朝日新聞",
+          "publishedAt": "2026-10-13T01:50:08.000Z"
         },
         {
-          "id": "09e52e3611164797",
-          "title": "熊本地震で診療所が閉院した地域で支援の医師らが健康相談",
-          "url": "https://news.web.nhk/newsweb/na/nd-20261011de57998",
-          "source": "NHK · 社会",
-          "publishedAt": "2026-10-11T11:15:03.000Z"
+          "id": "http://www.asahi.com/articles/ASVBD2F2DVBDUTFK01KM.html?ref=rss",
+          "title": "簗農水相「記録、記憶を持ち合わせていない」 予算カット発言で答弁",
+          "url": "http://www.asahi.com/articles/ASVBD2F2DVBDUTFK01KM.html?ref=rss",
+          "source": "朝日新聞",
+          "publishedAt": "2026-10-13T01:46:48.000Z"
         },
         {
-          "id": "040a4f72c3cb418c",
-          "title": "拉致被害者5人帰国から24年を前に 横田拓也さんが支援訴え",
-          "url": "https://news.web.nhk/newsweb/na/nd-20261011de58000",
-          "source": "NHK · 社会",
-          "publishedAt": "2026-10-11T11:04:52.000Z"
+          "id": "https://news.web.nhk/newsweb/na/nd-20261013de58352",
+          "title": "簗農相「説明尽くし真摯に対応」問責決議案提出の動きに",
+          "url": "https://news.web.nhk/newsweb/na/nd-20261013de58352",
+          "source": "NHK · 政治",
+          "publishedAt": "2026-10-13T01:42:36.000Z"
         },
         {
-          "id": "9344ada7cc09daf3",
-          "title": "【動画】Pickup NEWS（10月11日）",
-          "url": "https://news.web.nhk/newsweb/na/nd-20261010de57622",
+          "id": "http://www.asahi.com/articles/ASVBF05W1VBFUDCB00FM.html?ref=rss",
+          "title": "乗用車を運転の19歳の男を逮捕 同乗の3人死亡事故で、千葉県警",
+          "url": "http://www.asahi.com/articles/ASVBF05W1VBFUDCB00FM.html?ref=rss",
+          "source": "朝日新聞",
+          "publishedAt": "2026-10-13T01:30:00.000Z"
+        },
+        {
+          "id": "https://news.web.nhk/newsweb/na/nd-20261013de58310",
+          "title": "九州新幹線 架線点検のため全線運転見合わせ 再開見通し遅れる",
+          "url": "https://news.web.nhk/newsweb/na/nd-20261013de58310",
           "source": "NHK · 社会",
-          "publishedAt": "2026-10-11T10:59:53.000Z"
+          "publishedAt": "2026-10-13T01:27:00.000Z"
+        },
+        {
+          "id": "http://www.asahi.com/articles/ASVBD7KS4VBDUTQP002M.html?ref=rss",
+          "title": "山本由伸が今季最短イニングでKO 「調子は良くも悪くもなかった」",
+          "url": "http://www.asahi.com/articles/ASVBD7KS4VBDUTQP002M.html?ref=rss",
+          "source": "朝日新聞",
+          "publishedAt": "2026-10-13T01:04:41.000Z"
+        },
+        {
+          "id": "http://www.asahi.com/articles/ASVBD1R77VBDUTQP00FM.html?ref=rss",
+          "title": "ドジャースが2連敗 山本由伸はノックアウト、大谷翔平もノーヒット",
+          "url": "http://www.asahi.com/articles/ASVBD1R77VBDUTQP00FM.html?ref=rss",
+          "source": "朝日新聞",
+          "publishedAt": "2026-10-13T00:58:28.000Z"
+        },
+        {
+          "id": "https://news.web.nhk/newsweb/na/nd-20261013de58344",
+          "title": "日経平均株価 一時1500円超下落 東京株式市場",
+          "url": "https://news.web.nhk/newsweb/na/nd-20261013de58344",
+          "source": "NHK · 経済",
+          "publishedAt": "2026-10-13T00:40:00.000Z"
+        },
+        {
+          "id": "http://www.asahi.com/articles/ASVBD4SQ1VBDTIPE00CM.html?ref=rss",
+          "title": "九州新幹線が全線運転見合わせ、午後から再開見込み 電力設備確認",
+          "url": "http://www.asahi.com/articles/ASVBD4SQ1VBDTIPE00CM.html?ref=rss",
+          "source": "朝日新聞",
+          "publishedAt": "2026-10-13T00:37:39.000Z"
         }
       ]
     }

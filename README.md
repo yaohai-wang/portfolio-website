@@ -1,5 +1,7 @@
 # 王耀海 · 互动个人主页
 
+**2026-10-13 新闻刷新与来源修复：** 每次打开新闻面板、重新打开或切回仍显示新闻的浏览器标签页，都立即请求最新资讯，不再等待六小时缓存到期。一分钟内的重复请求会提示并自动重试；失败保留未过期内容，关闭面板取消请求。国际 AI 加入 TechCrunch/The Verge，中文 AI 加入量子位/IT之家并过滤国内主题，日本加入朝日新聞；微博使用 60s 项目文档列出的两个公共实例作备用。Worker 限制并发读取和整次请求时限，接口保留各源错误诊断。微博榜单两小时过期，其他旧内容最多保留七天；阅读中检查过期和失败状态并重试，不将旧内容伪装成最新。修复后的完整流程已在 Cloudflare 远程预览中取得五类各十条资讯，153 项测试通过；浏览器检查脚本及结果保存在 `work/qa/news-refresh/`。公共新闻源仍可能暂时故障，实时表示本次成功抓取而非保证秒级上游更新。
+
 **已上线（2026-10-11）：** 正式网址 [youkai-ou.com](https://youkai-ou.com)，开发预览 [dev.yaohai-portfolio.pages.dev](https://dev.yaohai-portfolio.pages.dev)。私有仓库 `yaohai-wang/portfolio-website`：在 `dev` 开发和预览，确认后通过 PR 合并到 `main`，Cloudflare 自动检查、构建并更新正式站和对应 AI API。域名随项目持续使用，更新不换地址；`www` 与 HTTP 自动 301 到正式 HTTPS 地址。
 
 正式首页为桌面场景，`/profile` 保留人物主页。`npm run build:pages` 生成 `.cloudflare/site/`，不修改原始 `dist/` 及图片。部署和维护操作见 [Cloudflare 部署记录](docs/CLOUDFLARE_DEPLOYMENT.md)。下方 Sites 地址是之前的独立版本。
