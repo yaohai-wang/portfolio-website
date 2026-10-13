@@ -64,9 +64,10 @@ export function initDeskNews({ mount, panels, focusQuad, apiBase = '' }) {
   const apiOrigin = serviceOrigin(apiBase);
   let data = null, active = 'world-ai', pending = false, snapshot = false, networkError = false;
   let destroyed = false, opened = false, controller = null, requestId = 0, interval = null, retryTimer = null;
-  let retryAfter = 0;
-  const visible = () => opened && !destroyed && !document.hidden;
-  const currentRequest = id => visible() && id === requestId;
+  let retryAfter = 0, lastFetched = 0;
+  const activePage = () => !destroyed && !document.hidden;
+  const visible = () => opened && activePage();
+  const currentRequest = id => activePage() && id === requestId;
   // The empty hotspot leaves the original Blender screen artwork visible.
   const readButton = button('dn-screen-art', undefined, '新闻');
   mount.replaceChildren(readButton);
@@ -87,7 +88,7 @@ export function initDeskNews({ mount, panels, focusQuad, apiBase = '' }) {
   readerMeta.append(update, refreshButton);
   const notice = element('p', 'dn-notice'); notice.hidden = true;
   const readerItems = element('ol', 'dn-reader-items');
-  const foot = element('footer', 'dn-reader-foot', '每次打开立即检查最新资讯 · 旧榜单过期后自动更新 · 标题点击后打开来源');
+  const foot = element('footer', 'dn-reader-foot', '进入网站即更新资讯 · 旧榜单过期后自动更新 · 标题点击后打开来源');
   dialog.append(readerHeader, readerTabs, readerMeta, notice, readerItems, foot);
   document.body.append(dialog);
 
@@ -162,7 +163,7 @@ export function initDeskNews({ mount, panels, focusQuad, apiBase = '' }) {
     refreshButton.disabled = pending; refreshButton.textContent = pending ? '更新中…' : '↻  刷新';
   }
   async function fetchJSON(url, id) {
-    if (!currentRequest(id)) throw new Error('News panel is not visible');
+    if (!currentRequest(id)) throw new Error('News page is not active');
     const requestController = new AbortController(); controller = requestController;
     const timeout = setTimeout(() => requestController.abort(), 30000);
     try {
@@ -174,9 +175,9 @@ export function initDeskNews({ mount, panels, focusQuad, apiBase = '' }) {
     } finally { clearTimeout(timeout); if (controller === requestController) controller = null; }
   }
   async function refresh({force=false}={}) {
-    if (pending || !visible()) return;
+    if (pending || !activePage()) return;
     clearTimeout(retryTimer); retryTimer = null; retryAfter = 0;
-    pending = true; const id = ++requestId; render();
+    pending = true; const id = ++requestId; if (visible()) render();
     try {
       const result = await fetchJSON(`${apiOrigin}/api/desk-news${force?'?refresh=1':''}`, id);
       if (!currentRequest(id)) return;
@@ -187,7 +188,7 @@ export function initDeskNews({ mount, panels, focusQuad, apiBase = '' }) {
         return !category.items.length && category.status !== 'live' && previous?.items.length
           ? { ...previous, status: 'stale' } : category;
       });
-      data = next; snapshot = false; networkError = false; retryAfter = result.retryAfter;
+      data = next; snapshot = false; networkError = false; retryAfter = result.retryAfter; lastFetched = Date.now();
       if (retryAfter) retryTimer = setTimeout(() => {
         retryTimer = null;
         if (currentRequest(id)) void refresh({force:true});
@@ -210,27 +211,35 @@ export function initDeskNews({ mount, panels, focusQuad, apiBase = '' }) {
     requestId++; controller?.abort(); controller = null; pending = false;
   }
   function resume() {
-    if (!visible()) return;
-    render();
+    if (!activePage()) return;
+    if (visible()) render();
     if (!interval) interval = setInterval(() => {
       const stale = snapshot || networkError || data?.categories.some(category => category.status !== 'live'
         || Date.now() - Date.parse(category.updatedAt) >= (category.id === 'weibo' ? 7200000 : 21600000));
       if (stale && !retryTimer) void refresh();
     }, 60000);
-    // Opening the reader (or returning to its browser tab) always checks upstream.
-    // The API still coalesces requests and bounds repeated clicks to one per minute.
+    // Fetch as soon as the website is entered, independently of the news panel.
     void refresh({force:true});
   }
   const panel = panels.bindPanel({ id: 'news', label: '新闻', dialog, trigger: readButton, quad: focusQuad,
-    onOpen() { opened = true; resume(); },
-    onClose() { opened = false; stop(); },
+    onOpen() {
+      opened = true; render();
+      // Reuse the page-entry request and its result rather than starting it on click.
+      if (!pending && !retryTimer && (!data || snapshot || networkError || Date.now() - lastFetched >= 60000)) void refresh({force:true});
+    },
+    onClose() { opened = false; },
   });
   readButton.addEventListener('click', panel.open);
   close.addEventListener('click', panel.close);
   refreshButton.addEventListener('click', () => void refresh({force:true}));
-  const onVisibility = () => { if (document.hidden) stop(); else if (opened) resume(); };
+  const onVisibility = () => { if (document.hidden) stop(); else resume(); };
+  const onPageShow = event => { if (event.persisted) resume(); };
   document.addEventListener('visibilitychange', onVisibility);
+  window.addEventListener('pagehide', stop);
+  window.addEventListener('pageshow', onPageShow);
+  resume();
   return { refresh, open: panel.open, close: panel.close, destroy() {
     panel.destroy(); destroyed = true; stop(); document.removeEventListener('visibilitychange', onVisibility); dialog.remove(); readButton.remove();
+    window.removeEventListener('pagehide', stop); window.removeEventListener('pageshow', onPageShow);
   } };
 }
