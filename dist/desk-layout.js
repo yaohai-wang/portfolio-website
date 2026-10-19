@@ -199,7 +199,7 @@ export const deskLayout = {
       64.2748712
     ]
   ],
-  "sceneAsset": "./assets/desk-current/scene.png",
+  "sceneAsset": "./assets/desk-f1-120/scenes/full-scene-f1.png",
   "approvedWindowAsset": "./assets/desk-current/watercolor-window-original.png",
   "windowMaskAsset": "./assets/desk-current/window-alpha.png",
   "sourceBlendSHA256": "07a82f771bfcef12266aa59e1f97cc20b53784e53613a8b89f53a374413cdfbe",

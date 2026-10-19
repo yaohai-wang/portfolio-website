@@ -1,0 +1,12 @@
+{
+  "source": "https://f1.youkai-ou.com/zh/home",
+  "pageTitle": "围场智析 · 2026",
+  "capturedDate": "2026-10-19",
+  "timezone": "Asia/Tokyo",
+  "method": "Codex in-app browser, full-page screenshot",
+  "width": 1280,
+  "height": 2662,
+  "file": "dist/assets/f1-project/paddock-home.jpg",
+  "sha256": "167131cfc3e27587510770aabc7b2c7492637491451f888028e933b899d9edf4",
+  "display": "CSS displays the top of the original screenshot at 4:3; the full-page capture is preserved. Snapshot is fixed across all five themes."
+}

@@ -1,11 +1,11 @@
 /** Five camera-matched renders, coupled to the same UI theme selection. Keep
  * every URL literal so the static build checker verifies all ten assets. */
 export const deskSceneThemes = Object.freeze({
-  comic: Object.freeze({label:'Comic', scene:new URL('./assets/desk-themes/scenes/comic.png', import.meta.url).href, window:new URL('./assets/desk-themes/windows/comic.png', import.meta.url).href}),
-  cyberpunk: Object.freeze({label:'Cyberpunk', scene:new URL('./assets/desk-themes/scenes/cyberpunk.png', import.meta.url).href, window:new URL('./assets/desk-themes/windows/cyberpunk.png', import.meta.url).href}),
-  pixel: Object.freeze({label:'Pixel', scene:new URL('./assets/desk-themes/scenes/pixel.png', import.meta.url).href, window:new URL('./assets/desk-themes/windows/pixel.png', import.meta.url).href}),
-  blueprint: Object.freeze({label:'Blueprint', scene:new URL('./assets/desk-themes/scenes/blueprint.png', import.meta.url).href, window:new URL('./assets/desk-themes/windows/blueprint.png', import.meta.url).href}),
-  retro: Object.freeze({label:'Retro Computer', scene:new URL('./assets/desk-themes/scenes/retro.png', import.meta.url).href, window:new URL('./assets/desk-themes/windows/retro.png', import.meta.url).href}),
+  comic: Object.freeze({label:'Comic', scene:new URL('./assets/desk-f1-120/scenes/comic-f1.png', import.meta.url).href, window:new URL('./assets/desk-f1-120/windows/comic-f1.png', import.meta.url).href}),
+  cyberpunk: Object.freeze({label:'Cyberpunk', scene:new URL('./assets/desk-f1-120/scenes/cyberpunk-f1.png', import.meta.url).href, window:new URL('./assets/desk-f1-120/windows/cyberpunk-f1.png', import.meta.url).href}),
+  pixel: Object.freeze({label:'Pixel', scene:new URL('./assets/desk-f1-120/scenes/pixel-f1.png', import.meta.url).href, window:new URL('./assets/desk-f1-120/windows/pixel-f1.png', import.meta.url).href}),
+  blueprint: Object.freeze({label:'Blueprint', scene:new URL('./assets/desk-f1-120/scenes/blueprint-f1.png', import.meta.url).href, window:new URL('./assets/desk-f1-120/windows/blueprint-f1.png', import.meta.url).href}),
+  retro: Object.freeze({label:'Retro Computer', scene:new URL('./assets/desk-f1-120/scenes/retro-f1.png', import.meta.url).href, window:new URL('./assets/desk-f1-120/windows/retro-f1.png', import.meta.url).href}),
 });
 
 export const deskWindowMask = new URL('./assets/desk-current/window-alpha.png', import.meta.url).href;

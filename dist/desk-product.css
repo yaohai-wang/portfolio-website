@@ -1,0 +1,30 @@
+/* Only the newly enabled objects and panels. Existing module styles stay intact. */
+.desk-extra-object{position:absolute;z-index:2;background:transparent;border:0;padding:0;cursor:pointer}
+html[data-ui-theme] .desk-panel.desk-product-dialog{width:min(680px,51vw);overflow:hidden;--product-on-primary:#fff}
+html[data-ui-theme] .desk-product-dialog[open]{display:flex;flex-direction:column}
+.desk-product-dialog .desk-product-body{padding:26px 30px;overflow:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin}
+.desk-product-dialog .product-eyebrow{margin:0 0 10px;font:11px/1.6 var(--ui-font-label);letter-spacing:.14em;color:var(--ui-primary)}
+.desk-product-dialog .product-title{font:var(--ui-title-weight) clamp(26px,3vw,38px)/1.25 var(--ui-font-title);letter-spacing:var(--ui-title-tracking);margin:0}
+.desk-product-dialog .product-lead{font-size:18px;font-weight:650;line-height:1.7;color:var(--ui-primary);margin:14px 0 20px}
+.desk-product-dialog .product-copy{font-size:15px;line-height:1.95;margin:16px 0;color:var(--ui-text)}
+.desk-product-dialog .product-footer{flex-shrink:0;padding:16px 30px;display:flex;align-items:center;gap:18px;border-top:var(--ui-border-width) solid var(--ui-border-color);background:var(--ui-surface)}
+.desk-product-dialog .product-link{display:flex;justify-content:space-between;align-items:center;gap:36px;min-height:48px;padding:10px 18px;background:var(--ui-primary);color:var(--product-on-primary);border:var(--ui-border-width) solid var(--ui-border-color);border-radius:var(--ui-radius-control);box-shadow:var(--ui-shadow-control);font-size:16px;font-weight:700;text-decoration:none;transition:translate var(--ui-duration-fast)}
+.desk-product-dialog .product-link:hover{translate:0 -2px}.desk-product-dialog .product-link:active{translate:2px 2px}
+.desk-product-dialog .product-link-note{font-size:11px;color:var(--ui-muted)}
+.games-dialog .games-list{display:grid;gap:18px;margin:24px 0}
+.games-dialog .games-card{position:relative;padding:20px;border:var(--ui-border-width) solid var(--ui-border-color);border-radius:var(--ui-radius-control);background:var(--ui-surface-raised);box-shadow:var(--ui-shadow-control)}
+.games-dialog .games-format{display:block;font:11px var(--ui-font-label);color:var(--ui-primary);margin-bottom:10px}
+.games-dialog h3{font:var(--ui-title-weight) 22px/1.4 var(--ui-font-title);margin:0}
+.games-dialog h3 small{display:block;font:12px/1.8 var(--ui-font-label);color:var(--ui-muted);margin-top:5px}
+.games-dialog .games-card p{font-size:15px;line-height:1.9;margin:14px 0 0}
+.games-dialog .games-ending{font-size:15px;line-height:1.95;margin:26px 0 0;padding-left:16px;border-left:3px solid var(--ui-primary)}
+.coffee-dialog .food-words .first{font-size:12.5cqw}.coffee-dialog .food-words .second{font-size:10.4cqw}
+.coffee-dialog .food-words .glyph:last-child{-webkit-text-stroke:0;text-shadow:none}
+html[data-ui-theme=comic] .desk-product-dialog .product-title{transform:rotate(-1deg);text-shadow:2px 2px 0 var(--ui-accent)}
+html[data-ui-theme=comic] .desk-product-dialog .desk-panel-bar{background:var(--ui-accent)}
+html[data-ui-theme=comic] .desk-product-dialog .desk-panel-label{color:var(--ui-text)}
+html[data-ui-theme=cyberpunk] .desk-product-dialog{--product-on-primary:#101426}
+html[data-ui-theme=blueprint] .desk-product-dialog{--product-on-primary:#102d51}
+@media(max-width:899px){html[data-ui-theme] .desk-panel.desk-product-dialog{width:auto}.desk-product-dialog .desk-product-body{padding:22px}.desk-product-dialog .product-footer{padding:14px 22px}.desk-product-dialog .product-copy,.games-dialog .games-card p,.games-dialog .games-ending{font-size:14px}.games-dialog .games-card{padding:16px}}
+@media(max-width:480px){.desk-product-dialog .product-link{width:100%}.desk-product-dialog .product-link-note{display:none}}
+@media(prefers-reduced-motion:reduce){.desk-product-dialog .product-link{transition:none}}
