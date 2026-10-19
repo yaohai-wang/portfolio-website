@@ -1,0 +1,11 @@
+/* Expanded top navigation may wrap; panels reserve its measured height. */
+html[data-ui-theme] body > .desk-panel[open]{
+  top:var(--desk-navigation-bottom,88px);
+  height:auto;
+  max-height:calc(100dvh - var(--desk-navigation-bottom,88px) - var(--ui-switcher-reserve,104px) - 16px);
+}
+@media(max-width:899px){
+  html[data-ui-theme] body.music-mini-visible > .desk-panel[open]{
+    max-height:calc(100dvh - var(--desk-navigation-bottom,136px) - var(--ui-switcher-reserve,96px) - 96px);
+  }
+}

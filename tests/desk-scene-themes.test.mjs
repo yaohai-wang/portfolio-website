@@ -28,8 +28,8 @@ test('the explicit immutable manifest pairs exactly five scene renders and city 
   assert.ok(Object.isFrozen(deskSceneThemes));
   for(const id of ids){
     const theme=deskSceneThemes[id];assert.ok(Object.isFrozen(theme));
-    assert.ok(theme.scene.endsWith(`/desk-themes/scenes/${id}.png`));
-    assert.ok(theme.window.endsWith(`/desk-themes/windows/${id}.png`));
+    assert.ok(theme.scene.endsWith(`/desk-f1-120/scenes/${id}-f1.png`));
+    assert.ok(theme.window.endsWith(`/desk-f1-120/windows/${id}-f1.png`));
     assert.notEqual(theme.scene,theme.window);
   }
 });

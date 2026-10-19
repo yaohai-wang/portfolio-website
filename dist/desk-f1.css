@@ -1,0 +1,20 @@
+/* F1 uses Dream Home's project-sheet shell and five-theme typography. */
+.f1-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:34px;align-items:center}
+.f1-overview .dh-intro{font-size:14px;line-height:1.95;margin-top:18px}
+.f1-overview .dh-tagline{font-size:clamp(26px,2.5vw,32px)}
+.f1-overview .dh-tags{margin-top:16px}
+.f1-home-preview{min-width:0;width:100%;max-width:480px;justify-self:end;margin:0;border:var(--ui-border-width) solid var(--ui-border-color);border-radius:var(--ui-radius-control);overflow:hidden;box-shadow:var(--ui-shadow-control);background:var(--ui-surface-raised)}
+.f1-home-preview .f1-project-image{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top}
+html[data-ui-theme=cyberpunk] .desk-panel.f1-dialog{--dh-on-primary:#101426}
+html[data-ui-theme=blueprint] .desk-panel.f1-dialog{--dh-on-primary:#102d51}
+@media(max-width:899px){.f1-hero{grid-template-columns:1fr;gap:24px}.f1-overview .dh-intro{margin-top:20px}.f1-home-preview{width:100%;max-width:560px;justify-self:center}}
+@media(max-height:800px) and (min-width:900px){
+  .f1-dialog .dh-body{padding:20px 34px}
+  .f1-overview .dh-eyebrow{margin-bottom:8px}
+  html[data-ui-theme] .f1-dialog #f1-title{font-size:36px}
+  .f1-overview .dh-status{margin-top:8px}
+  .f1-overview .dh-tagline{font-size:28px;line-height:1.35;margin-top:12px}
+  .f1-overview .dh-intro{font-size:13px;line-height:1.85;margin-top:12px}
+  .f1-overview .dh-tags{margin-top:12px}
+  .f1-home-preview{max-width:360px;justify-self:center}
+}

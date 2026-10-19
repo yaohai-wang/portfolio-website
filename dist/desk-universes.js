@@ -17,6 +17,7 @@ import { initDeskFood } from './desk-food.js';
 import { initDeskDreamHome } from './desk-dream-home.js';
 import { initDeskAbout } from './desk-about.js';
 import { initDeskResearch } from './desk-research.js';
+import { initDeskExtras } from './desk-extras.js';
 
 // Five complete-scene renders share one model, projection and camera.
 // The theme provider drives the artwork pair and UI without remounting modules.
@@ -101,8 +102,7 @@ for (const [trigger, bounds] of [[foodTrigger, foodBox], [drinkTrigger, drinkBox
 const mealBox = { left: Math.min(foodBox.left, drinkBox.left), top: Math.min(foodBox.top, drinkBox.top),
   right: Math.max(foodBox.right, drinkBox.right), bottom: Math.max(foodBox.bottom, drinkBox.bottom) };
 const foodQuad = [[mealBox.left,mealBox.top],[mealBox.right,mealBox.top],[mealBox.right,mealBox.bottom],[mealBox.left,mealBox.bottom]];
-const food = initDeskFood({trigger:foodTrigger,drinkTrigger,panels,focusQuad:foodQuad});
-document.querySelector('#open-food').addEventListener('click',food.open);
+initDeskFood({trigger:foodTrigger,drinkTrigger,panels,focusQuad:foodQuad});
 
 const homeTrigger = document.querySelector('#dream-home-toy');
 const homeBox = deskLayout.hotspots['architecture-toy'];
@@ -124,6 +124,21 @@ for (const key of ['left','top','width','height']) researchTrigger.style[key] = 
 const researchQuad = [[researchBox.left,researchBox.top],[researchBox.right,researchBox.top],[researchBox.right,researchBox.bottom],[researchBox.left,researchBox.bottom]];
 const research = initDeskResearch({trigger:researchTrigger,panels,focusQuad:researchQuad});
 document.querySelector('#open-research').addEventListener('click',research.open);
+
+initDeskExtras({ panels, chat });
+
+// Keep every toolbar entry reachable when the longer navigation wraps.
+const masthead = document.querySelector('#desk-app .masthead');
+const positionPanelsBelowNavigation = () => {
+  const buttonBottoms = [...masthead.querySelectorAll('button')]
+    .filter(button => button.getClientRects().length)
+    .map(button => button.getBoundingClientRect().bottom + 16);
+  const top = Math.ceil(Math.max(innerWidth < 900 ? 136 : 88, ...buttonBottoms));
+  document.documentElement.style.setProperty('--desk-navigation-bottom', `${top}px`);
+};
+const navigationObserver = new ResizeObserver(positionPanelsBelowNavigation);
+navigationObserver.observe(masthead);
+positionPanelsBelowNavigation();
 
 head.addEventListener('click', () => {
   objectTip.hidden = true;
